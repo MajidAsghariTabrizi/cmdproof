@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.MajidAsghariTabrizi/cmdproof -->
+
 # CmdProof
 
 ### A type checker for terminal commands.
@@ -18,9 +20,9 @@ never approves execution.**
 
 [Quick start](#installation) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
 
-![CmdProof terminal demo — real captured CLI output](docs/assets/demo.gif)
+![CmdProof terminal demo — real captured CLI output](https://raw.githubusercontent.com/MajidAsghariTabrizi/cmdproof/main/docs/assets/demo.gif)
 
-<p align="center"><sub>Real CLI output captured by <code>scripts/render_docs_assets.py</code> (13-second loop). Also available as a static <a href="docs/assets/demo.svg">SVG</a>.</sub></p>
+<p align="center"><sub>Real CLI output captured by <code>scripts/render_docs_assets.py</code> (13-second loop). Also available as a static <a href="https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/assets/demo.svg">SVG</a>.</sub></p>
 
 ---
 
@@ -121,9 +123,10 @@ cmdproof check "pytest --verbsoe"   # exit code 1, INVALID, suggests --verbose
 cmdproof list                       # 9 built-in command specifications
 ```
 
-The `[mcp]` extra adds the MCP server (`mcp>=2.4,<3`). Everything else needs only
-`pydantic` and `packaging`. No API keys, no LLM, no telemetry, no network calls
-during validation.
+Since v0.2.0 the MCP server (`mcp>=2.4,<3`) is included by default; the `[mcp]`
+extra is kept as a backwards-compatible alias. The only other runtime
+dependencies are `pydantic` and `packaging`. No API keys, no LLM, no telemetry,
+no network calls during validation.
 
 > **PyPI status:** the package name `cmdproof` was available at the time of the
 > v0.2.0 release preparation. Publishing is pending owner account setup; install
@@ -190,8 +193,8 @@ steps:
 | `comment` | `false` | Opt-in single PR comment (needs `pull-requests: write`) |
 
 [Marketplace listing](https://github.com/marketplace/actions/cmdproof) ·
-[Full input reference, fork-PR behavior and local equivalents](docs/GITHUB_ACTIONS.md) ·
-[integration notes](integrations/github-action/README.md)
+[Full input reference, fork-PR behavior and local equivalents](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/GITHUB_ACTIONS.md) ·
+[integration notes](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/integrations/github-action/README.md)
 
 ## MCP server
 
@@ -225,8 +228,8 @@ Roo Code, OpenCode, …):
 ```
 
 VS Code uses `"servers"` with `"type": "stdio"`: see
-[`integrations/vscode/mcp.json`](integrations/vscode/mcp.json). Full details:
-[docs/MCP.md](docs/MCP.md), configs in [`integrations/mcp/`](integrations/mcp/).
+[`integrations/vscode/mcp.json`](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/integrations/vscode/mcp.json). Full details:
+[docs/MCP.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/MCP.md), configs in [`integrations/mcp/`](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/integrations/mcp/).
 
 ## AI coding agent integration
 
@@ -235,16 +238,16 @@ honestly by mechanism:
 
 | Agent / framework | Mechanism | Getting started |
 |---|---|---|
-| **Claude Code** | Native `PreToolUse` hook (deny with reason; fail-open; never approves) + MCP + skill | [docs/integrations/claude-code.md](docs/integrations/claude-code.md) · `cmdproof init --harness claude-code` |
-| **OpenAI Codex** | Native hook + MCP + `AGENTS.md` instructions + plugin bundle | [docs/integrations/codex.md](docs/integrations/codex.md) · `cmdproof init --harness codex` |
-| **OpenCode** | MCP server configuration + `AGENTS.md` validation instructions | [docs/integrations/opencode.md](docs/integrations/opencode.md) |
-| **Cline** | MCP server configuration + custom instructions | [docs/integrations/cline.md](docs/integrations/cline.md) |
-| **OpenAI Agents SDK** | Native Python tool wrapper (verified with `openai-agents 0.30.0`) | [docs/integrations/openai-agents.md](docs/integrations/openai-agents.md) |
-| **LangChain / LangGraph** | Native tool wrapper (`langchain-core 1.9.8` verified) | [docs/integrations/langchain.md](docs/integrations/langchain.md) |
-| **CrewAI** | Native tool + MCP client (`crewai 1.15.56` verified) | [docs/integrations/crewai.md](docs/integrations/crewai.md) |
-| **Google ADK** | Function tool + `McpToolset` (`google-adk 2.17.1` verified) | [docs/integrations/google-adk.md](docs/integrations/google-adk.md) |
-| **Cursor / Gemini CLI / VS Code** | MCP configuration + instruction files (agent-invoked; no pre-execution hook claimed) | [Cursor](docs/integrations/cursor.md) · [Gemini CLI](docs/integrations/gemini-cli.md) · [VS Code](docs/integrations/vscode.md) |
-| **GitHub Actions** | Composite action with annotations, summary, opt-in PR comment | [docs/integrations/github-actions.md](docs/integrations/github-actions.md) |
+| **Claude Code** | Native `PreToolUse` hook (deny with reason; fail-open; never approves) + MCP + skill | [docs/integrations/claude-code.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/claude-code.md) · `cmdproof init --harness claude-code` |
+| **OpenAI Codex** | Native hook + MCP + `AGENTS.md` instructions + plugin bundle | [docs/integrations/codex.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/codex.md) · `cmdproof init --harness codex` |
+| **OpenCode** | MCP server configuration + `AGENTS.md` validation instructions | [docs/integrations/opencode.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/opencode.md) |
+| **Cline** | MCP server configuration + custom instructions | [docs/integrations/cline.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/cline.md) |
+| **OpenAI Agents SDK** | Native Python tool wrapper (verified with `openai-agents 0.30.0`) | [docs/integrations/openai-agents.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/openai-agents.md) |
+| **LangChain / LangGraph** | Native tool wrapper (`langchain-core 1.9.8` verified) | [docs/integrations/langchain.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/langchain.md) |
+| **CrewAI** | Native tool + MCP client (`crewai 1.15.56` verified) | [docs/integrations/crewai.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/crewai.md) |
+| **Google ADK** | Function tool + `McpToolset` (`google-adk 2.17.1` verified) | [docs/integrations/google-adk.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/google-adk.md) |
+| **Cursor / Gemini CLI / VS Code** | MCP configuration + instruction files (agent-invoked; no pre-execution hook claimed) | [Cursor](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/cursor.md) · [Gemini CLI](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/gemini-cli.md) · [VS Code](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/vscode.md) |
+| **GitHub Actions** | Composite action with annotations, summary, opt-in PR comment | [docs/integrations/github-actions.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/github-actions.md) |
 
 **Claude Code hook** (`.claude/settings.json` or `cmdproof init --harness claude-code`):
 
@@ -291,8 +294,8 @@ result = tools[0].invoke({"command": "pytest --verbsoe"})
 ```
 
 **CrewAI**, **Google ADK**, and framework-specific MCP variants are documented in
-their integration pages and in [`integrations/`](integrations/). See
-[docs/HARNESS_INTEGRATIONS.md](docs/HARNESS_INTEGRATIONS.md) for the full matrix.
+their integration pages and in [`integrations/`](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/integrations/). See
+[docs/HARNESS_INTEGRATIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/HARNESS_INTEGRATIONS.md) for the full matrix.
 
 ### Pre-commit
 
@@ -348,7 +351,7 @@ Exit codes: `0` VALID · `1` INVALID (or blocking findings) · `2` UNVERIFIED /
 UNSUPPORTED (or blocked under `block-unverified`) · `3` internal error / usage.
 Policies: `off`, `warn`, `block-invalid` (default), `block-unverified`. JSON and
 SARIF output are independent of terminal formatting; diagnostics go to stderr.
-See [QUICKSTART.md](QUICKSTART.md).
+See [QUICKSTART.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/QUICKSTART.md).
 
 ## Supported CLIs
 
@@ -371,12 +374,12 @@ Every option comes from captured `--help` output (snapshots in
 `specs/<tool>/help/`) or curated official documentation recorded in the spec's
 `source`. Unknown executables and out-of-range versions return `UNVERIFIED`
 rather than a guess. Details and honesty rules:
-[docs/COMMAND_SPECIFICATIONS.md](docs/COMMAND_SPECIFICATIONS.md).
+[docs/COMMAND_SPECIFICATIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMMAND_SPECIFICATIONS.md).
 
 ## Benchmarks
 
-The benchmark corpus and harness live in [`benchmarks/`](benchmarks/); the report
-[`benchmarks/reports/REPORT.md`](benchmarks/reports/REPORT.md) is regenerated
+The benchmark corpus and harness live in [`benchmarks/`](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/benchmarks/); the report
+[`benchmarks/reports/REPORT.md`](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/benchmarks/reports/REPORT.md) is regenerated
 from real runs with `python scripts/run_benchmarks.py` — no number in it is
 hand-written.
 
@@ -390,7 +393,7 @@ so it measures agreement with the curated expectations, **not** universal
 accuracy or accuracy on naturally occurring agent output.
 
 Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
-[REPORT.md](benchmarks/reports/REPORT.md) for environment and raw numbers):
+[REPORT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/benchmarks/reports/REPORT.md) for environment and raw numbers):
 
 | Metric | Result |
 |---|---|
@@ -403,8 +406,8 @@ Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
 | `cmdproof check` as a new process (incl. Python startup) | mean ~334 ms |
 | Repository scan of benchmark fixture (7 files, 22 commands) | ~26 ms |
 
-Also see [docs/BENCHMARK.md](docs/BENCHMARK.md) and the public
-[comparison with adjacent tools](docs/COMPARISON.md).
+Also see [docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/BENCHMARK.md) and the public
+[comparison with adjacent tools](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md).
 
 ## Limitations
 
@@ -445,8 +448,8 @@ CmdProof is deliberately conservative and small. Know what it does **not** do:
 - **Not published on PyPI/npm** at the time of writing; install from GitHub or
   release artifacts.
 
-Full security details: [SECURITY.md](SECURITY.md),
-[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+Full security details: [SECURITY.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SECURITY.md),
+[docs/THREAT_MODEL.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/THREAT_MODEL.md).
 
 ## Architecture and safety model
 
@@ -456,16 +459,16 @@ never spawns the validated executable; enforced by sentinel fake-executable test
 and a source-level test forbidding `shell=True`, `os.system` and `os.popen` in
 package source. The explicit opt-in help probe (`cmdproof specs refresh <tool>
 --allow-help-probe`) is restricted to an allowlist and never triggered by hooks,
-MCP or CI. See [ARCHITECTURE.md](ARCHITECTURE.md),
-[`assets/architecture.svg`](assets/architecture.svg) and
-[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+MCP or CI. See [ARCHITECTURE.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/ARCHITECTURE.md),
+[`assets/architecture.svg`](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/assets/architecture.svg) and
+[docs/THREAT_MODEL.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/THREAT_MODEL.md).
 
 ## Contributing
 
 Contributions are welcome — especially evidence-backed spec coverage,
 reproducible false-positive/negative reports with real help output, tests, and
-integration improvements. Read [CONTRIBUTING.md](CONTRIBUTING.md),
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) first.
+integration improvements. Read [CONTRIBUTING.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CONTRIBUTING.md),
+[CODE_OF_CONDUCT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CODE_OF_CONDUCT.md) and [SECURITY.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SECURITY.md) first.
 Good starting points are issues labelled `good first issue` and `help wanted`.
 
 ```bash
@@ -481,7 +484,7 @@ minimal reproduction: the command, the CLI version and the expected result.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Highlights: PowerShell/Bash compound-command
+See [ROADMAP.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/ROADMAP.md). Highlights: PowerShell/Bash compound-command
 segmentation, more built-in specs and community adapter tooling, deeper harness
 integrations, remote MCP transport with authentication (only when properly
 hardened), a curated public command-reliability study, and a stable v1 schema.
@@ -490,15 +493,15 @@ security scanner.
 
 ## Documentation
 
-[QUICKSTART.md](QUICKSTART.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
-[docs/BENCHMARK.md](docs/BENCHMARK.md) · [docs/MCP.md](docs/MCP.md) ·
-[docs/HARNESS_INTEGRATIONS.md](docs/HARNESS_INTEGRATIONS.md) ·
-[docs/COMMAND_SPECIFICATIONS.md](docs/COMMAND_SPECIFICATIONS.md) ·
-[docs/GITHUB_ACTIONS.md](docs/GITHUB_ACTIONS.md) ·
-[docs/COMPARISON.md](docs/COMPARISON.md) · [docs/FAQ.md](docs/FAQ.md) ·
-[docs/integrations/](docs/integrations/) · [SUPPORT.md](SUPPORT.md) ·
-[CHANGELOG.md](CHANGELOG.md)
+[QUICKSTART.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/QUICKSTART.md) · [ARCHITECTURE.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/ARCHITECTURE.md) ·
+[docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/BENCHMARK.md) · [docs/MCP.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/MCP.md) ·
+[docs/HARNESS_INTEGRATIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/HARNESS_INTEGRATIONS.md) ·
+[docs/COMMAND_SPECIFICATIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMMAND_SPECIFICATIONS.md) ·
+[docs/GITHUB_ACTIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/GITHUB_ACTIONS.md) ·
+[docs/COMPARISON.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md) · [docs/FAQ.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/FAQ.md) ·
+[docs/integrations/](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/docs/integrations/) · [SUPPORT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SUPPORT.md) ·
+[CHANGELOG.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CHANGELOG.md)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/LICENSE).

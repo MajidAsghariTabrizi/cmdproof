@@ -29,6 +29,10 @@ classifiers = [
 dependencies = [
   "pydantic>=2.7,<3",
   "packaging>=23",
+  # Since 0.2.0 the MCP server is included by default so `uvx cmdproof mcp serve`
+  # and the official MCP Registry PyPI entry work without extras. The [mcp]
+  # extra is kept as a backwards-compatible alias.
+  "mcp>=2.4,<3",
 ]
 
 [project.optional-dependencies]
@@ -72,6 +76,8 @@ include = [
   "/integrations",
   "/skills",
   "/examples",
+  "/research",
+  "/server.json",
   "/README.md",
   "/LICENSE",
   "/CHANGELOG.md",

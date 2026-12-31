@@ -1,0 +1,64 @@
+name: Docs site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "site-src/**"
+      - "README.md"
+      - "QUICKSTART.md"
+      - "ARCHITECTURE.md"
+      - "CONTRIBUTING.md"
+      - "CHANGELOG.md"
+      - "ROADMAP.md"
+      - "SUPPORT.md"
+      - "SECURITY.md"
+      - "research/report.md"
+      - "research/methodology.md"
+      - "scripts/build_site.py"
+      - "scripts/render_docs_assets.py"
+      - "assets/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install site builder dependency
+        run: python -m pip install --quiet "markdown>=3.6,<4"
+
+      - name: Build documentation website
+        run: python scripts/build_site.py --out site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

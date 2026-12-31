@@ -36,3 +36,6 @@ Thumbs.db
 # Local virtualenvs with suffixes
 .venv*/
 
+
+# Generated documentation website (built in CI)
+site/

@@ -1,0 +1,151 @@
+{
+  "total_cases": 247,
+  "exact_matches": 247,
+  "exact_accuracy_pct": 100.0,
+  "suggestion_cases": 19,
+  "suggestion_hits": 19,
+  "suggestion_accuracy_pct": 100.0,
+  "latency_ms": {
+    "mean": 0.925,
+    "median": 0.339,
+    "p95": 2.652,
+    "samples": 247
+  },
+  "by_tool": {
+    "docker": {
+      "total": 33,
+      "exact": 33,
+      "status_ok": 33,
+      "codes_ok": 33,
+      "accuracy_pct": 100.0
+    },
+    "gh": {
+      "total": 24,
+      "exact": 24,
+      "status_ok": 24,
+      "codes_ok": 24,
+      "accuracy_pct": 100.0
+    },
+    "git": {
+      "total": 29,
+      "exact": 29,
+      "status_ok": 29,
+      "codes_ok": 29,
+      "accuracy_pct": 100.0
+    },
+    "kubectl": {
+      "total": 29,
+      "exact": 29,
+      "status_ok": 29,
+      "codes_ok": 29,
+      "accuracy_pct": 100.0
+    },
+    "npm": {
+      "total": 20,
+      "exact": 20,
+      "status_ok": 20,
+      "codes_ok": 20,
+      "accuracy_pct": 100.0
+    },
+    "pnpm": {
+      "total": 18,
+      "exact": 18,
+      "status_ok": 18,
+      "codes_ok": 18,
+      "accuracy_pct": 100.0
+    },
+    "pytest": {
+      "total": 18,
+      "exact": 18,
+      "status_ok": 18,
+      "codes_ok": 18,
+      "accuracy_pct": 100.0
+    },
+    "python": {
+      "total": 11,
+      "exact": 11,
+      "status_ok": 11,
+      "codes_ok": 11,
+      "accuracy_pct": 100.0
+    },
+    "python3": {
+      "total": 1,
+      "exact": 1,
+      "status_ok": 1,
+      "codes_ok": 1,
+      "accuracy_pct": 100.0
+    },
+    "shell": {
+      "total": 22,
+      "exact": 22,
+      "status_ok": 22,
+      "codes_ok": 22,
+      "accuracy_pct": 100.0
+    },
+    "unknown": {
+      "total": 9,
+      "exact": 9,
+      "status_ok": 9,
+      "codes_ok": 9,
+      "accuracy_pct": 100.0
+    },
+    "uv": {
+      "total": 21,
+      "exact": 21,
+      "status_ok": 21,
+      "codes_ok": 21,
+      "accuracy_pct": 100.0
+    },
+    "wrapper": {
+      "total": 12,
+      "exact": 12,
+      "status_ok": 12,
+      "codes_ok": 12,
+      "accuracy_pct": 100.0
+    }
+  },
+  "by_category": {
+    "invalid": {
+      "total": 55,
+      "exact": 55,
+      "status_ok": 55,
+      "codes_ok": 55,
+      "accuracy_pct": 100.0
+    },
+    "unsupported-syntax": {
+      "total": 22,
+      "exact": 22,
+      "status_ok": 22,
+      "codes_ok": 22,
+      "accuracy_pct": 100.0
+    },
+    "unverified": {
+      "total": 9,
+      "exact": 9,
+      "status_ok": 9,
+      "codes_ok": 9,
+      "accuracy_pct": 100.0
+    },
+    "valid": {
+      "total": 142,
+      "exact": 142,
+      "status_ok": 142,
+      "codes_ok": 142,
+      "accuracy_pct": 100.0
+    },
+    "valid-warning": {
+      "total": 1,
+      "exact": 1,
+      "status_ok": 1,
+      "codes_ok": 1,
+      "accuracy_pct": 100.0
+    },
+    "version": {
+      "total": 18,
+      "exact": 18,
+      "status_ok": 18,
+      "codes_ok": 18,
+      "accuracy_pct": 100.0
+    }
+  }
+}

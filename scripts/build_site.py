@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""Build the CmdProof documentation website as static HTML.
+
+Sources are the repository Markdown files (plus site-src/*.md pages) rendered
+with the `markdown` package. Output goes to site/ (gitignored) and is deployed
+by .github/workflows/docs.yml to GitHub Pages.
+
+Features: canonical URLs, descriptions, Open Graph/Twitter metadata, sitemap,
+robots.txt, client-side search index, copy buttons, accessible responsive
+layout, and a broken-internal-link check that fails the build.
+
+Usage: python scripts/build_site.py [--out site]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import posixpath
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE_BASE = "https://majidasgharitabrizi.github.io/cmdproof/"
+REPO_URL = "https://github.com/MajidAsghariTabrizi/cmdproof"
+GITHUB_BLOB = f"{REPO_URL}/blob/main/"
+GITHUB_TREE = f"{REPO_URL}/tree/main/"
+
+NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
+    (
+        "Getting started",
+        [
+            ("index", "Home", "CmdProof — a type checker for terminal commands"),
+            ("quickstart", "Quick start", "Install CmdProof and validate your first command"),
+            ("examples", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
+            ("faq", "FAQ", "Frequently asked questions about CmdProof"),
+        ],
+    ),
+    (
+        "Product",
+        [
+            ("github-actions", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in comments"),
+            ("mcp", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol"),
+            ("integrations", "AI agent integrations", "Integrations for Claude Code, Codex, OpenCode, Cline, OpenAI Agents SDK, LangChain, CrewAI, Google ADK and more"),
+            ("integrations/claude-code", "Claude Code", "Claude Code native PreToolUse hook, MCP and skill"),
+            ("integrations/codex", "OpenAI Codex", "OpenAI Codex hook, MCP and AGENTS.md instructions"),
+            ("integrations/opencode", "OpenCode", "OpenCode MCP server configuration and AGENTS.md instructions"),
+            ("integrations/cline", "Cline", "Cline MCP server configuration and .clinerules"),
+            ("integrations/openai-agents", "OpenAI Agents SDK", "CmdProof FunctionTool for the OpenAI Agents SDK"),
+            ("integrations/langchain", "LangChain / LangGraph", "CmdProof StructuredTool for LangChain and LangGraph"),
+            ("integrations/crewai", "CrewAI", "CmdProof tool and MCP client for CrewAI"),
+            ("integrations/google-adk", "Google ADK", "CmdProof function tool and McpToolset for Google ADK"),
+            ("integrations/github-actions-detail", "GitHub Actions (reporting)", "Pull request annotations, job summaries and opt-in comments in depth"),
+            ("integrations/cursor", "Cursor", "Cursor MCP configuration and project rules"),
+            ("integrations/gemini-cli", "Gemini CLI", "Gemini CLI MCP configuration and GEMINI.md"),
+            ("integrations/vscode", "VS Code / Copilot", "VS Code MCP configuration and Copilot instructions"),
+        ],
+    ),
+    (
+        "Reference",
+        [
+            ("cli-reference", "CLI reference", "Every CmdProof command, option and exit code"),
+            ("configuration", "Configuration", "Policies, severity thresholds, exclusions, changed-line filtering and GitHub reporting"),
+            ("supported-commands", "Supported commands", "The nine built-in version-aware CLI specifications"),
+            ("comparison", "Comparison", "How CmdProof relates to ShellCheck, tldr, explainshell and other tools"),
+            ("benchmarks", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
+            ("research", "Research", "How often do AI coding agents generate invalid CLI commands?"),
+            ("limitations", "Limitations", "What CmdProof does not do"),
+            ("architecture", "Architecture", "How the parser, specs, validator and outputs fit together"),
+            ("security", "Security", "Security policy and threat model summary"),
+        ],
+    ),
+    (
+        "Community",
+        [
+            ("contributing", "Contributing", "How to contribute tests, specs, fixes and integration improvements"),
+            ("changelog", "Changelog", "Release history"),
+            ("roadmap", "Roadmap", "Planned work and out-of-scope areas"),
+            ("support", "Support", "Where to get help and report issues"),
+        ],
+    ),
+]
+
+# slug -> (source repo-relative path, explicit title, explicit description)
+PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
+    "index": ("site-src/index.md", None, None),
+    "quickstart": ("QUICKSTART.md", "Quick start", "Install CmdProof and validate your first command"),
+    "examples": ("site-src/examples.md", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
+    "faq": ("docs/FAQ.md", "FAQ", "Frequently asked questions about CmdProof"),
+    "github-actions": ("docs/GITHUB_ACTIONS.md", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in PR comments"),
+    "mcp": ("docs/MCP.md", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol (stdio)"),
+    "integrations": ("docs/integrations/README.md", "AI agent integrations", "Integrations for AI coding agents and frameworks, labelled by mechanism"),
+    "integrations/claude-code": ("docs/integrations/claude-code.md", "Claude Code integration", "Claude Code native PreToolUse hook, MCP compatibility and reusable skill"),
+    "integrations/codex": ("docs/integrations/codex.md", "OpenAI Codex integration", "OpenAI Codex hook, MCP and AGENTS.md instructions"),
+    "integrations/opencode": ("docs/integrations/opencode.md", "OpenCode integration", "OpenCode MCP server configuration and AGENTS.md instructions"),
+    "integrations/cline": ("docs/integrations/cline.md", "Cline integration", "Cline MCP server configuration and .clinerules instructions"),
+    "integrations/openai-agents": ("docs/integrations/openai-agents.md", "OpenAI Agents SDK integration", "CmdProof FunctionTool for the OpenAI Agents SDK"),
+    "integrations/langchain": ("docs/integrations/langchain.md", "LangChain / LangGraph integration", "CmdProof StructuredTool for LangChain and LangGraph"),
+    "integrations/crewai": ("docs/integrations/crewai.md", "CrewAI integration", "CmdProof tool and MCP client for CrewAI"),
+    "integrations/google-adk": ("docs/integrations/google-adk.md", "Google ADK integration", "CmdProof function tool and McpToolset for Google ADK"),
+    "integrations/github-actions-detail": ("docs/integrations/github-actions.md", "GitHub Actions integration", "Pull request annotations, job summaries and opt-in comments in depth"),
+    "integrations/cursor": ("docs/integrations/cursor.md", "Cursor integration", "Cursor MCP configuration and project rules"),
+    "integrations/gemini-cli": ("docs/integrations/gemini-cli.md", "Gemini CLI integration", "Gemini CLI MCP configuration and GEMINI.md instructions"),
+    "integrations/vscode": ("docs/integrations/vscode.md", "VS Code / Copilot integration", "VS Code MCP configuration and Copilot instructions"),
+    "cli-reference": ("site-src/cli-reference.md", "CLI reference", "Every CmdProof command, option and exit code"),
+    "configuration": ("site-src/configuration.md", "Configuration", "Policies, severity thresholds, exclusions, changed-line filtering and GitHub reporting"),
+    "supported-commands": ("docs/COMMAND_SPECIFICATIONS.md", "Supported commands", "The nine built-in version-aware CLI specifications and provenance rules"),
+    "comparison": ("docs/COMPARISON.md", "Comparison with adjacent tools", "A factual comparison of CmdProof with ShellCheck, tldr, explainshell, shell linters and agent guardrails"),
+    "benchmarks": ("docs/BENCHMARK.md", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
+    "research": ("research/report.md", "Command reliability research", "How often do AI coding agents generate invalid CLI commands? A reproducible research project"),
+    "limitations": ("site-src/limitations.md", "Limitations", "What CmdProof does not do: sandboxing, compound shell syntax, coverage and integration caveats"),
+    "architecture": ("ARCHITECTURE.md", "Architecture", "How the parser, specification registry, validator and outputs fit together"),
+    "security": ("SECURITY.md", "Security", "Security policy, supported versions and vulnerability reporting"),
+    "contributing": ("CONTRIBUTING.md", "Contributing", "How to contribute tests, specs, fixes and integration improvements"),
+    "changelog": ("CHANGELOG.md", "Changelog", "CmdProof release history"),
+    "roadmap": ("ROADMAP.md", "Roadmap", "Planned work and out-of-scope areas"),
+    "support": ("SUPPORT.md", "Support", "Where to get help and report issues"),
+}
+
+NAV_TITLES = {slug: title for _, items in NAV for slug, title, _ in items}
+NAV_GROUPS = {slug: group for group, items in NAV for slug, _, _ in items}
+SOURCE_TO_SLUG = {src: slug for slug, (src, _, _) in PAGE_SOURCES.items()}
+
+
+def depth_of(slug: str) -> int:
+    return 0 if slug == "index" else len(slug.split("/"))
+
+
+def page_dir(slug: str) -> str:
+    return "" if slug == "index" else slug
+
+
+def rel_link(from_slug: str, to_slug: str, frag: str = "") -> str:
+    start = page_dir(from_slug) or "."
+    target = page_dir(to_slug) or "."
+    rel = posixpath.relpath(target, start)
+    if rel == ".":
+        href = "./"
+    else:
+        href = rel + "/"
+    if frag:
+        href += "#" + frag
+    return href
+
+
+def asset_prefix(slug: str) -> str:
+    d = depth_of(slug)
+    return "../" * d if d else "./"
+
+
+def collect_assets() -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    used: set[str] = set()
+    for folder in (ROOT / "docs" / "assets", ROOT / "assets"):
+        if not folder.is_dir():
+            continue
+        for f in sorted(folder.iterdir()):
+            if not f.is_file():
+                continue
+            rel = f.relative_to(ROOT).as_posix()
+            name = f.name
+            if name in used:
+                name = ("docs-" if "docs/assets" in rel else "root-") + f.name
+            used.add(name)
+            mapping[rel] = "assets/" + name
+    return mapping
+
+
+ASSET_MAP = collect_assets()
+
+
+def make_resolver(src_rel: str, from_slug: str):
+    def resolve(target: str) -> str:
+        target = html.unescape(target)
+        if not target or target.startswith(("http://", "https://", "mailto:", "data:", "#", "//")):
+            return target
+        path_part, _, frag = target.partition("#")
+        path_part = unquote(path_part)
+        if not path_part:
+            return target
+        candidates: list[str] = []
+        src_dir = posixpath.dirname(src_rel)
+        for base in (src_dir, ""):
+            cand = posixpath.normpath(posixpath.join(base, path_part)) if base else posixpath.normpath(path_part)
+            if not cand.startswith("../"):
+                candidates.append(cand)
+        for cand in candidates:
+            if cand in SOURCE_TO_SLUG:
+                return rel_link(from_slug, SOURCE_TO_SLUG[cand], frag)
+            if cand in ASSET_MAP:
+                return asset_prefix(from_slug) + ASSET_MAP[cand] + (("#" + frag) if frag else "")
+            full = ROOT / cand
+            if full.exists():
+                if full.is_dir():
+                    return GITHUB_TREE + cand + ("#" + frag if frag else "")
+                return GITHUB_BLOB + cand + ("#" + frag if frag else "")
+        if candidates:
+            first = candidates[0]
+            if first.startswith("docs/") or (ROOT / first).exists():
+                return GITHUB_BLOB + first + (("#" + frag) if frag else "")
+        return target
+
+    return resolve
+
+
+LINK_ATTR_RE = re.compile(r'(href|src)="([^"]+)"')
+
+
+def rewrite_html_links(html_text: str, src_rel: str, from_slug: str) -> str:
+    resolve = make_resolver(src_rel, from_slug)
+
+    def repl(match: re.Match[str]) -> str:
+        attr, value = match.group(1), match.group(2)
+        return f'{attr}="{html.escape(resolve(value), quote=True)}"'
+
+    return LINK_ATTR_RE.sub(repl, html_text)
+
+
+SITE_CSS = """
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2129;--border:#30363d;--text:#e6edf3;--muted:#9aa4b2;--accent:#58a6ff;--accent2:#3fb950;--danger:#ff7b72;--radius:10px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#000;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+header.top{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(13,17,23,.95);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text)}
+.brand img{width:28px;height:28px}
+.search-box{position:relative;margin-left:auto;flex:1;max-width:420px;min-width:200px}
+.search-box input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:14px}
+.search-results{position:absolute;top:110%;left:0;right:0;background:var(--panel2);border:1px solid var(--border);border-radius:8px;max-height:420px;overflow:auto;display:none;z-index:60}
+.search-results.active{display:block}
+.search-results a{display:block;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.search-results a:hover{background:var(--panel);text-decoration:none}
+.search-results .snippet{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.top-links{display:flex;gap:14px;font-size:14px;align-items:center}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;max-width:1260px;margin:0 auto;padding:28px 24px 60px}
+nav.sidebar{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;font-size:14px;padding-right:8px}
+nav.sidebar summary{display:none;cursor:pointer;font-weight:700;padding:8px 0}
+nav.sidebar .group{margin-bottom:18px}
+nav.sidebar .group-title{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:700}
+nav.sidebar ul{list-style:none;margin:0;padding:0}
+nav.sidebar li{margin:1px 0}
+nav.sidebar a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}
+nav.sidebar a:hover{color:var(--text);background:var(--panel);text-decoration:none}
+nav.sidebar a[aria-current="page"]{color:var(--text);background:var(--panel);font-weight:600;border-left:2px solid var(--accent)}
+main{min-width:0}
+main h1{font-size:2.1rem;line-height:1.2;margin:.2em 0 .6em;letter-spacing:-.02em}
+main h2{font-size:1.5rem;margin:2em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--border)}
+main h3{font-size:1.18rem;margin:1.6em 0 .5em}
+main p,main li{color:#d5dde6}
+main img{max-width:100%;height:auto;border-radius:8px}
+main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:.9em;background:var(--panel);padding:.15em .35em;border-radius:5px}
+main pre{position:relative;background:var(--term,#14161a);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5}
+main pre code{background:none;padding:0;font-size:inherit}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:3px 8px;font-size:11.5px;cursor:pointer}
+.copy-btn:hover{color:var(--text)} .copy-btn.copied{color:var(--accent2)}
+main table{border-collapse:collapse;width:100%;display:block;overflow:auto;margin:1em 0;font-size:14.5px}
+main th,main td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+main th{background:var(--panel)}
+main blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:1.2em 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text);background:var(--panel);font-weight:600;font-size:14.5px}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+details.toc{margin:.5em 0 1.6em;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px}
+details.toc summary{cursor:pointer;color:var(--muted);font-weight:600}
+details.toc ul{margin:.4em 0 0;padding-left:1.2em}
+footer.site{border-top:1px solid var(--border);padding:22px 24px 40px;color:var(--muted);font-size:13.5px;text-align:center}
+footer.site a{color:var(--muted)}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:16px 16px 40px}nav.sidebar{position:static;max-height:none;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--panel)}nav.sidebar summary{display:block}header.top{padding:10px 14px}.top-links{display:none}main h1{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+"""
+
+SITE_JS = """
+(function(){
+  const root = document.documentElement.dataset.root || '.';
+  // Open the sidebar by default on desktop; keep it collapsed on small screens.
+  const sidebar = document.getElementById('sidebar-details');
+  if (sidebar && window.matchMedia('(min-width: 901px)').matches) { sidebar.open = true; }
+  // Copy buttons
+  document.querySelectorAll('main pre').forEach(function(pre){
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code block');
+    btn.addEventListener('click', function(){
+      const code = pre.querySelector('code');
+      const text = code ? code.innerText : pre.innerText;
+      const done = function(){ btn.textContent = 'Copied'; btn.classList.add('copied'); setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');}, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text,done);}); } else { fallback(text, done); }
+    });
+    pre.appendChild(btn);
+  });
+  function fallback(text, done){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(ta); }
+  // Search
+  const input = document.getElementById('site-search');
+  const results = document.getElementById('search-results');
+  let index = null;
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function run(q){
+    if(!index) return;
+    const terms = q.toLowerCase().split(/\\s+/).filter(Boolean);
+    if(!terms.length){ results.classList.remove('active'); results.innerHTML=''; return; }
+    const scored = [];
+    index.forEach(function(page){
+      const title = page.title.toLowerCase(); const body = (page.text||'').toLowerCase();
+      let score = 0; let all = true;
+      terms.forEach(function(t){
+        if(title.indexOf(t) >= 0) score += 10;
+        if(page.path.toLowerCase().indexOf(t) >= 0) score += 5;
+        const pos = body.indexOf(t);
+        if(pos >= 0){ score += 2; } else { all = false; }
+      });
+      if(score > 0 && all) scored.push({page:page, score:score});
+    });
+    scored.sort(function(a,b){return b.score - a.score;});
+    if(!scored.length){ results.innerHTML = '<div style="padding:10px 12px;color:var(--muted)">No results</div>'; results.classList.add('active'); return; }
+    results.innerHTML = scored.slice(0,8).map(function(item){
+      const p = item.page; const lower = (p.text||'').toLowerCase(); let pos = -1;
+      terms.forEach(function(t){ const i = lower.indexOf(t); if(i >= 0 && pos < 0) pos = i; });
+      const snippet = pos >= 0 ? p.text.slice(Math.max(0,pos-40), pos+120) : (p.text||'').slice(0,120);
+      const href = root + '/' + (p.url || '') + (p.url ? '/' : '');
+      return '<a href="'+esc(href)+'"><strong>'+esc(p.title)+'</strong><span class="snippet">'+esc(snippet)+'</span></a>';
+    }).join('');
+    results.classList.add('active');
+  }
+  function load(cb){ if(index){cb();return;} fetch(root+'/search-index.json').then(function(r){return r.json();}).then(function(d){index=d;cb();}).catch(function(){}); }
+  if(input){
+    input.addEventListener('focus', function(){ load(function(){ if(input.value) run(input.value); }); });
+    input.addEventListener('input', function(){ load(function(){ run(input.value); }); });
+    input.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ input.value=''; results.classList.remove('active'); } });
+    document.addEventListener('click', function(e){ if(!input.contains(e.target) && !results.contains(e.target)){ results.classList.remove('active'); } });
+  }
+})();
+"""
+
+PAGE_TEMPLATE = """<!doctype html>
+<html lang="en" data-root="{root}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · CmdProof</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CmdProof">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{site_base}assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{site_base}assets/social-preview.png">
+<link rel="icon" href="{root}/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{root}/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="brand" href="{root}/"><img src="{root}/assets/logo.svg" alt="">CmdProof</a>
+  <div class="search-box">
+    <input id="site-search" type="search" placeholder="Search documentation…" aria-label="Search documentation" autocomplete="off">
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <div class="top-links">
+    <a href="https://github.com/MajidAsghariTabrizi/cmdproof">GitHub</a>
+    <a href="https://github.com/marketplace/actions/cmdproof">Marketplace</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<details id="sidebar-details">
+<summary>Documentation menu</summary>
+{nav}
+</details>
+</nav>
+<main id="content">
+{toc}
+{body}
+</main>
+</div>
+<footer class="site">
+  <p>CmdProof is MIT-licensed. <a href="https://github.com/MajidAsghariTabrizi/cmdproof">Source on GitHub</a> · <a href="https://github.com/marketplace/actions/cmdproof">GitHub Marketplace</a></p>
+  <p>CmdProof validates commands statically and never executes them. <code>VALID</code> is not execution approval and CmdProof is not a sandbox.</p>
+</footer>
+<script src="{root}/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def build_nav(current_slug: str) -> str:
+    parts: list[str] = []
+    for group, items in NAV:
+        parts.append('<div class="group"><p class="group-title">' + html.escape(group) + "</p><ul>")
+        for slug, title, _ in items:
+            current = ' aria-current="page"' if slug == current_slug else ""
+            parts.append(f'<li><a href="{rel_link(current_slug, slug)}"{current}>{html.escape(title)}</a></li>')
+        parts.append("</ul></div>")
+    return "\n".join(parts)
+
+
+def strip_html(text: str) -> str:
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def build(out_dir: Path) -> int:
+    try:
+        import markdown
+        from markdown.extensions.toc import slugify
+    except ImportError:
+        print("The 'markdown' package is required: python -m pip install markdown", file=sys.stderr)
+        return 1
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    (out_dir / "assets").mkdir(parents=True, exist_ok=True)
+    assets_ok: set[str] = set()
+    for repo_rel, out_rel in ASSET_MAP.items():
+        shutil.copy2(ROOT / repo_rel, out_dir / out_rel)
+        assets_ok.add(out_rel)
+    (out_dir / "assets" / "site.css").write_text(SITE_CSS, encoding="utf-8")
+    (out_dir / "assets" / "site.js").write_text(SITE_JS, encoding="utf-8")
+    assets_ok.update({"assets/site.css", "assets/site.js"})
+
+    today = dt.date.today().isoformat()
+    search_index: list[dict] = []
+    built_pages: list[str] = []
+    missing_sources: list[str] = []
+    for slug, (src_rel, title_override, desc_override) in PAGE_SOURCES.items():
+        src = ROOT / src_rel
+        if not src.is_file():
+            missing_sources.append(src_rel)
+            continue
+        md = markdown.Markdown(
+            extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
+            extension_configs={"toc": {"permalink": False}},
+        )
+        body = md.convert(src.read_text(encoding="utf-8"))
+        toc = md.toc or ""
+        body = rewrite_html_links(body, src_rel, slug)
+        toc = rewrite_html_links(toc, src_rel, slug)
+        if toc:
+            toc = '<details class="toc"><summary>On this page</summary>' + toc + "</details>"
+        title = title_override or NAV_TITLES.get(slug) or slug
+        description = desc_override or f"CmdProof documentation: {title}"
+        canonical = SITE_BASE + ("" if slug == "index" else slug + "/")
+        root_prefix = asset_prefix(slug).rstrip("/") or "."
+        nav = build_nav(slug)
+        page_html = PAGE_TEMPLATE.format(
+            root=root_prefix,
+            title=html.escape(title),
+            og_title=html.escape(title + " · CmdProof"),
+            description=html.escape(description, quote=True),
+            canonical=html.escape(canonical, quote=True),
+            site_base=SITE_BASE,
+            nav=nav,
+            toc=toc,
+            body=body,
+        )
+        target = out_dir / (page_dir(slug) if slug != "index" else "") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page_html, encoding="utf-8")
+        if slug != "index":
+            built_pages.append(slug)
+        plain = strip_html(body)
+        search_index.append(
+            {
+                "title": title,
+                "url": page_dir(slug),
+                "group": NAV_GROUPS.get(slug, ""),
+                "text": plain[:12000],
+            }
+        )
+    if missing_sources:
+        print("Missing page sources: " + ", ".join(missing_sources), file=sys.stderr)
+        return 1
+    (out_dir / "search-index.json").write_text(json.dumps(search_index, ensure_ascii=False), encoding="utf-8")
+    # Sitemap, robots, 404
+    urls = [SITE_BASE] + [SITE_BASE + slug + "/" for slug in built_pages]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url in urls:
+        sitemap.append(f"  <url><loc>{html.escape(url)}</loc><lastmod>{today}</lastmod></url>")
+    sitemap.append("</urlset>")
+    (out_dir / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+    (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_BASE}sitemap.xml\n", encoding="utf-8")
+    not_found = PAGE_TEMPLATE.replace("{body}", "<h1>Page not found</h1><p>The page you requested does not exist. Try the <a href=\"./\">home page</a> or search above.</p>").replace("{toc}", "")
+    not_found = (
+        not_found.replace("{root}", ".")
+        .replace("{title}", "Page not found")
+        .replace("{og_title}", "Page not found · CmdProof")
+        .replace("{description}", "Page not found")
+        .replace("{canonical}", SITE_BASE + "404.html")
+        .replace("{site_base}", SITE_BASE)
+        .replace("{nav}", build_nav("index"))
+    )
+    (out_dir / "404.html").write_text(not_found, encoding="utf-8")
+
+    # Broken internal link check
+    broken: list[tuple[str, str]] = []
+    page_files = list(out_dir.rglob("index.html"))
+    for pf in page_files:
+        text = pf.read_text(encoding="utf-8")
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', text):
+            href = html.unescape(m.group(1))
+            if href.startswith(("http://", "https://", "mailto:", "data:", "#", "//")):
+                continue
+            path = unquote(href.split("#", 1)[0])
+            if not path:
+                continue
+            candidate = (pf.parent / path).resolve()
+            if path.endswith("/"):
+                ok = (candidate / "index.html").exists()
+            else:
+                ok = candidate.exists()
+            if not ok:
+                broken.append((pf.relative_to(out_dir).as_posix(), href))
+    print(f"built {len(page_files)} pages into {out_dir} ({len(search_index)} search entries, {len(ASSET_MAP)} assets)")
+    if broken:
+        for page, href in broken:
+            print(f"BROKEN LINK {page} -> {href}", file=sys.stderr)
+        return 1
+    print("internal link check: 0 broken")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", default=str(ROOT / "site"))
+    args = parser.parse_args()
+    return build(Path(args.out))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MajidAsghariTabrizi/cmdproof",
+  "title": "CmdProof",
+  "description": "Catch invalid flags, subcommands and version mismatches before agents execute a CLI.",
+  "repository": {
+    "url": "https://github.com/MajidAsghariTabrizi/cmdproof",
+    "source": "github"
+  },
+  "websiteUrl": "https://majidasgharitabrizi.github.io/cmdproof/",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "cmdproof",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "valueHint": "command",
+          "value": "mcp"
+        },
+        {
+          "type": "positional",
+          "valueHint": "action",
+          "value": "serve"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/MajidAsghariTabrizi/cmdproof/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}

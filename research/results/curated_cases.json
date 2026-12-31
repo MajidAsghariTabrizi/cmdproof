@@ -1,0 +1,3607 @@
+[
+  {
+    "id": "valid-001",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest --verbose tests/",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-002",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest -q -x --maxfail=3 tests/test_api.py",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-003",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest -k 'not slow' -m smoke tests/",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-004",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest --tb=short --color=yes --capture=no --durations=10",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-005",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest --junit-xml=report.xml --import-mode=importlib --doctest-modules",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-006",
+    "category": "valid",
+    "tool": "pytest",
+    "input": "pytest -p no:cacheprovider --no-header --no-summary --lf",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-007",
+    "category": "valid",
+    "tool": "python",
+    "input": "python --version",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-008",
+    "category": "valid",
+    "tool": "python",
+    "input": "python -m pytest -x",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-009",
+    "category": "valid",
+    "tool": "python",
+    "input": "python -X dev -W error -u -OO script.py",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-010",
+    "category": "valid",
+    "tool": "python",
+    "input": "python -c 'print(1)' --anything-after",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-011",
+    "category": "valid",
+    "tool": "python3",
+    "input": "python3 -m venv .venv",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-012",
+    "category": "valid",
+    "tool": "git",
+    "input": "git status -sb",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-013",
+    "category": "valid",
+    "tool": "git",
+    "input": "git commit -m 'fix: typo' --amend --no-verify",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-014",
+    "category": "valid",
+    "tool": "git",
+    "input": "git push origin main --force-with-lease",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-015",
+    "category": "valid",
+    "tool": "git",
+    "input": "git pull --rebase origin main",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-016",
+    "category": "valid",
+    "tool": "git",
+    "input": "git log --oneline --graph --decorate -n 10",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-017",
+    "category": "valid",
+    "tool": "git",
+    "input": "git log --author='Jane' --grep='fix' --since='2 weeks ago'",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-018",
+    "category": "valid",
+    "tool": "git",
+    "input": "git diff --staged --stat",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-019",
+    "category": "valid",
+    "tool": "git",
+    "input": "git checkout -b feature/login",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-020",
+    "category": "valid",
+    "tool": "git",
+    "input": "git switch -c feature/login",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-021",
+    "category": "valid",
+    "tool": "git",
+    "input": "git stash push -u -m wip",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-022",
+    "category": "valid",
+    "tool": "git",
+    "input": "git stash pop --index",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-023",
+    "category": "valid",
+    "tool": "git",
+    "input": "git remote add origin git@example.com:x.git",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-024",
+    "category": "valid",
+    "tool": "git",
+    "input": "git worktree add ../wt -b topic",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-025",
+    "category": "valid",
+    "tool": "git",
+    "input": "git config --global user.name 'A'",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-026",
+    "category": "valid",
+    "tool": "git",
+    "input": "git config --type=path --get core.excludesfile",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-027",
+    "category": "valid",
+    "tool": "git",
+    "input": "git rev-parse --abbrev-ref HEAD",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-028",
+    "category": "valid",
+    "tool": "git",
+    "input": "git clone https://example.com/repo.git target",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-029",
+    "category": "valid",
+    "tool": "git",
+    "input": "git -C repo -c user.name=X commit -m x",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-030",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker ps -a --format json",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-031",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker run -it --rm -p 8080:80 nginx:latest",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-032",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker run --rm alpine sh -c 'echo hi'",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-033",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker build -t myapp:1.0 .",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-034",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker exec -it web sh",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-035",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker logs -f --tail 100 web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-036",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker image ls --filter dangling=true",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-037",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker image prune -a -f",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-038",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker container ls -a",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-039",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker network ls",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-040",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker volume rm data",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-041",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker system df",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-042",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker system prune -af",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-043",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker tag src:1 dst:2",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-044",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose up -d --build",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-045",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose down -v",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-046",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose logs -f --tail=50 web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-047",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose exec web sh",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-048",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose run --rm web pytest -q",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-049",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose ps --format json",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-050",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose build --no-cache",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-051",
+    "category": "valid",
+    "tool": "docker",
+    "input": "docker compose config --quiet",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-052",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl get pods",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-053",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl get pods -n prod -o wide",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-054",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl get pods --all-namespaces",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-055",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl describe pod web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-056",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl apply -f deployment.yaml",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-057",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl create deployment web --image=nginx",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-058",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl delete pod web --grace-period=0 --force",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-059",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl logs -f pod/web -c app",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-060",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl exec -it web -- sh",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-061",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl port-forward svc/web 8080:80",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-062",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl rollout status deployment/web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-063",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl rollout restart deployment/web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-064",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl config get-contexts",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-065",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl config use-context prod",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-066",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl config set-context prod --namespace=prod",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-067",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl explain pod.spec --recursive",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-068",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl top pods",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-069",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl top nodes",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-070",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl auth can-i create pods",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-071",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl set image deployment/web web=nginx:1.27",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-072",
+    "category": "valid",
+    "tool": "kubectl",
+    "input": "kubectl scale deployment web --replicas=3",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-073",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh auth status",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-074",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh auth login --with-token",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-075",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh repo clone owner/repo",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-076",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh repo view owner/repo --web",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-077",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh issue create --title 'Bug' --body 'Details'",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-078",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh issue list --state closed --limit 10",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-079",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh pr create --title 'x' --body 'y' --base main --fill",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-080",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh pr list --state open --assignee @me",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-081",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh pr view 12 --json title,state --jq .title",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-082",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh pr new --fill",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-083",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh pr merge 12 --squash --delete-branch",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-084",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh run list --workflow ci.yml",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-085",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh run view 12345 --log-failed",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-086",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh workflow run deploy.yml -f env=prod",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-087",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh release create v1.0 --generate-notes",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-088",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh api repos/{owner}/{repo} --jq .id",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-089",
+    "category": "valid",
+    "tool": "gh",
+    "input": "gh search repos cmdproof --limit 5",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-090",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm install",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-091",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm install --save-dev typescript",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-092",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm i -D typescript",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-093",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm ci --no-audit --no-fund",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-094",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm test -- --watch",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-095",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm run build -- --mode production",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-096",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm publish --access public --dry-run",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-097",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm view react version",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-098",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm ls --depth=0",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-099",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm audit fix",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-100",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm config get registry",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-101",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm cache clean --force",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-102",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm install --no-save",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-103",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm install --save-dev=false",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-104",
+    "category": "valid",
+    "tool": "npm",
+    "input": "npm --version",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-105",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm install",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-106",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm add -D typescript",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-107",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm add --save-dev vitest",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-108",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm remove lodash",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-109",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm run build",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-110",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm test -- --watch",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-111",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm --filter web run build",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-112",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm -r exec tsc",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-113",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm dlx create-vite",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-114",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm exec vitest run",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-115",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm publish --access public",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-116",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm store prune",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-117",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm why react",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-118",
+    "category": "valid",
+    "tool": "pnpm",
+    "input": "pnpm --version",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-119",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv --version",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-120",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv sync --all-extras --frozen",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-121",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv lock --upgrade",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-122",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv add --dev requests",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-123",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv remove httpx",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-124",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv run pytest -x --tb=short",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-125",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv run --with requests python script.py",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-126",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv tool install ruff",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-127",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv tool run ruff check .",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-128",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv pip install -e '.[dev]'",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-129",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv pip compile requirements.in -o requirements.txt",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-130",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv python install 3.12",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-131",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv venv --python 3.12",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-132",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv build --wheel",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-133",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv cache clean",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-134",
+    "category": "valid",
+    "tool": "uv",
+    "input": "uv init myproj --lib",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-135",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "sudo -u root git status",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-136",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "env FOO=1 FOO2=2 pytest -q",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-137",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "timeout 30 docker ps -a",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-138",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "command git status",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-139",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "time -p pytest -q",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-140",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "nohup pytest -x",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-141",
+    "category": "valid",
+    "tool": "wrapper",
+    "input": "sudo env FOO=1 pytest -q",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-142",
+    "category": "valid",
+    "tool": "pytest",
+    "input": [
+      "pytest",
+      "--verbose",
+      "tests/"
+    ],
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "valid-143",
+    "category": "valid-warning",
+    "tool": "pytest",
+    "input": "pytest --tb=short --tb=long",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [
+      "DUPLICATE_CONFLICT"
+    ],
+    "actual_codes": [
+      "DUPLICATE_CONFLICT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-001",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --verbsoe",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--verbose",
+    "actual_suggestion": "--verbose",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-002",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --tb=wrong",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-003",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --color=maybe",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-004",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --maxfail",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-005",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest -k",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-006",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --unknown-flag",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-007",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest -Z",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-008",
+    "category": "invalid",
+    "tool": "pytest",
+    "input": "pytest --verbsoe --tb=wrong",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE",
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE",
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": "--verbose",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-009",
+    "category": "invalid",
+    "tool": "python",
+    "input": "python --badopt",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-010",
+    "category": "invalid",
+    "tool": "python",
+    "input": "python -m",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-011",
+    "category": "invalid",
+    "tool": "python",
+    "input": "python -c",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-012",
+    "category": "invalid",
+    "tool": "python",
+    "input": "python --check-hash-based-pycs=sometimes",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-013",
+    "category": "invalid",
+    "tool": "python",
+    "input": "python -z script.py",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-014",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git comit -m x",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "commit",
+    "actual_suggestion": "commit",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-015",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git status --badopt",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-016",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git status --verbos",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--verbose",
+    "actual_suggestion": "--verbose",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-017",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git commit -m",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-018",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git commit --amend --no-verify=yes",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-019",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git remote add origin",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-020",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git stash pop --bad",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-021",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git stash foo",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-022",
+    "category": "invalid",
+    "tool": "git",
+    "input": "git --badglobal status",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-023",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker run --invalid-flag",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT",
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT",
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-024",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker run",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-025",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker ps --formatt json",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--format",
+    "actual_suggestion": "--format",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-026",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker push",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-027",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker exec",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-028",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker build --tag",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-029",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker compose up --invalid-flag",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-030",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker compose up --detatch",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--detach",
+    "actual_suggestion": "--detach",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-031",
+    "category": "invalid",
+    "tool": "docker",
+    "input": "docker compose exec",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-032",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl get pods --namespce prod",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--namespace",
+    "actual_suggestion": "--namespace",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-033",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl rollut status deploy/web",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "rollout",
+    "actual_suggestion": "rollout",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-034",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl get pods --namespace",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-035",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl apply --fil deployment.yaml",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--filename",
+    "actual_suggestion": "--filename",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-036",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl get pods -Z",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-037",
+    "category": "invalid",
+    "tool": "kubectl",
+    "input": "kubectl config use-contxt prod",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "use-context",
+    "actual_suggestion": "use-context",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-038",
+    "category": "invalid",
+    "tool": "gh",
+    "input": "gh pr create --titel x",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--title",
+    "actual_suggestion": "--title",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-039",
+    "category": "invalid",
+    "tool": "gh",
+    "input": "gh pr creat",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "create",
+    "actual_suggestion": "create",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-040",
+    "category": "invalid",
+    "tool": "gh",
+    "input": "gh pr create --bogus",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-041",
+    "category": "invalid",
+    "tool": "gh",
+    "input": "gh issue list --stae open",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--state",
+    "actual_suggestion": "--state",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-042",
+    "category": "invalid",
+    "tool": "gh",
+    "input": "gh auth statu",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "status",
+    "actual_suggestion": "status",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-043",
+    "category": "invalid",
+    "tool": "npm",
+    "input": "npm install --save-devv",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--save-dev",
+    "actual_suggestion": "--save-dev",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-044",
+    "category": "invalid",
+    "tool": "npm",
+    "input": "npm instaall",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "install",
+    "actual_suggestion": "install",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-045",
+    "category": "invalid",
+    "tool": "npm",
+    "input": "npm install --save-dev=maybe",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-046",
+    "category": "invalid",
+    "tool": "pnpm",
+    "input": "pnpm instal",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "install",
+    "actual_suggestion": "install",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-047",
+    "category": "invalid",
+    "tool": "pnpm",
+    "input": "pnpm add --save-devv",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": "--save-dev",
+    "actual_suggestion": "--save-dev",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-048",
+    "category": "invalid",
+    "tool": "uv",
+    "input": "uv pip instll foo",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "install",
+    "actual_suggestion": "install",
+    "exact_match": true
+  },
+  {
+    "id": "invalid-049",
+    "category": "invalid",
+    "tool": "uv",
+    "input": "uv sync --no-such-flag",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-050",
+    "category": "invalid",
+    "tool": "uv",
+    "input": "uv pip install --index-url",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "DEPRECATED_OPTION",
+      "MISSING_OPTION_VALUE"
+    ],
+    "actual_codes": [
+      "DEPRECATED_OPTION",
+      "MISSING_OPTION_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-051",
+    "category": "invalid",
+    "tool": "wrapper",
+    "input": "sudo -Z ls",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "actual_codes": [
+      "UNKNOWN_OPTION"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-052",
+    "category": "invalid",
+    "tool": "wrapper",
+    "input": "timeout abc docker ps",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "INVALID_ARGUMENT_VALUE"
+    ],
+    "actual_codes": [
+      "INVALID_ARGUMENT_VALUE"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-053",
+    "category": "invalid",
+    "tool": "wrapper",
+    "input": "timeout 5",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-054",
+    "category": "invalid",
+    "tool": "wrapper",
+    "input": "nohup",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "actual_codes": [
+      "MISSING_REQUIRED_ARGUMENT"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "invalid-055",
+    "category": "invalid",
+    "tool": "wrapper",
+    "input": "sudo git comit -m x",
+    "expected_status": "INVALID",
+    "actual_status": "INVALID",
+    "expected_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "actual_codes": [
+      "UNKNOWN_SUBCOMMAND"
+    ],
+    "expected_suggestion": "commit",
+    "actual_suggestion": "commit",
+    "exact_match": true
+  },
+  {
+    "id": "unverified-001",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "pip install requests",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-002",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "foo --bar",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-003",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "sudo -E apt-get update",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-004",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "env -S 'pytest -q'",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-005",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "git my-custom-alias --flag",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-006",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "docker buildx build --platform linux/amd64 .",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-007",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "npm install --some-unknown-config-key",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-008",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "pnpm lint",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unverified-009",
+    "category": "unverified",
+    "tool": "unknown",
+    "input": "pnpm add --unknown-rc-key foo",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "actual_codes": [
+      "UNVERIFIED_COMMAND"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-001",
+    "category": "version",
+    "tool": "pytest",
+    "input": "pytest --verbose",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-002",
+    "category": "version",
+    "tool": "pytest",
+    "input": "pytest --verbose",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-003",
+    "category": "version",
+    "tool": "python",
+    "input": "python -V",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-004",
+    "category": "version",
+    "tool": "python",
+    "input": "python -V",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-005",
+    "category": "version",
+    "tool": "docker",
+    "input": "docker ps",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-006",
+    "category": "version",
+    "tool": "docker",
+    "input": "docker ps",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-007",
+    "category": "version",
+    "tool": "uv",
+    "input": "uv sync",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-008",
+    "category": "version",
+    "tool": "uv",
+    "input": "uv sync",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-009",
+    "category": "version",
+    "tool": "kubectl",
+    "input": "kubectl get pods",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-010",
+    "category": "version",
+    "tool": "kubectl",
+    "input": "kubectl get pods",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-011",
+    "category": "version",
+    "tool": "gh",
+    "input": "gh pr list",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-012",
+    "category": "version",
+    "tool": "gh",
+    "input": "gh pr list",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-013",
+    "category": "version",
+    "tool": "npm",
+    "input": "npm install",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-014",
+    "category": "version",
+    "tool": "npm",
+    "input": "npm install",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-015",
+    "category": "version",
+    "tool": "pnpm",
+    "input": "pnpm install",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-016",
+    "category": "version",
+    "tool": "pnpm",
+    "input": "pnpm install",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-017",
+    "category": "version",
+    "tool": "git",
+    "input": "git status",
+    "expected_status": "VALID",
+    "actual_status": "VALID",
+    "expected_codes": [],
+    "actual_codes": [],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "version-018",
+    "category": "version",
+    "tool": "git",
+    "input": "git status",
+    "expected_status": "UNVERIFIED",
+    "actual_status": "UNVERIFIED",
+    "expected_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "actual_codes": [
+      "VERSION_MISMATCH"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-001",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status && git add .",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-002",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status || true",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-003",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status; git add .",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-004",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status | cat",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-005",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status &",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-006",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status > out.txt",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-007",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status < in.txt",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-008",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest $(echo hi)",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-009",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest `echo hi`",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-010",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest $HOME",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-011",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest ${HOME}",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-012",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest $(echo test)",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-013",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest \n git status",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-014",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "git status\ngit add .",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-015",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "(cd repo && git status)",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-016",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "FOO=bar",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-017",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-018",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "   ",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-019",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest 'unterminated",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-020",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest \"unterminated",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-021",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest trailing\\",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  },
+  {
+    "id": "unsupported-022",
+    "category": "unsupported-syntax",
+    "tool": "shell",
+    "input": "pytest --verbose \u0007",
+    "expected_status": "UNSUPPORTED",
+    "actual_status": "UNSUPPORTED",
+    "expected_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "actual_codes": [
+      "UNSUPPORTED_SYNTAX"
+    ],
+    "expected_suggestion": null,
+    "actual_suggestion": null,
+    "exact_match": true
+  }
+]

@@ -1,0 +1,731 @@
+{
+  "meta": {
+    "generated_at": "2026-12-31T15:06:19+00:00",
+    "version": "0.2.0",
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "curated": {
+    "total_cases": 247,
+    "exact_matches": 247,
+    "exact_accuracy_pct": 100.0,
+    "suggestion_cases": 19,
+    "suggestion_hits": 19,
+    "suggestion_accuracy_pct": 100.0,
+    "latency_ms": {
+      "mean": 0.925,
+      "median": 0.339,
+      "p95": 2.652,
+      "samples": 247
+    },
+    "by_tool": {
+      "docker": {
+        "total": 33,
+        "exact": 33,
+        "status_ok": 33,
+        "codes_ok": 33,
+        "accuracy_pct": 100.0
+      },
+      "gh": {
+        "total": 24,
+        "exact": 24,
+        "status_ok": 24,
+        "codes_ok": 24,
+        "accuracy_pct": 100.0
+      },
+      "git": {
+        "total": 29,
+        "exact": 29,
+        "status_ok": 29,
+        "codes_ok": 29,
+        "accuracy_pct": 100.0
+      },
+      "kubectl": {
+        "total": 29,
+        "exact": 29,
+        "status_ok": 29,
+        "codes_ok": 29,
+        "accuracy_pct": 100.0
+      },
+      "npm": {
+        "total": 20,
+        "exact": 20,
+        "status_ok": 20,
+        "codes_ok": 20,
+        "accuracy_pct": 100.0
+      },
+      "pnpm": {
+        "total": 18,
+        "exact": 18,
+        "status_ok": 18,
+        "codes_ok": 18,
+        "accuracy_pct": 100.0
+      },
+      "pytest": {
+        "total": 18,
+        "exact": 18,
+        "status_ok": 18,
+        "codes_ok": 18,
+        "accuracy_pct": 100.0
+      },
+      "python": {
+        "total": 11,
+        "exact": 11,
+        "status_ok": 11,
+        "codes_ok": 11,
+        "accuracy_pct": 100.0
+      },
+      "python3": {
+        "total": 1,
+        "exact": 1,
+        "status_ok": 1,
+        "codes_ok": 1,
+        "accuracy_pct": 100.0
+      },
+      "shell": {
+        "total": 22,
+        "exact": 22,
+        "status_ok": 22,
+        "codes_ok": 22,
+        "accuracy_pct": 100.0
+      },
+      "unknown": {
+        "total": 9,
+        "exact": 9,
+        "status_ok": 9,
+        "codes_ok": 9,
+        "accuracy_pct": 100.0
+      },
+      "uv": {
+        "total": 21,
+        "exact": 21,
+        "status_ok": 21,
+        "codes_ok": 21,
+        "accuracy_pct": 100.0
+      },
+      "wrapper": {
+        "total": 12,
+        "exact": 12,
+        "status_ok": 12,
+        "codes_ok": 12,
+        "accuracy_pct": 100.0
+      }
+    },
+    "by_category": {
+      "invalid": {
+        "total": 55,
+        "exact": 55,
+        "status_ok": 55,
+        "codes_ok": 55,
+        "accuracy_pct": 100.0
+      },
+      "unsupported-syntax": {
+        "total": 22,
+        "exact": 22,
+        "status_ok": 22,
+        "codes_ok": 22,
+        "accuracy_pct": 100.0
+      },
+      "unverified": {
+        "total": 9,
+        "exact": 9,
+        "status_ok": 9,
+        "codes_ok": 9,
+        "accuracy_pct": 100.0
+      },
+      "valid": {
+        "total": 142,
+        "exact": 142,
+        "status_ok": 142,
+        "codes_ok": 142,
+        "accuracy_pct": 100.0
+      },
+      "valid-warning": {
+        "total": 1,
+        "exact": 1,
+        "status_ok": 1,
+        "codes_ok": 1,
+        "accuracy_pct": 100.0
+      },
+      "version": {
+        "total": 18,
+        "exact": 18,
+        "status_ok": 18,
+        "codes_ok": 18,
+        "accuracy_pct": 100.0
+      }
+    }
+  },
+  "synthetic": {
+    "total_mutations": 205,
+    "skipped_generation": 0,
+    "detected": 188,
+    "detection_rate_pct": 91.71,
+    "false_valid": 4,
+    "false_valid_rate_pct": 1.95,
+    "non_valid_results": 201,
+    "any_suggestion_given": 188,
+    "any_suggestion_rate_pct": 93.53,
+    "exact_suggestion_matches": 188,
+    "exact_suggestion_rate_pct": 91.71,
+    "exact_suggestion_given_non_valid_pct": 93.53,
+    "latency_ms": {
+      "mean": 1.008,
+      "median": 0.784,
+      "p95": 2.247,
+      "samples": 205
+    },
+    "by_tool": {
+      "docker": {
+        "total": 30,
+        "detected": 28,
+        "suggestion_exact": 29,
+        "false_valid": 0,
+        "detection_rate_pct": 93.33,
+        "suggestion_exact_pct": 96.67
+      },
+      "gh": {
+        "total": 37,
+        "detected": 32,
+        "suggestion_exact": 32,
+        "false_valid": 0,
+        "detection_rate_pct": 86.49,
+        "suggestion_exact_pct": 86.49
+      },
+      "git": {
+        "total": 34,
+        "detected": 34,
+        "suggestion_exact": 34,
+        "false_valid": 0,
+        "detection_rate_pct": 100.0,
+        "suggestion_exact_pct": 100.0
+      },
+      "kubectl": {
+        "total": 28,
+        "detected": 28,
+        "suggestion_exact": 28,
+        "false_valid": 0,
+        "detection_rate_pct": 100.0,
+        "suggestion_exact_pct": 100.0
+      },
+      "npm": {
+        "total": 24,
+        "detected": 19,
+        "suggestion_exact": 17,
+        "false_valid": 2,
+        "detection_rate_pct": 79.17,
+        "suggestion_exact_pct": 70.83
+      },
+      "pnpm": {
+        "total": 16,
+        "detected": 12,
+        "suggestion_exact": 13,
+        "false_valid": 1,
+        "detection_rate_pct": 75.0,
+        "suggestion_exact_pct": 81.25
+      },
+      "pytest": {
+        "total": 10,
+        "detected": 10,
+        "suggestion_exact": 10,
+        "false_valid": 0,
+        "detection_rate_pct": 100.0,
+        "suggestion_exact_pct": 100.0
+      },
+      "python": {
+        "total": 2,
+        "detected": 1,
+        "suggestion_exact": 1,
+        "false_valid": 1,
+        "detection_rate_pct": 50.0,
+        "suggestion_exact_pct": 50.0
+      },
+      "uv": {
+        "total": 24,
+        "detected": 24,
+        "suggestion_exact": 24,
+        "false_valid": 0,
+        "detection_rate_pct": 100.0,
+        "suggestion_exact_pct": 100.0
+      }
+    },
+    "by_mutation": {
+      "flag-adjacent-swap": {
+        "total": 90,
+        "detected": 81,
+        "suggestion_exact": 83,
+        "false_valid": 4,
+        "detection_rate_pct": 90.0,
+        "suggestion_exact_pct": 92.22
+      },
+      "subcommand-adjacent-swap": {
+        "total": 115,
+        "detected": 107,
+        "suggestion_exact": 105,
+        "false_valid": 0,
+        "detection_rate_pct": 93.04,
+        "suggestion_exact_pct": 91.3
+      }
+    },
+    "returned_unverified_count": 11,
+    "returned_invalid_but_code_or_suggestion_mismatch": 4,
+    "failure_or_mismatch_count": 19,
+    "failures_sample": [
+      {
+        "id": "syn-flag-012",
+        "mutation": "flag-adjacent-swap",
+        "tool": "python",
+        "command": "python -c 'print(1)' --naything-after",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [],
+        "expected_suggestion": "--anything-after",
+        "actual_suggestion": null,
+        "actual_status": "VALID"
+      },
+      {
+        "id": "syn-sub-048",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "docker",
+        "command": "docker sp -a --format json",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "ps",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-053",
+        "mutation": "flag-adjacent-swap",
+        "tool": "docker",
+        "command": "docker logs -f --atil 100 web",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNEXPECTED_ARGUMENT",
+          "UNKNOWN_OPTION"
+        ],
+        "expected_suggestion": "--tail",
+        "actual_suggestion": "--tail",
+        "actual_status": "INVALID"
+      },
+      {
+        "id": "syn-sub-121",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp create --title 'x' --body 'y' --base main --fill",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "pr",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-sub-124",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp list --state open --assignee @me",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "pr",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-sub-126",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp view 12 --json title,state --jq .title",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "pr",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-sub-128",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp new --fill",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "pr",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-sub-131",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp merge 12 --squash --delete-branch",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "pr",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-145",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm ci --on-audit --no-fund",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "--no-audit",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-146",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm ci --no-audit --on-fund",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "--no-fund",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-147",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm test -- --awtch",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [],
+        "expected_suggestion": "--watch",
+        "actual_suggestion": null,
+        "actual_status": "VALID"
+      },
+      {
+        "id": "syn-sub-148",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "npm",
+        "command": "npm etst -- --watch",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "expected_suggestion": "test",
+        "actual_suggestion": null,
+        "actual_status": "INVALID"
+      },
+      {
+        "id": "syn-flag-149",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm run build -- --omde production",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [],
+        "expected_suggestion": "--mode",
+        "actual_suggestion": null,
+        "actual_status": "VALID"
+      },
+      {
+        "id": "syn-sub-156",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "npm",
+        "command": "npm sl --depth=0",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "expected_suggestion": "ls",
+        "actual_suggestion": null,
+        "actual_status": "INVALID"
+      },
+      {
+        "id": "syn-flag-161",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm install --on-save",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "--no-save",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-sub-171",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm urn build",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "run",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-172",
+        "mutation": "flag-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm test -- --awtch",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [],
+        "expected_suggestion": "--watch",
+        "actual_suggestion": null,
+        "actual_status": "VALID"
+      },
+      {
+        "id": "syn-sub-173",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm etst -- --watch",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "test",
+        "actual_suggestion": null,
+        "actual_status": "UNVERIFIED"
+      },
+      {
+        "id": "syn-flag-174",
+        "mutation": "flag-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm --iflter web run build",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNKNOWN_OPTION",
+          "UNVERIFIED_COMMAND"
+        ],
+        "expected_suggestion": "--filter",
+        "actual_suggestion": "--filter",
+        "actual_status": "INVALID"
+      }
+    ],
+    "valid_returned_examples": [
+      {
+        "id": "syn-flag-012",
+        "mutation": "flag-adjacent-swap",
+        "tool": "python",
+        "command": "python -c 'print(1)' --naything-after",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "expected_suggestion": "--anything-after"
+      },
+      {
+        "id": "syn-flag-147",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm test -- --awtch",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "expected_suggestion": "--watch"
+      },
+      {
+        "id": "syn-flag-149",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm run build -- --omde production",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "expected_suggestion": "--mode"
+      },
+      {
+        "id": "syn-flag-172",
+        "mutation": "flag-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm test -- --awtch",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "expected_suggestion": "--watch"
+      }
+    ],
+    "unverified_examples": [
+      {
+        "id": "syn-sub-048",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "docker",
+        "command": "docker sp -a --format json",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-121",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp create --title 'x' --body 'y' --base main --fill",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-124",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp list --state open --assignee @me",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-126",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp view 12 --json title,state --jq .title",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-128",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp new --fill",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-131",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "gh",
+        "command": "gh rp merge 12 --squash --delete-branch",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-flag-145",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm ci --on-audit --no-fund",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-flag-146",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm ci --no-audit --on-fund",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-flag-161",
+        "mutation": "flag-adjacent-swap",
+        "tool": "npm",
+        "command": "npm install --on-save",
+        "expected_codes": [
+          "UNKNOWN_OPTION"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-171",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm urn build",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      },
+      {
+        "id": "syn-sub-173",
+        "mutation": "subcommand-adjacent-swap",
+        "tool": "pnpm",
+        "command": "pnpm etst -- --watch",
+        "expected_codes": [
+          "UNKNOWN_SUBCOMMAND"
+        ],
+        "actual_codes": [
+          "UNVERIFIED_COMMAND"
+        ]
+      }
+    ]
+  }
+}

@@ -47,9 +47,12 @@ Pull request validation and reporting.
 
 ### Changed
 
-- Release workflow uses tag-specific notes when present and otherwise GitHub's
-  generated release notes (no hardcoded version notes).
-- Version bumped to 0.2.0.
+- `mcp>=2.4,<3` is now a default dependency so `pip install cmdproof` and
+  `uvx cmdproof mcp serve` include the MCP server without extras (the `[mcp]`
+  extra remains as a compatibility alias). Release workflow uses tag-specific
+  notes when present and otherwise GitHub's generated release notes.
+- Version bumped to 0.2.0. Added the MCP Registry ownership marker
+  (`mcp-name`) to the README and a validated `server.json` metadata file.
 
 ## [0.1.0] - 2026-12-31
 
