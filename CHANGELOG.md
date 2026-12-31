@@ -7,6 +7,12 @@ output schema as versioned separately (`schema_version: "1"`).
 
 ## [Unreleased]
 
+### Added
+
+- `cmdproof scan --format markdown` emits the existing bounded, escaped scan
+  summary to stdout for any CI platform, without requiring GitHub settings or
+  changing policy exit codes.
+
 ## [0.2.0] - 2026-12-31
 
 Pull request validation and reporting.
