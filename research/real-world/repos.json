@@ -1,0 +1,441 @@
+[
+ {
+  "repository": "aaif-goose/goose",
+  "url": "https://github.com/aaif-goose/goose.git",
+  "sha": "250d77def390b48065d22aa8841e1404361b69d8",
+  "commit_date": "2026-12-24T16:35:10Z",
+  "docs_paths": [
+   "documentation",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/goose"
+  ]
+ },
+ {
+  "repository": "apache/superset",
+  "url": "https://github.com/apache/superset.git",
+  "sha": "98690af7bfc274fe0a2254460cc0e40b0134202d",
+  "commit_date": "2026-12-31T06:31:12-08:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/apache__superset"
+  ]
+ },
+ {
+  "repository": "aquasecurity/trivy",
+  "url": "https://github.com/aquasecurity/trivy.git",
+  "sha": "acbef9ad6efb213b8e1851a54dc71d1418af9c92",
+  "commit_date": "2026-12-30T10:00:07Z",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/aquasecurity__trivy"
+  ]
+ },
+ {
+  "repository": "astral-sh/uv",
+  "url": "https://github.com/astral-sh/uv.git",
+  "sha": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+  "commit_date": "2026-12-23T22:58:52-05:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/uv"
+  ]
+ },
+ {
+  "repository": "cli/cli",
+  "url": "https://github.com/cli/cli.git",
+  "sha": "fea3a83c6647560cbab9245ac8c3056a7c78e646",
+  "commit_date": "2026-12-30T09:55:23-05:00",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/cli__cli"
+  ]
+ },
+ {
+  "repository": "cline/cline",
+  "url": "https://github.com/cline/cline.git",
+  "sha": "9989d14323e87ca176c90916100e9437751b9129",
+  "commit_date": "2026-12-16T11:26:01-08:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/cline"
+  ]
+ },
+ {
+  "repository": "docker/cli",
+  "url": "https://github.com/docker/cli.git",
+  "sha": "0fd480722286da80ac4d4210f56102c5b9100efe",
+  "commit_date": "2026-12-30T09:20:28+01:00",
+  "docs_paths": [
+   "docs",
+   "man",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/docker-cli"
+  ]
+ },
+ {
+  "repository": "docker/compose",
+  "url": "https://github.com/docker/compose.git",
+  "sha": "051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c",
+  "commit_date": "2026-12-18T14:56:47+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/compose"
+  ]
+ },
+ {
+  "repository": "docling-project/docling",
+  "url": "https://github.com/docling-project/docling.git",
+  "sha": "543dd3db7955d24830fad382de9ccba7e4dfa36c",
+  "commit_date": "2026-12-31T15:44:17+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/docling-project__docling"
+  ]
+ },
+ {
+  "repository": "go-task/task",
+  "url": "https://github.com/go-task/task.git",
+  "sha": "4c185856d69ca9924e9d7340b9aa2489a62ee4fe",
+  "commit_date": "2026-12-25T16:36:43+01:00",
+  "docs_paths": [
+   "website",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/go-task__task"
+  ]
+ },
+ {
+  "repository": "google-gemini/gemini-cli",
+  "url": "https://github.com/google-gemini/gemini-cli.git",
+  "sha": "4b0312ccb8e66991d2d927894b1baf2eaf4c3268",
+  "commit_date": "2026-12-30T17:43:15-05:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/gemini-cli"
+  ]
+ },
+ {
+  "repository": "goreleaser/goreleaser",
+  "url": "https://github.com/goreleaser/goreleaser.git",
+  "sha": "700336b7da3b063d596d6b7fd29ec7e128d1155a",
+  "commit_date": "2026-12-31T13:10:53Z",
+  "docs_paths": [
+   "www",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/goreleaser__goreleaser"
+  ]
+ },
+ {
+  "repository": "huggingface/huggingface_hub",
+  "url": "https://github.com/huggingface/huggingface_hub.git",
+  "sha": "65088f072f2a8bffa1e95ede6918bcebbcd741de",
+  "commit_date": "2026-12-31T10:36:25+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/huggingface__huggingface_hub"
+  ]
+ },
+ {
+  "repository": "huggingface/smolagents",
+  "url": "https://github.com/huggingface/smolagents.git",
+  "sha": "e31bf18292d54d7708759a6b026f88f7cf06b6cc",
+  "commit_date": "2026-12-24T09:07:40+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/huggingface__smolagents"
+  ]
+ },
+ {
+  "repository": "kubernetes/website",
+  "url": "https://github.com/kubernetes/website.git",
+  "sha": "0a7f2183b754f8252dbf1e2161837d6ecc1dd067",
+  "commit_date": "2026-12-31T15:04:22Z",
+  "docs_paths": [
+   "content/en/docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/k8s-website"
+  ]
+ },
+ {
+  "repository": "langgenius/dify",
+  "url": "https://github.com/langgenius/dify.git",
+  "sha": "fb80c51c13c98d4cfe8633a3cfaa1cd8967867dc",
+  "commit_date": "2026-12-31T05:11:08Z",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/langgenius__dify"
+  ]
+ },
+ {
+  "repository": "npm/cli",
+  "url": "https://github.com/npm/cli.git",
+  "sha": "7acc37758c66bd6c7fb04d80e21b61c2e886a71a",
+  "commit_date": "2026-12-16T17:32:12-08:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/npm-cli"
+  ]
+ },
+ {
+  "repository": "pydantic/pydantic-ai",
+  "url": "https://github.com/pydantic/pydantic-ai.git",
+  "sha": "89b3fac60bb227f6222f7f096e770dbc0b277875",
+  "commit_date": "2026-12-31T09:55:09Z",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/pydantic__pydantic-ai"
+  ]
+ },
+ {
+  "repository": "QwenLM/qwen-code",
+  "url": "https://github.com/QwenLM/qwen-code.git",
+  "sha": "2c2907a15cf9b97f0fe8e8f82cba9c55f3b423ae",
+  "commit_date": "2026-12-31T23:23:57+08:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/qwen-code"
+  ]
+ },
+ {
+  "repository": "renovatebot/renovate",
+  "url": "https://github.com/renovatebot/renovate.git",
+  "sha": "11cc7e46057e8f55bfcd8088864f6505c0a2fa2c",
+  "commit_date": "2026-12-31T15:24:34Z",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/renovatebot__renovate"
+  ]
+ },
+ {
+  "repository": "starship/starship",
+  "url": "https://github.com/starship/starship.git",
+  "sha": "b979ef7aacca527904716ebac3cc5fb047abbe9e",
+  "commit_date": "2026-12-31T16:15:07+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/starship__starship"
+  ]
+ },
+ {
+  "repository": "supabase/cli",
+  "url": "https://github.com/supabase/cli.git",
+  "sha": "20733943da7f35ccafcc878981d01fbaf1c3455d",
+  "commit_date": "2026-12-31T08:33:53Z",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/supabase__cli"
+  ]
+ },
+ {
+  "repository": "SWE-agent/mini-swe-agent",
+  "url": "https://github.com/SWE-agent/mini-swe-agent.git",
+  "sha": "eea7bc9f9c5eed05a176203c4eb8734c95d26e1e",
+  "commit_date": "2026-12-18T23:49:01+01:00",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/mini-swe-agent"
+  ]
+ },
+ {
+  "repository": "SWE-agent/SWE-agent",
+  "url": "https://github.com/SWE-agent/SWE-agent.git",
+  "sha": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "commit_date": "2026-07-16T11:21:18-04:00",
+  "docs_paths": [
+   "docs",
+   "README.md",
+   "CONTRIBUTING.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "growth-contrib/swe-agent"
+  ]
+ },
+ {
+  "repository": "SWE-bench/SWE-bench",
+  "url": "https://github.com/SWE-bench/SWE-bench.git",
+  "sha": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "commit_date": "2026-09-02T01:50:34Z",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/SWE-bench__SWE-bench"
+  ]
+ },
+ {
+  "repository": "vllm-project/vllm",
+  "url": "https://github.com/vllm-project/vllm.git",
+  "sha": "471a75da991d85a0beef836836b3bd62e3cb162c",
+  "commit_date": "2026-12-31T08:44:55-06:00",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/vllm-project__vllm"
+  ]
+ },
+ {
+  "repository": "openai/codex",
+  "url": "https://github.com/openai/codex.git",
+  "sha": "cfbdbdcc4a6308425c91e70d30fca332f1bdd530",
+  "commit_date": "2026-12-28T16:19:28Z",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/openai__codex"
+  ]
+ },
+ {
+  "repository": "EleutherAI/lm-evaluation-harness",
+  "url": "https://github.com/EleutherAI/lm-evaluation-harness.git",
+  "sha": "65a25f43a712bceced763bcb2a1e31e16936253f",
+  "commit_date": "2026-12-21T19:44:08+05:00",
+  "docs_paths": [
+   "docs",
+   "README.md"
+  ],
+  "adapter": null,
+  "cache_dirs": [
+   "m03-research/EleutherAI__lm-evaluation-harness"
+  ]
+ },
+ {
+  "repository": "pytest-dev/pytest",
+  "url": "https://github.com/pytest-dev/pytest.git",
+  "sha": "653e9c293291b41b9681f814cdfd15bae43b9cfa",
+  "commit_date": "2026-12-29T18:39:11Z",
+  "docs_paths": [
+   "doc/en"
+  ],
+  "adapter": "rst",
+  "cache_dirs": [
+   "growth-contrib/pytest"
+  ]
+ },
+ {
+  "repository": "tldr-pages/tldr",
+  "url": "https://github.com/tldr-pages/tldr.git",
+  "sha": "da6387bb381128e914f2ac09100e2bc46d1a6970",
+  "commit_date": "2026-12-31T14:06:03+02:00",
+  "docs_paths": [
+   "pages"
+  ],
+  "adapter": "tldr",
+  "cache_dirs": [
+   "growth-contrib/tldr"
+  ]
+ }
+]

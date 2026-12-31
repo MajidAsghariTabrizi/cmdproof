@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="490" viewBox="0 0 980 490" role="img" aria-labelledby="t d">
+<title id="t">Raw CmdProof status by supported CLI</title><desc id="d">How CmdProof 0.2.0 classified commands whose executable is one of its supported CLIs (git, docker, kubectl, gh, npm, uv, pytest, pnpm); INVALID includes spec-gap false positives.</desc>
+<rect width="980" height="490" fill="#ffffff"/>
+<text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#111827">Raw CmdProof status by supported CLI</text>
+<text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4b5563">How CmdProof 0.2.0 classified commands whose executable is one of its supported CLIs (git, docker, kubectl, gh, npm, uv, pytest, pnpm); INVALID includes spec-gap false positives.</text>
+<rect x="24" y="72" width="14" height="14" rx="2" fill="#15803d"/>
+<text x="44" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111827">VALID</text>
+<rect x="152" y="72" width="14" height="14" rx="2" fill="#b91c1c"/>
+<text x="172" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111827">INVALID</text>
+<rect x="280" y="72" width="14" height="14" rx="2" fill="#b45309"/>
+<text x="300" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111827">UNVERIFIED</text>
+<rect x="408" y="72" width="14" height="14" rx="2" fill="#6b7280"/>
+<text x="428" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#111827">UNSUPPORTED</text>
+<text x="128" y="134" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">kubectl</text>
+<rect x="140" y="119" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="119" width="596.4" height="22" fill="#15803d"/>
+<text x="438.2" y="134" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">1,831</text>
+<rect x="736.4" y="119" width="4.6" height="22" fill="#b91c1c"/>
+<rect x="740.9" y="119" width="12.1" height="22" fill="#b45309"/>
+<rect x="753.0" y="119" width="127.0" height="22" fill="#6b7280"/>
+<text x="816.5" y="134" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">390</text>
+<text x="886.0" y="134" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">2,272</text>
+<text x="128" y="174" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">docker</text>
+<rect x="140" y="159" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="159" width="379.8" height="22" fill="#15803d"/>
+<text x="329.9" y="174" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">1,166</text>
+<rect x="519.8" y="159" width="5.2" height="22" fill="#b91c1c"/>
+<rect x="525.0" y="159" width="26.1" height="22" fill="#b45309"/>
+<rect x="551.0" y="159" width="88.9" height="22" fill="#6b7280"/>
+<text x="595.5" y="174" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">273</text>
+<text x="646.0" y="174" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">1,535</text>
+<text x="128" y="214" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">git</text>
+<rect x="140" y="199" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="199" width="209.8" height="22" fill="#15803d"/>
+<text x="244.9" y="214" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">644</text>
+<rect x="349.8" y="199" width="5.9" height="22" fill="#b91c1c"/>
+<rect x="355.6" y="199" width="114.3" height="22" fill="#b45309"/>
+<text x="412.8" y="214" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">351</text>
+<rect x="469.9" y="199" width="106.8" height="22" fill="#6b7280"/>
+<text x="523.4" y="214" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">328</text>
+<text x="582.8" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">1,341</text>
+<text x="128" y="254" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">npm</text>
+<rect x="140" y="239" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="239" width="264.8" height="22" fill="#15803d"/>
+<text x="272.4" y="254" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">813</text>
+<rect x="404.8" y="239" width="4.9" height="22" fill="#b91c1c"/>
+<rect x="409.7" y="239" width="3.9" height="22" fill="#b45309"/>
+<rect x="413.6" y="239" width="50.8" height="22" fill="#6b7280"/>
+<text x="439.0" y="254" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">156</text>
+<text x="470.4" y="254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">996</text>
+<text x="128" y="294" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">uv</text>
+<rect x="140" y="279" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="279" width="197.4" height="22" fill="#15803d"/>
+<text x="238.7" y="294" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">606</text>
+<rect x="337.4" y="279" width="6.2" height="22" fill="#b91c1c"/>
+<rect x="343.6" y="279" width="14.3" height="22" fill="#6b7280"/>
+<text x="363.9" y="294" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">669</text>
+<text x="128" y="334" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">gh</text>
+<rect x="140" y="319" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="319" width="36.2" height="22" fill="#15803d"/>
+<text x="158.1" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">111</text>
+<rect x="176.2" y="319" width="4.2" height="22" fill="#b91c1c"/>
+<rect x="180.4" y="319" width="11.1" height="22" fill="#b45309"/>
+<rect x="191.5" y="319" width="61.2" height="22" fill="#6b7280"/>
+<text x="222.1" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">188</text>
+<text x="258.7" y="334" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">346</text>
+<text x="128" y="374" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">pytest</text>
+<rect x="140" y="359" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="359" width="80.1" height="22" fill="#15803d"/>
+<text x="180.1" y="374" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">246</text>
+<rect x="220.1" y="359" width="6.2" height="22" fill="#b91c1c"/>
+<rect x="226.3" y="359" width="2.3" height="22" fill="#6b7280"/>
+<text x="234.6" y="374" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">272</text>
+<text x="128" y="414" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">pnpm</text>
+<rect x="140" y="399" width="740" height="22" rx="3" fill="#f9fafb"/>
+<rect x="140.0" y="399" width="18.9" height="22" fill="#15803d"/>
+<rect x="158.9" y="399" width="0.7" height="22" fill="#b91c1c"/>
+<rect x="159.5" y="399" width="15.3" height="22" fill="#b45309"/>
+<rect x="174.9" y="399" width="5.9" height="22" fill="#6b7280"/>
+<text x="186.7" y="414" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#374151">125</text>
+<text x="24" y="474" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280">Supported-CLI commands only (first token in git, docker, kubectl, gh, npm, pnpm, uv, pytest, python) · raw CmdProof status · occurrences</text>
+</svg>

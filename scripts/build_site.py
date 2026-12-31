@@ -94,6 +94,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
             ("comparison", "Comparison", "How CmdProof relates to ShellCheck, tldr, explainshell and other tools"),
             ("benchmarks", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
             ("research", "Research", "How often do AI coding agents generate invalid CLI commands?"),
+            ("research/real-world", "Real-world CLI docs study", "State of CLI Command Reliability in Open Source: 30 pinned repositories scanned with CmdProof 0.2.0"),
             ("limitations", "Limitations", "What CmdProof does not do"),
             ("architecture", "Architecture", "How the parser, specs, validator and outputs fit together"),
             ("security", "Security", "Security policy and threat model summary"),
@@ -153,6 +154,8 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "comparison": ("docs/COMPARISON.md", "Comparison with adjacent tools", "A factual comparison of CmdProof with ShellCheck, tldr, explainshell, shell linters and agent guardrails"),
     "benchmarks": ("docs/BENCHMARK.md", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
     "research": ("research/report.md", "Command reliability research", "How often do AI coding agents generate invalid CLI commands? A reproducible research project"),
+    "research/real-world": ("research/real-world/report.md", "State of CLI Command Reliability in Open Source", "A pinned-snapshot field study of documentation commands in 30 open-source repositories with CmdProof 0.2.0"),
+    "research/real-world/methodology": ("research/real-world/methodology.md", "Real-world CLI docs study — methodology", "Sampling, classifier rules, verification protocol and threats to validity for the 30-repository field study"),
     "limitations": ("site-src/limitations.md", "Limitations", "What CmdProof does not do: sandboxing, compound shell syntax, coverage and integration caveats"),
     "architecture": ("ARCHITECTURE.md", "Architecture", "How the parser, specification registry, validator and outputs fit together"),
     "security": ("SECURITY.md", "Security", "Security policy, supported versions and vulnerability reporting"),
@@ -214,6 +217,11 @@ def collect_assets() -> dict[str, str]:
                 name = ("docs-" if "docs/assets" in rel else "root-") + f.name
             used.add(name)
             mapping[rel] = "assets/" + name
+    charts_dir = ROOT / "research" / "real-world" / "charts"
+    if charts_dir.is_dir():
+        for f in sorted(charts_dir.glob("*.svg")):
+            rel = f.relative_to(ROOT).as_posix()
+            mapping[rel] = "assets/research/" + f.name
     return mapping
 
 
@@ -568,7 +576,9 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
     assets_ok: set[str] = set()
     for repo_rel, out_rel in ASSET_MAP.items():
-        shutil.copy2(ROOT / repo_rel, out_dir / out_rel)
+        target = out_dir / out_rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / repo_rel, target)
         assets_ok.add(out_rel)
     (out_dir / "assets" / "site.css").write_text(SITE_CSS, encoding="utf-8")
     (out_dir / "assets" / "site.js").write_text(SITE_JS, encoding="utf-8")

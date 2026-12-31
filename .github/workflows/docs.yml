@@ -16,6 +16,7 @@ on:
       - "SECURITY.md"
       - "research/report.md"
       - "research/methodology.md"
+      - "research/real-world/**"
       - "scripts/build_site.py"
       - "scripts/playground/**"
       - "src/cmdproof/_version.py"
