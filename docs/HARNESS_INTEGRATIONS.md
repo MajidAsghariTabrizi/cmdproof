@@ -274,7 +274,7 @@ and `McpToolset.get_tools()` returned all five CmdProof tools.
 Root `action.yml` (composite):
 
 ```yaml
-- uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
   with:
     paths: |
       README.md
@@ -286,9 +286,9 @@ Root `action.yml` (composite):
 The action installs CmdProof from the action path with the configured Python
 and runs `cmdproof scan` over the whitespace-separated `paths` input. Exit code
 1 (invalid) or 2 (blocked unverified) fails the job. Tags/versions: use a
-released tag (`v0.2.0`); see `integrations/github-action/README.md`.
+released tag (`v0.3.0`); see `integrations/github-action/README.md`.
 
-v0.2.0 adds pull request reporting: inline workflow annotations, a Markdown job
+v0.2.0 added pull request reporting (v0.3.0 makes report-only `warn` the default policy): inline workflow annotations, a Markdown job
 summary, an opt-in deduplicated PR comment (`comment: true`, requires
 `pull-requests: write`), changed-line scanning (`changed-only: true`), path
 exclusions (`exclude`), and `severity-threshold` (`info`/`warning`/`error`). See
@@ -302,7 +302,7 @@ exclusions (`exclude`), and `severity-threshold` (`info`/`warning`/`error`). See
 ```yaml
 repos:
   - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: cmdproof-scan
 ```

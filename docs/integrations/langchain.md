@@ -7,7 +7,7 @@ because LangGraph consumes LangChain tools.
 ## Install
 
 ```bash
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof" langchain-core
+pip install "cmdproof[mcp]" langchain-core
 ```
 
 Add `langgraph` if you build a graph.

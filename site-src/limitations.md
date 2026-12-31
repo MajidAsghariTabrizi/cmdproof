@@ -69,6 +69,5 @@ CmdProof is deliberately conservative and small. Know what it does **not** do.
 
 ## Distribution
 
-- CmdProof is not yet published on PyPI or npm. Install from GitHub or release
-  artifacts. The PyPI Trusted Publishing workflow is prepared but requires owner
-  account configuration.
+- CmdProof 0.3.0 is published on PyPI (`pip install cmdproof`); no npm package
+  is published. GitHub Releases also carry the wheel and sdist.

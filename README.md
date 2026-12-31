@@ -9,6 +9,7 @@
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-CmdProof-blue?logo=github)](https://github.com/marketplace/actions/cmdproof)
 [![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MajidAsghariTabrizi/cmdproof)](https://github.com/MajidAsghariTabrizi/cmdproof/releases)
+[![PyPI](https://img.shields.io/pypi/v/cmdproof.svg)](https://pypi.org/project/cmdproof/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Glama MCP listing](https://img.shields.io/badge/Glama-MCP%20listing-5b5bd6)](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](pyproject.toml)
@@ -98,18 +99,17 @@ specifications before execution.
 
 ## Installation
 
-Requires **Python 3.11+**. CmdProof is not yet published on PyPI — install it
-from GitHub or from a [release](https://github.com/MajidAsghariTabrizi/cmdproof/releases) artifact:
+Requires **Python 3.11+**. Install from [PyPI](https://pypi.org/project/cmdproof/):
 
 ```bash
 # recommended: isolated CLI tool with MCP support
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+uv tool install "cmdproof[mcp]"
 
 # or with pipx
-pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+pipx install "cmdproof[mcp]"
 
 # or with pip
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+pip install "cmdproof[mcp]"
 ```
 
 Or from a downloaded release wheel:
@@ -131,9 +131,10 @@ extra is kept as a backwards-compatible alias. The only other runtime
 dependencies are `pydantic` and `packaging`. No API keys, no LLM, no telemetry,
 no network calls during validation.
 
-> **PyPI status:** the package name `cmdproof` was available at the time of the
-> v0.3.0 release preparation. Publishing is pending owner account setup; install
-> commands above are the verified ones until then.
+> **PyPI status:** `cmdproof` 0.3.0 is published on PyPI
+> (https://pypi.org/project/cmdproof/); the install commands above were verified
+> from a clean environment. You can also install the pinned release from GitHub:
+> `uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"`.
 
 ## GitHub Actions
 
@@ -452,8 +453,8 @@ CmdProof is deliberately conservative and small. Know what it does **not** do:
   token is read-only.
 - **Benchmark accuracy is corpus-specific** (247 curated cases on one machine),
   not a guarantee on natural agent traffic.
-- **Not published on PyPI/npm** at the time of writing; install from GitHub or
-  release artifacts.
+- **PyPI only (no npm package):** `cmdproof` 0.3.0 is published on PyPI;
+  there is no npm package. GitHub Releases also carry the wheel and sdist.
 
 Full security details: [SECURITY.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SECURITY.md),
 [docs/THREAT_MODEL.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/THREAT_MODEL.md).

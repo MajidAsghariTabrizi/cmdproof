@@ -45,10 +45,10 @@ Other valid forms, such as `pytest -x --maxfail=3`, validate too.
 
 ## Use it in an AI coding loop
 
-Install (PyPI publication is pending; install from GitHub today):
+Install from PyPI:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof check "pytest --verbsoe"
 ```
 
@@ -73,7 +73,7 @@ revalidate. `UNVERIFIED` and `UNSUPPORTED` mean the command was not verified.
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
   with:
     paths: docs
     policy: block-invalid

@@ -7,10 +7,10 @@ OpenAI integration or endorsement.
 ## Install
 
 ```bash
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof" openai-agents
+pip install "cmdproof[mcp]" openai-agents
 ```
 
-(`cmdproof` 0.2.0 is not on PyPI yet; install from GitHub or a release wheel.)
+(`cmdproof` 0.3.0 is published on PyPI.)
 
 ## Minimal example
 

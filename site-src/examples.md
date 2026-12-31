@@ -116,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid
@@ -130,7 +130,7 @@ permissions:
   pull-requests: write
 steps:
   - uses: actions/checkout@v7
-  - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+  - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
     with:
       paths: .
       policy: block-invalid

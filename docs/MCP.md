@@ -11,7 +11,7 @@ cmdproof mcp serve --transport stdio [--workspace-root DIR]
 Requires the `mcp` extra:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 # or: pip install "cmdproof[mcp] @ git+..."
 ```
 

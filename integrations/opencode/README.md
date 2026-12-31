@@ -14,7 +14,7 @@ server and an `AGENTS.md` validation instruction.
 Requires `cmdproof` on `PATH` with the `mcp` extra:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 One command (OpenCode writes the server entry to the project config):

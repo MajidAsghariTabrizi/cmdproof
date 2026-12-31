@@ -1,7 +1,7 @@
 # CI examples
 
 - `github-actions.yml` — pull-request workflow using the repository action
-  (`uses: MajidAsghariTabrizi/cmdproof@v0.2.0`).
+  (`uses: MajidAsghariTabrizi/cmdproof@v0.3.0`).
 - Pre-commit: `integrations/pre-commit/.pre-commit-config.example.yaml`.
 - GitLab CI example (runner with CmdProof installed):
 
@@ -9,6 +9,6 @@
 cmdproof:
   image: python:3.12
   script:
-    - pip install "cmdproof @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+    - pip install "cmdproof[mcp]"
     - cmdproof scan --policy block-invalid README.md scripts/ .gitlab-ci.yml
 ```

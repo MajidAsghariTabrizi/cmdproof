@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid
@@ -41,7 +41,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+  - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
     with:
       paths: .
       policy: block-invalid
@@ -87,8 +87,8 @@ reference: [docs/GITHUB_ACTIONS.md](../GITHUB_ACTIONS.md).
   (`tests/unit/test_github_report.py`, `tests/integration/test_github_flow.py`).
 - The composite action is exercised on a real pull request in this repository
   (`.github/workflows/cmdproof-pr.yml`); evidence is recorded in the growth
-  handoff for v0.2.0.
-- Pin `@v0.2.0` (or a full commit SHA).
+  handoff for v0.3.0.
+- Pin `@v0.3.0` (or a full commit SHA).
 
 ## Uninstall
 

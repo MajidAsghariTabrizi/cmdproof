@@ -55,11 +55,10 @@ Original command was NOT executed.
 
 ## Quick install
 
-Requires Python 3.11+. CmdProof is not yet on PyPI — install from GitHub or a
-[release](https://github.com/MajidAsghariTabrizi/cmdproof/releases) artifact:
+Requires Python 3.11+. Install from [PyPI](https://pypi.org/project/cmdproof/):
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof check "pytest --verbsoe"
 cmdproof list
 ```
@@ -76,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid

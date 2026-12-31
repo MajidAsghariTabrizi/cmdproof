@@ -89,10 +89,10 @@ No telemetry, no network access, no keys, no LLM. Local-first by design.
 
 ## How do I install it?
 
-From GitHub (v0.1 is not published on PyPI/npm):
+From PyPI (Python 3.11+):
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 ## Why is MCP `FastMCP` mentioned in old docs but CmdProof imports `MCPServer`?

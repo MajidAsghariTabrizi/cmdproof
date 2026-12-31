@@ -184,7 +184,7 @@ unverified findings, `3` usage or internal error.
   scanner.
 - PR comments are opt-in and use the job's least-privilege `GITHUB_TOKEN`;
   failures are reported as warnings and never change the scan verdict.
-- The action installs CmdProof from the pinned action ref (`@v0.2.0`); pin to a
+- The action installs CmdProof from the pinned action ref (`@v0.3.0`); pin to a
   commit SHA if your policy requires it.
 
 ## Notes and limitations

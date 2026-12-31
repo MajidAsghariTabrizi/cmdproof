@@ -69,10 +69,10 @@ exit=0
 
 ## Use it before an AI agent runs a generated command
 
-Install (PyPI publication is pending; install from GitHub today):
+Install from PyPI:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof check "git comit -m 'fix'"
 ```
 
@@ -98,7 +98,7 @@ execution; correct `INVALID` results and revalidate; treat `UNVERIFIED` and
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
   with:
     paths: docs
     policy: block-invalid

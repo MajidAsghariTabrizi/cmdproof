@@ -11,7 +11,7 @@ the `ValidationResult` JSON string (`INVALID` for `docker compose up
 ## Install
 
 ```bash
-pip install "cmdproof @ git+https://github.com/MajidAsghariTabrizi/cmdproof" langchain-core
+pip install "cmdproof[mcp]" langchain-core
 ```
 
 ## Example

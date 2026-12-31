@@ -10,7 +10,7 @@ cmdproof mcp serve --transport stdio [--workspace-root /path/to/repo]
 Requires the `mcp` extra:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 Server key: `cmdproof` (any key works; `cmdproof` is the convention used by the

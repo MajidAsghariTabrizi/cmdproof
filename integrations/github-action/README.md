@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Validate commands
-        uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+        uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: |
             README.md
@@ -37,7 +37,7 @@ jobs:
           # comment: true            # opt-in, needs pull-requests: write
 ```
 
-Pin a released tag (`v0.2.0`). `@v1` is reserved for a future stable major
+Pin a released tag (`v0.3.0`). `@v1` is reserved for a future stable major
 release; only tags that exist may be referenced.
 
 ## What it does

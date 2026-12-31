@@ -39,7 +39,7 @@ Generic MCP config: [docs/MCP.md](../MCP.md). Harness matrix:
 ## Common installation
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 Requires Python 3.11+. The `[mcp]` extra installs `mcp>=2.4,<3`.

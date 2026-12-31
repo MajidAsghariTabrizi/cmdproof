@@ -8,7 +8,7 @@ Google integration.
 
 Option A — install the repository as a Gemini CLI extension. The extension
 manifest at the repository root (`gemini-extension.json`) starts the MCP server
-with `uvx` from the pinned `v0.2.0` tag, and loads the validation instructions
+with `uvx` from the pinned `v0.3.0` tag, and loads the validation instructions
 from `GEMINI.md`. It requires [`uv`](https://docs.astral.sh/uv/) on `PATH`.
 
 ```bash
@@ -18,7 +18,7 @@ gemini extensions install https://github.com/MajidAsghariTabrizi/cmdproof
 Option B — install CmdProof yourself and wire the project config:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof init --harness gemini-cli --scope project --dry-run
 cmdproof init --harness gemini-cli --scope project
 ```
@@ -56,7 +56,7 @@ confirmed; MCP failures never approve a command.
   `mcpServers` format documented at <https://geminicli.com/docs/tools/mcp-server/>.
 - The extension manifest follows the documented extension format
   (`name`, `version`, `description`, `mcpServers`, `contextFileName`). The
-  manifest's `uvx --from git+…@v0.2.0 cmdproof mcp serve --transport stdio`
+  manifest's `uvx --from git+…@v0.3.0 cmdproof mcp serve --transport stdio`
   command was exercised locally (MCP initialize, five tools, `validate_command`
   on `pytest --verbsoe` → `INVALID`).
 - **Not verified end-to-end inside the Gemini CLI binary in this environment**

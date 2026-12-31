@@ -6,7 +6,7 @@ Not an official partnership; no endorsement by Anthropic is implied.
 ## Install
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof init --harness claude-code --dry-run   # preview the diff
 cmdproof init --harness claude-code             # shows diff, backs up, asks for confirmation
 ```

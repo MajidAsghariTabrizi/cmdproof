@@ -15,7 +15,7 @@ exit 0 with no output means "no decision").
 
 ## Install
 
-Requirements: `cmdproof` on `PATH` (`uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"`).
+Requirements: `cmdproof` on `PATH` (`uv tool install "cmdproof[mcp]"`).
 
 ### Automatic (recommended)
 

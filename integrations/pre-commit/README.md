@@ -20,7 +20,7 @@ repository must include `pyproject.toml` (it does).
 ```yaml
 repos:
   - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: cmdproof-scan
       # - id: cmdproof-scan-strict

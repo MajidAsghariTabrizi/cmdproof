@@ -7,7 +7,7 @@ integration.
 ## Install
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof init --harness cursor --scope project --dry-run
 cmdproof init --harness cursor --scope project
 ```

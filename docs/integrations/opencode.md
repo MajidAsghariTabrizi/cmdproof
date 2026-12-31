@@ -7,7 +7,7 @@ partnership with the OpenCode project.
 ## Install
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 Add the MCP server with one command:

@@ -12,7 +12,7 @@ an agent-invoked MCP tool plus an optional `.clinerules` instruction.
 ## Install
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 In Cline: open the MCP Servers panel → Configure → Configure MCP Servers, and add

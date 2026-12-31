@@ -18,7 +18,7 @@ Verified with **google-adk 2.17.1**:
 ## Install
 
 ```bash
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof" google-adk
+pip install "cmdproof[mcp]" google-adk
 ```
 
 ## Example

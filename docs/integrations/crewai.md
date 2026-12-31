@@ -8,7 +8,7 @@ integration.
 ## Install
 
 ```bash
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof" crewai
+pip install "cmdproof[mcp]" crewai
 ```
 
 ## Minimal example

@@ -68,10 +68,10 @@ exit=1
 
 ## Check kubectl commands in docs and CI
 
-Install (PyPI publication is pending; install from GitHub today):
+Install from PyPI:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof check "kubectl get pods --namespce prod"
 ```
 
@@ -79,7 +79,7 @@ In GitHub Actions:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
   with:
     paths: docs
     policy: block-invalid

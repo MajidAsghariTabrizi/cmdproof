@@ -87,10 +87,10 @@ Both become valid with the correct form: `docker compose up -d` and
 
 ## Check Docker commands in CI, in your editor, or via MCP
 
-Install (PyPI publication is pending; install from GitHub today):
+Install from PyPI:
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 cmdproof check "docker compose up --invalid-flag"
 ```
 
@@ -99,7 +99,7 @@ Action (annotations, job summary and optional PR comment):
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
   with:
     paths: docs
     policy: block-invalid

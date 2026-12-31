@@ -9,18 +9,17 @@ MCP-connected agent in about five minutes.
 Requires Python 3.11+.
 
 ```bash
-# Recommended (isolated tool install from the GitHub repository):
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+# Recommended (isolated tool install from PyPI):
+uv tool install "cmdproof[mcp]"
 
 # or with pip / pipx:
-pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+pipx install "cmdproof[mcp]"
+pip install "cmdproof[mcp]"
 ```
 
-Without the `[mcp]` extra, CmdProof installs only `pydantic` and `packaging`
-(the CLI, SDK, hooks, scanner and framework wrappers all work without `mcp`).
-CmdProof is not yet published on PyPI; install from GitHub or from a built
-wheel.
+CmdProof 0.3.0 is published on PyPI; the `[mcp]` extra is a backwards-compatible
+alias because the MCP server is included by default. You can also install from
+a built wheel or a GitHub release.
 
 Check the install:
 

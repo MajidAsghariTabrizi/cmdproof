@@ -7,7 +7,7 @@ official partnership.
 ## Install
 
 ```bash
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp]"
 ```
 
 In Cline: open the MCP Servers panel → **Configure** → **Configure MCP

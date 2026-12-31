@@ -6,7 +6,7 @@
 ## Install
 
 ```bash
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof" google-adk
+pip install "cmdproof[mcp]" google-adk
 ```
 
 If `google-adk` pins `mcp<2`, install it in its own environment; CmdProof's MCP

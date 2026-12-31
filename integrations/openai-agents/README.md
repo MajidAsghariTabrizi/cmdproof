@@ -16,7 +16,7 @@ returned the `ValidationResult` JSON with `status: INVALID` and suggestion
 ## Install
 
 ```bash
-pip install "cmdproof @ git+https://github.com/MajidAsghariTabrizi/cmdproof" openai-agents
+pip install "cmdproof[mcp]" openai-agents
 ```
 
 ## Example
