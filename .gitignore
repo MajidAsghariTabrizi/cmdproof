@@ -30,6 +30,8 @@ Thumbs.db
 .env
 .env.*
 *.pem
+# scanner test fixture that intentionally looks like a sensitive file
+!tests/fixtures/repo_sample/.env.md
 
 # Local virtualenvs with suffixes
 .venv*/

@@ -83,8 +83,21 @@ jobs:
           path: dist/
 
   frameworks:
-    name: framework integrations (python 3.12)
+    name: framework integration - ${{ matrix.name }} (python 3.12)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: langchain
+            packages: "langchain-core"
+            selector: "test_langchain_tool"
+          - name: crewai
+            packages: "crewai"
+            selector: "test_crewai_"
+          - name: google-adk
+            packages: "google-adk"
+            selector: "test_google_adk_"
     steps:
       - uses: actions/checkout@v4
 
@@ -92,14 +105,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install package and agent SDKs
+      # Each framework is installed in its own job: their transitive pins can
+      # conflict with each other (e.g. google-adk 1.x pins mcp<2, while
+      # CmdProof's MCP server requires mcp>=2.4).
+      - name: Install package, ${{ matrix.name }} and pytest
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[mcp]"
-          python -m pip install pytest langchain-core crewai google-adk
+          python -m pip install -e ".[mcp]" pytest ${{ matrix.packages }}
 
-      - name: Run framework integration tests (non-OpenAI SDKs)
-        run: python -m pytest tests/integration/test_frameworks.py -q -k "not openai_agents"
+      - name: Show resolved MCP package versions
+        run: python -m pip list | grep -iE "^(mcp|mcp-types|cmdproof|${{ matrix.packages }}) "
+
+      - name: Run ${{ matrix.name }} integration tests
+        run: python -m pytest tests/integration/test_frameworks.py -q -k "${{ matrix.selector }}"
 
   openai-agents:
     name: openai agents sdk (isolated env)
