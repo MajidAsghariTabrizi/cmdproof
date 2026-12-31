@@ -10,11 +10,11 @@ Requires Python 3.11+.
 
 ```bash
 # Recommended (isolated tool install from the GitHub repository):
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
 
 # or with pip / pipx:
-pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
+pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
 ```
 
 Without the `[mcp]` extra, CmdProof installs only `pydantic` and `packaging`

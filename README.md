@@ -103,13 +103,13 @@ from GitHub or from a [release](https://github.com/MajidAsghariTabrizi/cmdproof/
 
 ```bash
 # recommended: isolated CLI tool with MCP support
-uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
 
 # or with pipx
-pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
 
 # or with pip
-pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
+pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"
 ```
 
 Or from a downloaded release wheel:
