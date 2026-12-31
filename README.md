@@ -329,6 +329,8 @@ cmdproof check --target-version 10.0.0 "pytest --verbose"
 # Scan documentation, scripts and CI files without executing them
 cmdproof scan .
 cmdproof scan --policy block-invalid --format sarif README.md .github/workflows/
+# Markdown report for non-GitHub CI summaries (bounded findings, same policy exit codes)
+cmdproof scan --policy warn --format markdown README.md > cmdproof-summary.md
 
 # Scope a scan to a git diff (same logic as the GitHub Action's changed-only mode)
 git diff --unified=0 origin/main...HEAD -- > pr.diff
