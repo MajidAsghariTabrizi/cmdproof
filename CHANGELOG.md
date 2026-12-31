@@ -9,6 +9,8 @@ output schema as versioned separately (`schema_version: "1"`).
 
 ### Added
 
+- Regression tests for quoted Git paths, timestamped headers, CRLF hunks
+  and binary sections in changed-line scans.
 - `cmdproof scan --format markdown` emits the existing bounded, escaped scan
   summary to stdout for any CI platform, without requiring GitHub settings or
   changing policy exit codes.

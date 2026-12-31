@@ -70,6 +70,37 @@ diff --git a/deleted.md b/deleted.md
     assert parse_added_lines(diff) == {"README.md": {4, 8, 9}, "docs/moved.md": {2}}
 
 
+@pytest.mark.parametrize(
+    ("header", "path"),
+    [
+        (r'"b/docs/my docs/caf\303\251.md"', "docs/my docs/café.md"),
+        (r'"b/docs/\"quoted\"\\file.md"', r'docs/"quoted"\file.md'),
+        ("b/docs/guide.md\t2026-01-01 12:00:00 +0000", "docs/guide.md"),
+    ],
+)
+def test_parse_added_lines_decodes_target_path(header: str, path: str) -> None:
+    diff = f"--- /dev/null\n+++ {header}\n@@ -0,0 +1 @@\n+new\n"
+    assert parse_added_lines(diff) == {path: {1}}
+
+
+def test_parse_added_lines_counts_new_lines_in_crlf_diff() -> None:
+    diff = (
+        "--- a/guide.md\r\n+++ b/guide.md\r\n"
+        "@@ -5,2 +5,3 @@\r\n context\r\n-old\r\n+new\r\n+extra\r\n"
+    )
+    assert parse_added_lines(diff) == {"guide.md": {6, 7}}
+
+
+def test_parse_added_lines_ignores_binary_section() -> None:
+    diff = (
+        "diff --git a/logo.png b/logo.png\n"
+        "Binary files a/logo.png and b/logo.png differ\n"
+        "diff --git a/guide.md b/guide.md\n"
+        "--- a/guide.md\n+++ b/guide.md\n@@ -1 +1 @@\n-old\n+new\n"
+    )
+    assert parse_added_lines(diff) == {"guide.md": {1}}
+
+
 def test_parse_added_lines_tolerates_garbage() -> None:
     assert parse_added_lines("") == {}
     assert parse_added_lines("not a diff\n@@ -1 +1 @@\n+x\n") == {}
