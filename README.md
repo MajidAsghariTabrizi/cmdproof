@@ -136,6 +136,9 @@ no network calls during validation.
 > from a clean environment. You can also install the pinned release from GitHub:
 > `uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"`.
 
+> **Official MCP Registry:** listed as `io.github.MajidAsghariTabrizi/cmdproof`
+> (version 0.3.0; transport `stdio`, args `mcp serve`).
+
 ## GitHub Actions
 
 Start in report-only mode. This workflow needs only `contents: read`.

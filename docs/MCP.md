@@ -12,8 +12,12 @@ Requires the `mcp` extra:
 
 ```bash
 uv tool install "cmdproof[mcp]"
-# or: pip install "cmdproof[mcp] @ git+..."
+# or: pip install "cmdproof[mcp]"
 ```
+
+Listed in the Official MCP Registry as
+`io.github.MajidAsghariTabrizi/cmdproof` (version 0.3.0; transport `stdio`,
+args `mcp serve`).
 
 Environment variables:
 
