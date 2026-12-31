@@ -499,7 +499,7 @@ security scanner.
 [docs/COMMAND_SPECIFICATIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMMAND_SPECIFICATIONS.md) ·
 [docs/GITHUB_ACTIONS.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/GITHUB_ACTIONS.md) ·
 [docs/COMPARISON.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md) · [docs/FAQ.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/FAQ.md) ·
-[docs/integrations/](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/docs/integrations/) · [SUPPORT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SUPPORT.md) ·
+[docs/integrations/](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/docs/integrations/) · [technical articles](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/docs/articles/) · [releasing guide](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/RELEASING.md) · [SUPPORT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SUPPORT.md) ·
 [CHANGELOG.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CHANGELOG.md)
 
 ## License

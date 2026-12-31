@@ -76,6 +76,15 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
         ],
     ),
     (
+        "Articles",
+        [
+            ("articles/01-why-agents-hallucinate-cli-commands", "Why agents hallucinate CLI commands", "The command-contract failure mode and how static validation catches it before execution"),
+            ("articles/02-validate-commands-in-docs-and-ci", "Validate commands in docs and CI", "A GitHub Actions walkthrough for validating CLI commands in documentation and scripts"),
+            ("articles/03-what-247-curated-cases-tell-us", "What 247 validation cases tell us", "Benchmark methodology, synthetic mutation study and honest limits"),
+            ("articles/04-static-command-validation-with-mcp", "Static command validation with MCP", "Serving CmdProof validation tools to AI coding agents over MCP"),
+        ],
+    ),
+    (
         "Community",
         [
             ("contributing", "Contributing", "How to contribute tests, specs, fixes and integration improvements"),
@@ -120,6 +129,10 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "changelog": ("CHANGELOG.md", "Changelog", "CmdProof release history"),
     "roadmap": ("ROADMAP.md", "Roadmap", "Planned work and out-of-scope areas"),
     "support": ("SUPPORT.md", "Support", "Where to get help and report issues"),
+    "articles/01-why-agents-hallucinate-cli-commands": ("docs/articles/01-why-agents-hallucinate-cli-commands.md", "Why AI agents hallucinate CLI commands", "The command-contract failure mode and how static validation catches it before execution"),
+    "articles/02-validate-commands-in-docs-and-ci": ("docs/articles/02-validate-commands-in-docs-and-ci.md", "Validate CLI commands in docs and CI", "A GitHub Actions walkthrough for validating CLI commands in documentation and scripts"),
+    "articles/03-what-247-curated-cases-tell-us": ("docs/articles/03-what-247-curated-cases-tell-us.md", "What 247 curated validation cases actually tell us", "Benchmark methodology, synthetic mutation study and honest limits"),
+    "articles/04-static-command-validation-with-mcp": ("docs/articles/04-static-command-validation-with-mcp.md", "Static command validation with MCP", "Serving CmdProof validation tools to AI coding agents over MCP"),
 }
 
 NAV_TITLES = {slug: title for _, items in NAV for slug, title, _ in items}

@@ -27,9 +27,21 @@ guarantee, and never bought or gamed.
 | Technical launch article | `docs/launch/launch-article.md` |
 | Benchmark article | `docs/launch/benchmark-article.md` |
 | Hacker News draft | `docs/launch/hacker-news.md` |
-| Reddit drafts | `docs/launch/reddit-r-programming.md`, `docs/launch/reddit-ai-coding.md` |
+| Reddit drafts | `docs/launch/reddit-r-programming.md`, `docs/launch/v0.2.0/reddit-ai-coding.md` |
 | LinkedIn post | `docs/launch/linkedin.md` |
 | Contributor announcement | `docs/launch/contributor-announcement.md` |
+
+## v0.2.0 launch package (2026-12-31)
+
+The v0.2.0 pull-request reporting release has an updated package under
+[`docs/launch/v0.2.0/`](v0.2.0/) (Show HN outline, Reddit drafts, LinkedIn,
+DEV/Hashnode article, GitHub Discussion, MCP community post, newsletter pitches,
+posting-rules notes) and four original technical articles under
+[`docs/articles/`](../articles/). **Nothing has been posted automatically.**
+Review each platform's current rules before posting; Hacker News prohibits
+LLM-generated post text, so `show-hn.md` is a factual outline to rewrite by
+hand. Reddit rules pages were unreachable during preparation (marked UNKNOWN in
+`POSTING_RULES_NOTES.md`) and must be checked in a browser before posting.
 
 Demo recording is regenerated from real execution:
 `python scripts/record_demo.py` (runs the real CLI through
