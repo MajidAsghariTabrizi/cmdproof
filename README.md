@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/MajidAsghariTabrizi/cmdproof)](https://github.com/MajidAsghariTabrizi/cmdproof/releases)
 [![PyPI](https://img.shields.io/pypi/v/cmdproof.svg)](https://pypi.org/project/cmdproof/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Glama MCP listing](https://img.shields.io/badge/Glama-MCP%20listing-5b5bd6)](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof)
+[![CmdProof on Glama — tool definitions and maintenance](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof/badges/score.svg)](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](pyproject.toml)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-majidasgharitabrizi-cmdproof-822ae043/badge.svg)](https://www.tensorblock.co/mcp/servers/github-majidasgharitabrizi-cmdproof-822ae043)
 
