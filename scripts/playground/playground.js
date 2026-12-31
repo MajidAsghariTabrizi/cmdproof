@@ -389,4 +389,35 @@
       validate(preset);
     });
   });
+
+  // Fixed, shareable preset links: ?try=<preset-id> (or #try=<preset-id>).
+  // Only known preset IDs are accepted; user-entered command text is never
+  // read from or written to the URL.
+  function runPresetFromLocation() {
+    var presetId = null;
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      presetId = params.get("try");
+      if (!presetId && window.location.hash && window.location.hash.indexOf("#try=") === 0) {
+        presetId = window.location.hash.slice("#try=".length);
+      }
+    } catch (e) {
+      presetId = null;
+    }
+    if (!presetId) return;
+    for (var i = 0; i < chips.length; i++) {
+      if (chips[i].getAttribute("data-preset-id") === presetId) {
+        var preset = chips[i].getAttribute("data-preset") || "";
+        input.value = preset;
+        if (!config.wheelAvailable) {
+          submitCommand();
+        } else {
+          validate(preset);
+        }
+        return;
+      }
+    }
+  }
+
+  runPresetFromLocation();
 })();

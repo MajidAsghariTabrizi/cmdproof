@@ -64,6 +64,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
         "Product",
         [
             ("github-actions", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in comments"),
+            ("adoption", "Safe adoption", "Evaluate report-only first, then opt into blocking with an explicit policy"),
             ("mcp", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol"),
             ("integrations", "AI agent integrations", "Integrations for Claude Code, Codex, OpenCode, Cline, OpenAI Agents SDK, LangChain, CrewAI, Google ADK and more"),
             ("integrations/claude-code", "Claude Code", "Claude Code native PreToolUse hook, MCP and skill"),
@@ -136,6 +137,7 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "examples": ("site-src/examples.md", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
     "faq": ("docs/FAQ.md", "FAQ", "Frequently asked questions about CmdProof"),
     "github-actions": ("docs/GITHUB_ACTIONS.md", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in PR comments"),
+    "adoption": ("docs/ADOPTION.md", "Safe adoption", "Evaluate report-only first, then opt into blocking with an explicit policy"),
     "mcp": ("docs/MCP.md", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol (stdio)"),
     "integrations": ("docs/integrations/README.md", "AI agent integrations", "Integrations for AI coding agents and frameworks, labelled by mechanism"),
     "integrations/claude-code": ("docs/integrations/claude-code.md", "Claude Code integration", "Claude Code native PreToolUse hook, MCP compatibility and reusable skill"),

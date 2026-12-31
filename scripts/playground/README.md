@@ -25,7 +25,7 @@ Built output:
 ```bash
 # With a wheel (what the docs workflow does):
 python scripts/build_site.py --out site \
-  --playground-wheel dist/cmdproof-0.2.0-py3-none-any.whl \
+  --playground-wheel dist/cmdproof-0.3.0-py3-none-any.whl \
   --require-playground-wheel
 
 # Without a wheel (local docs work): prints a warning, bundles no wheel, and the
@@ -65,6 +65,23 @@ curl -fsSL -o "dist/cmdproof-${VERSION}-py3-none-any.whl" \
 - **Dependencies:** only `pydantic`, `packaging` and `micropip` (plus their
   Pyodide-index deps) are loaded before the wheel. `cmdproof` does not import
   `mcp` at import time, so the MCP SDK is never installed in the browser.
+
+## Journeys, CTAs and shareable preset links
+
+- Three guided journeys in `content.html`: validate an AI-generated CLI command,
+  catch a broken documentation command, and understand a real Docker mistake.
+  Every preset is validated against the v0.3.0 specs (static `cmdproof check`).
+- CTAs: copy install command (`@v0.3.0`), report-only GitHub Action snippet
+  (`policy: warn`), MCP config, reliability dashboard and research links,
+  "Report a false positive" (`false_positive.yml`), "Request a new CLI
+  specification" (`spec_request.yml`) and the contributor spec guide
+  (`/adding-a-spec/`).
+- Shareable fixed preset links: `/playground/?try=<preset-id>` (or
+  `#try=<preset-id>`), where `preset-id` is one of the fixed `data-preset-id`
+  values in `content.html` (`ai-typo`, `ai-flag`, `ai-subcommand`, `valid`,
+  `docker-docs`, `docker-plugin`, `kubectl-valid`, `docker-mistake`,
+  `docker-compose-bad`, `unknown`, `unsupported`). Only these fixed IDs are read
+  from the URL; user-entered command text is never read from or written to it.
 
 ## Privacy guarantees enforced by the page
 
