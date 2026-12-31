@@ -26,6 +26,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / ".handoff" / "growth" / "analytics"
 REPO = "MajidAsghariTabrizi/cmdproof"
+OWNER = REPO.split("/")[0]
+REFERENCE_QUERIES = [
+    '"MajidAsghariTabrizi/cmdproof@"',
+    '"cmdproof[mcp]"',
+    '"cmdproof scan"',
+    '"cmdproof check"',
+    '"io.github.MajidAsghariTabrizi/cmdproof"',
+]
 HISTORY_FIELDS = [
     "date",
     "stars",
@@ -43,6 +51,8 @@ HISTORY_FIELDS = [
     "external_repos_known",
     "external_prs_submitted",
     "external_prs_merged",
+    "code_reference_hits",
+    "external_reference_candidates",
 ]
 
 
@@ -75,6 +85,88 @@ def http_status(url: str, timeout: int = 20) -> int | None:
         return exc.code
     except Exception:
         return None
+
+
+def _search_code(query: str) -> tuple[list | None, str | None]:
+    """Run one GitHub code-search query and return (items, error)."""
+    try:
+        proc = subprocess.run(
+            [
+                "gh",
+                "api",
+                "-X",
+                "GET",
+                "search/code",
+                "-f",
+                f"q={query}",
+                "-f",
+                "per_page=30",
+                "-H",
+                "Accept: application/vnd.github.text-match+json",
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+        )
+    except Exception as exc:  # pragma: no cover - network/tool failure
+        return None, str(exc)[:200]
+    if proc.returncode != 0:
+        return None, proc.stderr.strip()[:300]
+    try:
+        payload = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None, "invalid JSON from gh api"
+    return payload.get("items", []), None
+
+
+def search_code_references() -> dict:
+    """Find public GitHub code references to CmdProof without claiming adoption.
+
+    Results are classified only by what the search snippet proves:
+    owner-controlled, name collision (e.g. an unrelated tool called `cmdproof`),
+    or an external reference that needs manual review. A code hit is never
+    counted as active usage.
+    """
+    refs: list[dict] = []
+    errors: list[str] = []
+    for query in REFERENCE_QUERIES:
+        items, err = _search_code(query)
+        if err:
+            errors.append(f"{query}: {err}")
+            continue
+        for item in items or []:
+            repo = (item.get("repository") or {}).get("full_name") or ""
+            fragments = [m.get("fragment") or "" for m in item.get("text_matches") or []]
+            joined = " ".join(fragments).lower()
+            if repo.split("/")[0] == OWNER:
+                classification = "owner_controlled"
+            elif "zeroshot cmdproof" in joined:
+                classification = "unrelated_name_collision"
+            else:
+                classification = "external_reference_needs_review"
+            refs.append(
+                {
+                    "query": query,
+                    "repository": repo,
+                    "path": item.get("path"),
+                    "url": item.get("html_url"),
+                    "classification": classification,
+                    "matched_fragments": [f[:400] for f in fragments[:2]],
+                }
+            )
+    return {
+        "queries": REFERENCE_QUERIES,
+        "total_hits": len(refs),
+        "owner_controlled": sum(1 for r in refs if r["classification"] == "owner_controlled"),
+        "name_collisions": sum(1 for r in refs if r["classification"] == "unrelated_name_collision"),
+        "external_reference_candidates": sum(
+            1 for r in refs if r["classification"] == "external_reference_needs_review"
+        ),
+        "items": refs,
+        "errors": errors,
+    }
 
 
 def collect() -> dict:
@@ -157,6 +249,7 @@ def collect() -> dict:
         "http_status": npm_status,
         "published": npm_status == 200,
     }
+    data["references"] = search_code_references()
     return data
 
 
@@ -198,6 +291,8 @@ def update_history(out_dir: Path, data: dict, ext: dict) -> None:
         "external_repos_known": ext.get("external_repos_known"),
         "external_prs_submitted": ext.get("external_prs_submitted"),
         "external_prs_merged": ext.get("external_prs_merged"),
+        "code_reference_hits": (data.get("references") or {}).get("total_hits"),
+        "external_reference_candidates": (data.get("references") or {}).get("external_reference_candidates"),
     }
     rows = [r for r in rows if r.get("date") != row["date"]] + [row]
     rows.sort(key=lambda r: r.get("date", ""))
@@ -245,10 +340,27 @@ def render_dashboard(data: dict) -> str:
         lines.append(f"- {ref.get('referrer')}: {ref.get('count')} views / {ref.get('uniques')} unique")
     if not traffic.get("referrers"):
         lines.append("- none reported")
+    references = data.get("references") or {}
+    lines += [
+        "",
+        "## Public code references (GitHub code search, not adoption)",
+        "",
+        f"- total hits: {references.get('total_hits', 'UNKNOWN')} · owner-controlled: {references.get('owner_controlled', 'UNKNOWN')} · name collisions: {references.get('name_collisions', 'UNKNOWN')} · external candidates needing manual review: {references.get('external_reference_candidates', 'UNKNOWN')}",
+    ]
+    for item in references.get("items") or []:
+        lines.append(
+            f"- [{item['classification']}] {item.get('repository')} `{item.get('path')}` ({item.get('query')}) {item.get('url') or ''}"
+        )
+    if not references.get("items"):
+        lines.append("- no public code hits reported or search unavailable")
+    if references.get("errors"):
+        for err in references["errors"]:
+            lines.append(f"- search error: {err}")
     lines += [
         "",
         "> Metrics are collected from official APIs only. Traffic windows cover the last 14 days.",
         "> Stars and downloads are awareness signals, not proof of active adoption.",
+        "> Code-search hits are references, not proof of installation or active usage.",
         "",
     ]
     return "\n".join(lines)
