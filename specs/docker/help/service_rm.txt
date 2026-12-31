@@ -1,0 +1,6 @@
+Usage:  docker service rm SERVICE [SERVICE...]
+
+Remove one or more services
+
+Aliases:
+  docker service rm, docker service remove

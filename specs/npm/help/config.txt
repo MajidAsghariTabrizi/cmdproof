@@ -1,0 +1,33 @@
+Manage the npm configuration files
+
+Usage:
+npm config set <key>=<value> [<key>=<value> ...]
+npm config get [<key> [<key> ...]]
+npm config delete <key> [<key> ...]
+npm config list [--json]
+npm config edit
+npm config fix
+
+Options:
+[--json] [-g|--global] [--editor <editor>] [-L|--location <global|user|project>]
+[-l|--long]
+
+  --json
+    Whether or not to output JSON data, rather than the normal output.
+
+  -g|--global
+    Operates in "global" mode, so that packages are installed into the
+
+  --editor
+    The command to run for `npm edit` and `npm config edit`.
+
+  -L|--location
+    When passed to `npm config` this refers to which config file to use.
+
+  -l|--long
+    Show extended information in `ls`, `search`, and `help-search`.
+
+
+alias: c
+
+Run "npm help config" for more info

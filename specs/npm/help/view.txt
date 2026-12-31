@@ -1,0 +1,25 @@
+View registry info
+
+Usage:
+npm view [<package-spec>] [<field>[.subfield]...]
+
+Options:
+[--json] [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+[--workspaces] [--include-workspace-root]
+
+  --json
+    Whether or not to output JSON data, rather than the normal output.
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+  --workspaces
+    Set to true to run the command in the context of **all** configured
+
+  --include-workspace-root
+    Include the workspace root when workspaces are enabled for a command.
+
+
+aliases: info, show, v
+
+Run "npm help view" for more info

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "cmdproof": {
+      "command": "cmdproof",
+      "args": [
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio"
+      ],
+      "timeout": 30000,
+      "trust": true
+    }
+  }
+}

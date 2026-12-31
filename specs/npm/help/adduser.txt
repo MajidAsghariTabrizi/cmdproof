@@ -1,0 +1,21 @@
+Add a registry user account
+
+Usage:
+npm adduser
+
+Options:
+[--registry <registry>] [--scope <@scope>] [--auth-type <legacy|web>]
+
+  --registry
+    The base URL of the npm registry.
+
+  --scope
+    Associate an operation with a scope for a scoped registry.
+
+  --auth-type
+    What authentication strategy to use with `login`.
+
+
+alias: add-user
+
+Run "npm help adduser" for more info

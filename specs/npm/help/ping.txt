@@ -1,0 +1,13 @@
+Ping npm registry
+
+Usage:
+npm ping
+
+Options:
+[--registry <registry>]
+
+  --registry
+    The base URL of the npm registry.
+
+
+Run "npm help ping" for more info

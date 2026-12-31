@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a new CLI spec, integration, surface or validation capability
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should CmdProof do? If it adds a spec or flag, include the official documentation URL or `--help` output as evidence.
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Product principles
+      options:
+        - label: This does not require executing the validated command
+        - label: This keeps UNVERIFIED for unknown constructs instead of guessing
+        - label: This does not treat VALID as execution approval

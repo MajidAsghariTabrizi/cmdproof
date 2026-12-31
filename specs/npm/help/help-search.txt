@@ -1,0 +1,13 @@
+Search npm help documentation
+
+Usage:
+npm help-search <text>
+
+Options:
+[-l|--long]
+
+  -l|--long
+    Show extended information in `ls`, `search`, and `help-search`.
+
+
+Run "npm help help-search" for more info

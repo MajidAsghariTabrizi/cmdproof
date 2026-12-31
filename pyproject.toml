@@ -1,0 +1,103 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cmdproof"
+version = "0.1.0"
+description = "Validate CLI commands before AI agents execute them. Catch invalid flags, subcommands and version mismatches with MCP, native hooks and CI integrations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Majid Asghari Tabrizi", email = "59647784+MajidAsghariTabrizi@users.noreply.github.com" }]
+keywords = ["cli", "command-validation", "mcp", "ai-agents", "developer-tools", "linter"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.7,<3",
+  "packaging>=23",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.4,<3"]
+integrations = ["openai-agents>=0.2", "langchain-core>=0.3"]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "build>=1.2",
+  "mcp>=2.4,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/MajidAsghariTabrizi/cmdproof"
+Repository = "https://github.com/MajidAsghariTabrizi/cmdproof"
+Issues = "https://github.com/MajidAsghariTabrizi/cmdproof/issues"
+Changelog = "https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cmdproof = "cmdproof.cli:main"
+
+[project.entry-points."cmdproof.adapters"]
+# External command-spec adapters register here: name = "module:object"
+# The object must expose load_specs() -> list[dict] (CommandSpec-shaped dicts).
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cmdproof"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"specs" = "cmdproof/_builtin_specs"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/specs",
+  "/schemas",
+  "/tests",
+  "/benchmarks",
+  "/docs",
+  "/integrations",
+  "/skills",
+  "/examples",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/AGENTS.md",
+  "/action.yml",
+  "/.pre-commit-hooks.yaml",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "integration: tests that exercise optional external SDKs",
+  "mcp: tests that exercise the MCP server",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP006", "UP007", "UP035"]
+
+[tool.coverage.run]
+source = ["cmdproof"]
+branch = true

@@ -1,0 +1,13 @@
+Display npm root
+
+Usage:
+npm root
+
+Options:
+[-g|--global]
+
+  -g|--global
+    Operates in "global" mode, so that packages are installed into the
+
+
+Run "npm help root" for more info

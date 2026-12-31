@@ -1,0 +1,9 @@
+Usage:  docker stack rm [OPTIONS] STACK [STACK...]
+
+Remove one or more stacks
+
+Aliases:
+  docker stack rm, docker stack remove, docker stack down
+
+Options:
+  -d, --detach   Do not wait for stack removal (default true)

@@ -1,0 +1,4 @@
+usage: git worktree repair [<path>...]
+
+    --[no-]relative-paths use relative paths for worktrees
+

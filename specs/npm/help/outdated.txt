@@ -1,0 +1,40 @@
+Check for outdated packages
+
+Usage:
+npm outdated [<package-spec> ...]
+
+Options:
+[-a|--all] [--json] [-l|--long] [-p|--parseable] [-g|--global]
+[-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+[--before <date>] [--min-release-age <days>]
+[--min-release-age-exclude <pkg|glob> [--min-release-age-exclude <pkg|glob> ...]]
+
+  -a|--all
+    Show or act on all packages, not just the ones your project directly
+
+  --json
+    Whether or not to output JSON data, rather than the normal output.
+
+  -l|--long
+    Show extended information in `ls`, `search`, and `help-search`.
+
+  -p|--parseable
+    Output parseable results from commands that write to standard output. For
+
+  -g|--global
+    Operates in "global" mode, so that packages are installed into the
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+  --before
+    If passed to `npm install`, will rebuild the npm tree such that only
+
+  --min-release-age
+    If set, npm will build the npm tree such that only versions that were
+
+  --min-release-age-exclude
+    A list of package names or `minimatch` glob patterns that are exempt
+
+
+Run "npm help outdated" for more info

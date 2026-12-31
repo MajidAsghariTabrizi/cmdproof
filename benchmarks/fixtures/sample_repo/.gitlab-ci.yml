@@ -1,0 +1,7 @@
+stages: [test]
+test:
+  stage: test
+  script:
+    - pytest -q
+    - docker compose up --invalid-flag
+    - git status && git add .

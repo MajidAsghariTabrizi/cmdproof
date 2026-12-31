@@ -1,0 +1,23 @@
+---
+description: Validate CLI commands with CmdProof before running them
+globs:
+alwaysApply: true
+---
+
+# Command validation with CmdProof
+
+Before running a newly generated or modified terminal command that invokes an
+external CLI (`git`, `docker`, `docker compose`, `kubectl`, `gh`, `npm`,
+`pnpm`, `pytest`, `uv`, `python`), call the CmdProof MCP tool
+`validate_command` (or `validate_argv` when you already have tokens).
+
+- `INVALID`: apply the suggested correction (if any), validate again, and only
+  then proceed through the normal approval flow.
+- `UNVERIFIED` or `UNSUPPORTED`: do not claim the command was validated; check
+  the tool's own help or ask the user.
+- `VALID` means the command matches the verified specification; it is not
+  permission to execute and never replaces user approval.
+
+Skip validation for shell builtins/navigation (`cd`, `pwd`, `export`, simple
+`echo`), simple read-only utilities (`ls`, `cat`, `grep`, `find`), and commands
+you already validated unchanged in this session.

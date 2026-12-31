@@ -1,0 +1,18 @@
+{"id": "version-001", "category": "version", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest --verbose", "target_version": "9.1.0"}
+{"id": "version-002", "category": "version", "tool": "pytest", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "pytest --verbose", "target_version": "10.1.0"}
+{"id": "version-003", "category": "version", "tool": "python", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python -V", "target_version": "3.12.4"}
+{"id": "version-004", "category": "version", "tool": "python", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "python -V", "target_version": "3.9.1"}
+{"id": "version-005", "category": "version", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker ps", "target_version": "27.5.0"}
+{"id": "version-006", "category": "version", "tool": "docker", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "docker ps", "target_version": "30.0.0"}
+{"id": "version-007", "category": "version", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv sync", "target_version": "0.9.0"}
+{"id": "version-008", "category": "version", "tool": "uv", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "uv sync", "target_version": "1.2.0"}
+{"id": "version-009", "category": "version", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl get pods", "target_version": "1.30.0"}
+{"id": "version-010", "category": "version", "tool": "kubectl", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "kubectl get pods", "target_version": "1.27.0"}
+{"id": "version-011", "category": "version", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr list", "target_version": "2.50.0"}
+{"id": "version-012", "category": "version", "tool": "gh", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "gh pr list", "target_version": "1.9.0"}
+{"id": "version-013", "category": "version", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm install", "target_version": "10.8.0"}
+{"id": "version-014", "category": "version", "tool": "npm", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "npm install", "target_version": "12.0.0"}
+{"id": "version-015", "category": "version", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm install", "target_version": "10.0.0"}
+{"id": "version-016", "category": "version", "tool": "pnpm", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "pnpm install", "target_version": "13.0.0"}
+{"id": "version-017", "category": "version", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git status", "target_version": "2.40.0"}
+{"id": "version-018", "category": "version", "tool": "git", "expected_status": "UNVERIFIED", "expected_codes": ["VERSION_MISMATCH"], "expected_suggestion": null, "command": "git status", "target_version": "3.0.0"}

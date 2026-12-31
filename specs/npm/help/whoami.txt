@@ -1,0 +1,13 @@
+Display npm username
+
+Usage:
+npm whoami
+
+Options:
+[--registry <registry>]
+
+  --registry
+    The base URL of the npm registry.
+
+
+Run "npm help whoami" for more info

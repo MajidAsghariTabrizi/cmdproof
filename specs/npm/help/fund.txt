@@ -1,0 +1,27 @@
+Retrieve funding information
+
+Usage:
+npm fund [<package-spec>]
+
+Options:
+[--json] [--no-browser|--browser <browser>] [--no-unicode]
+[-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+[--which <fundingSourceNumber>]
+
+  --json
+    Whether or not to output JSON data, rather than the normal output.
+
+  --browser
+    The browser that is called by npm commands to open websites.
+
+  --unicode
+    When set to true, npm uses unicode characters in the tree output.  When
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+  --which
+    If there are multiple funding sources, which 1-indexed source URL to open.
+
+
+Run "npm help fund" for more info

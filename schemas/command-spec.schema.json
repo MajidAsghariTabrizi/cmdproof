@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MajidAsghariTabrizi/cmdproof/schemas/command-spec.schema.json",
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "OptionSpec": {
+      "additionalProperties": false,
+      "description": "One CLI option (long and/or short form).",
+      "properties": {
+        "long": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Long"
+        },
+        "short": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Short"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "takes_value": {
+          "default": false,
+          "title": "Takes Value",
+          "type": "boolean"
+        },
+        "value_optional": {
+          "default": false,
+          "title": "Value Optional",
+          "type": "boolean"
+        },
+        "value_choices": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Choices"
+        },
+        "value_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Name"
+        },
+        "repeatable": {
+          "default": false,
+          "title": "Repeatable",
+          "type": "boolean"
+        },
+        "deprecated": {
+          "default": false,
+          "title": "Deprecated",
+          "type": "boolean"
+        },
+        "deprecated_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deprecated Message"
+        },
+        "negatable": {
+          "default": false,
+          "title": "Negatable",
+          "type": "boolean"
+        },
+        "accepts_bool_literal": {
+          "default": false,
+          "title": "Accepts Bool Literal",
+          "type": "boolean"
+        },
+        "terminates_parsing": {
+          "default": false,
+          "title": "Terminates Parsing",
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "version_range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Range"
+        },
+        "doc_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Ref"
+        }
+      },
+      "title": "OptionSpec",
+      "type": "object"
+    },
+    "PositionalSpec": {
+      "additionalProperties": false,
+      "description": "A positional argument slot.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "min_count": {
+          "default": 0,
+          "title": "Min Count",
+          "type": "integer"
+        },
+        "max_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Count"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Choices"
+        },
+        "pass_through_rest": {
+          "default": false,
+          "title": "Pass Through Rest",
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "PositionalSpec",
+      "type": "object"
+    },
+    "SpecSource": {
+      "additionalProperties": false,
+      "description": "Provenance of a command specification.",
+      "properties": {
+        "type": {
+          "enum": [
+            "verified-adapter",
+            "local-help-snapshot",
+            "official-docs",
+            "trusted-help-probe"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        },
+        "verified_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified Version"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SpecSource",
+      "type": "object"
+    },
+    "SubcommandSpec": {
+      "additionalProperties": false,
+      "description": "A subcommand node. May itself contain nested subcommands.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/OptionSpec"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "subcommands": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SubcommandSpec"
+          },
+          "title": "Subcommands",
+          "type": "object"
+        },
+        "positionals": {
+          "items": {
+            "$ref": "#/$defs/PositionalSpec"
+          },
+          "title": "Positionals",
+          "type": "array"
+        },
+        "version_range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Range"
+        },
+        "deprecated": {
+          "default": false,
+          "title": "Deprecated",
+          "type": "boolean"
+        },
+        "deprecated_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deprecated Message"
+        },
+        "unknown_option_policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "closed",
+                "open"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Option Policy"
+        },
+        "unknown_subcommand_policy": {
+          "anyOf": [
+            {
+              "enum": [
+                "closed",
+                "open"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Subcommand Policy"
+        },
+        "option_style": {
+          "anyOf": [
+            {
+              "enum": [
+                "posix",
+                "npm"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Option Style"
+        },
+        "opaque": {
+          "default": false,
+          "title": "Opaque",
+          "type": "boolean"
+        },
+        "doc_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Ref"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "SubcommandSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Version-aware specification for one executable.",
+  "properties": {
+    "schema_version": {
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "executable": {
+      "title": "Executable",
+      "type": "string"
+    },
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "version_tested": {
+      "title": "Version Tested",
+      "type": "string"
+    },
+    "version_range": {
+      "default": "*",
+      "title": "Version Range",
+      "type": "string"
+    },
+    "platforms": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Platforms",
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/SpecSource"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence",
+      "default": "high"
+    },
+    "adapter_version": {
+      "default": "1",
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "global_options": {
+      "items": {
+        "$ref": "#/$defs/OptionSpec"
+      },
+      "title": "Global Options",
+      "type": "array"
+    },
+    "subcommands": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SubcommandSpec"
+      },
+      "title": "Subcommands",
+      "type": "object"
+    },
+    "positionals": {
+      "items": {
+        "$ref": "#/$defs/PositionalSpec"
+      },
+      "title": "Positionals",
+      "type": "array"
+    },
+    "unknown_option_policy": {
+      "default": "closed",
+      "enum": [
+        "closed",
+        "open"
+      ],
+      "title": "Unknown Option Policy",
+      "type": "string"
+    },
+    "unknown_subcommand_policy": {
+      "default": "closed",
+      "enum": [
+        "closed",
+        "open"
+      ],
+      "title": "Unknown Subcommand Policy",
+      "type": "string"
+    },
+    "option_style": {
+      "default": "posix",
+      "enum": [
+        "posix",
+        "npm"
+      ],
+      "title": "Option Style",
+      "type": "string"
+    },
+    "opaque": {
+      "default": false,
+      "title": "Opaque",
+      "type": "boolean"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "name",
+    "executable",
+    "version_tested",
+    "source"
+  ],
+  "title": "CommandSpec",
+  "type": "object"
+}

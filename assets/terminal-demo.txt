@@ -1,0 +1,220 @@
+$ cmdproof check "pytest --verbsoe"
+CmdProof 0.1.0
+
+INVALID COMMAND
+
+Command: pytest --verbsoe
+Executable: pytest
+Specification: pytest 9.0.2 (range >=8.0,<10, source: builtin, confidence: high)
+Summary: INVALID: 1 error(s) found in 'pytest'.
+
+Finding 1/1:
+  UNKNOWN_OPTION
+  unknown option '--verbsoe' for 'pytest'
+  Invalid option:
+    --verbsoe
+  Suggested correction:
+    --verbose (confidence: high)
+  Evidence:
+    Built-in command specification (pytest 9.0.2, specs/pytest/spec.json)
+  Confidence:
+    HIGH (definitive)
+  Docs: https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags
+
+Original command was NOT executed.
+(exit code 1)
+
+$ cmdproof check "docker compose up --invalid-flag"
+CmdProof 0.1.0
+
+INVALID COMMAND
+
+Command: docker compose up --invalid-flag
+Executable: docker
+Subcommand: compose up
+Specification: docker 29.10.2 (range >=24.0,<30, source: builtin, confidence: high)
+Summary: INVALID: 1 error(s) found in 'docker compose up'.
+
+Finding 1/1:
+  UNKNOWN_OPTION
+  unknown option '--invalid-flag' for 'docker compose up'
+  Invalid option:
+    --invalid-flag
+  Evidence:
+    Built-in command specification (docker 29.10.2, specs/docker/spec.json)
+  Confidence:
+    HIGH (definitive)
+  Docs: https://docs.docker.com/reference/cli/docker/
+
+Original command was NOT executed.
+(exit code 1)
+
+$ cmdproof check "git comit -m 'fix'"
+CmdProof 0.1.0
+
+INVALID COMMAND
+
+Command: git comit -m 'fix'
+Executable: git
+Specification: git 2.49.0 (range >=2.30,<3, source: builtin, confidence: high)
+Summary: INVALID: 1 error(s) found in 'git'.
+
+Finding 1/1:
+  UNKNOWN_SUBCOMMAND
+  unknown subcommand 'comit' for 'git'
+  Unknown subcommand:
+    comit
+  Suggested correction:
+    commit (confidence: high)
+  Evidence:
+    Built-in command specification (git 2.49.0, specs/git/spec.json)
+  Confidence:
+    HIGH (definitive)
+  Docs: https://git-scm.com/docs
+
+Original command was NOT executed.
+(exit code 1)
+
+$ cmdproof check "kubectl get pods --namespce prod -n prod"
+CmdProof 0.1.0
+
+INVALID COMMAND
+
+Command: kubectl get pods --namespce prod -n prod
+Executable: kubectl
+Subcommand: get
+Specification: kubectl 1.38.0 (range >=1.28,<2, source: builtin, confidence: high)
+Summary: INVALID: 1 error(s) found in 'kubectl get'.
+
+Finding 1/1:
+  UNKNOWN_OPTION
+  unknown option '--namespce' for 'kubectl get'
+  Invalid option:
+    --namespce
+  Suggested correction:
+    --namespace (confidence: high)
+  Evidence:
+    Built-in command specification (kubectl 1.38.0, specs/kubectl/spec.json)
+  Confidence:
+    HIGH (definitive)
+  Docs: https://kubernetes.io/docs/reference/kubectl/
+
+Original command was NOT executed.
+(exit code 1)
+
+$ cmdproof check "pytest -q tests/ --tb=short"
+CmdProof 0.1.0
+
+VALID COMMAND
+
+Command: pytest -q tests/ --tb=short
+Executable: pytest
+Specification: pytest 9.0.2 (range >=8.0,<10, source: builtin, confidence: high)
+Summary: VALID: matches the verified pytest 9.0.2 specification.
+
+No findings.
+Original command was NOT executed.
+(exit code 0)
+
+$ cmdproof check --format json "gh pr create --titel 'fix'"
+{
+  "schema_version": "1",
+  "tool_version": "0.1.0",
+  "status": "INVALID",
+  "summary": "INVALID: 1 error(s) found in 'gh pr create'.",
+  "original_command": "gh pr create --titel 'fix'",
+  "argv": [
+    "gh",
+    "pr",
+    "create",
+    "--titel",
+    "fix"
+  ],
+  "shell": "posix",
+  "validation_mode": "static",
+  "executable": "gh",
+  "executable_path": null,
+  "wrapper_chain": [],
+  "subcommand": [
+    "pr",
+    "create"
+  ],
+  "spec": {
+    "name": "gh",
+    "version_tested": "2.96.0",
+    "version_range": ">=2.40,<3",
+    "source": "builtin",
+    "confidence": "high",
+    "adapter_version": "1",
+    "spec_path": "specs/gh/spec.json"
+  },
+  "findings": [
+    {
+      "code": "UNKNOWN_OPTION",
+      "severity": "error",
+      "message": "unknown option '--titel' for 'gh pr create'",
+      "token": "--titel",
+      "option": "--titel",
+      "suggestion": "--title",
+      "suggestion_confidence": "high",
+      "cli_version": "2.96.0",
+      "confidence": "high",
+      "definitive": true,
+      "evidence": {
+        "source": "builtin-spec",
+        "reference": "specs/gh/spec.json",
+        "docs": [
+          "https://cli.github.com/manual/"
+        ],
+        "spec_name": "gh",
+        "spec_version": "2.96.0",
+        "spec_confidence": "high",
+        "explanation": null
+      },
+      "doc_ref": "https://cli.github.com/manual/",
+      "details": {
+        "raw": "--titel"
+      }
+    }
+  ],
+  "confidence": "high",
+  "original_command_executed": false
+}
+(exit code 1)
+
+$ cmdproof check "pip install requests"
+CmdProof 0.1.0
+
+UNVERIFIED COMMAND
+
+Command: pip install requests
+Executable: pip
+Summary: UNVERIFIED: no verified specification for executable 'pip'.
+
+Finding 1/1:
+  UNVERIFIED_COMMAND
+  no verified specification is available for executable 'pip'; CmdProof cannot confirm or reject its options, subcommands or syntax
+  Unverified token:
+    pip
+  Evidence:
+    No verified specification
+  Confidence:
+    HIGH (definitive)
+
+Original command was NOT executed.
+(exit code 2)
+
+$ cmdproof scan --policy warn benchmarks/fixtures/sample_repo/README.md
+CmdProof 0.1.0 — repository scan
+Root: benchmarks/fixtures/sample_repo
+Policy: warn
+INVALID (1 files scanned, 4 candidate commands)
+
+  INVALID     README.md:6  pytest --verbsoe
+      UNKNOWN_OPTION: unknown option '--verbsoe' for 'pytest' -> --verbose
+  INVALID     README.md:8  docker compose up -d --invalid-flag
+      UNKNOWN_OPTION: unknown option '--invalid-flag' for 'docker compose up'
+
+Counts: invalid=2, occurrences=4, skipped_builtin=2, skipped_unsupported_syntax=1, unverified=0, valid=1
+Original commands were NOT executed.
+(exit code 0)

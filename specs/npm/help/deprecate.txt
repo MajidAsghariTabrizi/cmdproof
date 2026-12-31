@@ -1,0 +1,19 @@
+Deprecate a version of a package
+
+Usage:
+npm deprecate <package-spec> <message>
+
+Options:
+[--registry <registry>] [--otp <otp>] [--dry-run]
+
+  --registry
+    The base URL of the npm registry.
+
+  --otp
+    This is a one-time password from a two-factor authenticator.  It's needed
+
+  --dry-run
+    Indicates that you don't want npm to make any changes and that it should
+
+
+Run "npm help deprecate" for more info

@@ -1,0 +1,5 @@
+usage: git worktree lock [--reason <string>] <worktree>
+
+    --[no-]reason <string>
+                          reason for locking
+

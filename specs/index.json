@@ -1,0 +1,13 @@
+{
+  "docker": "docker/spec.json",
+  "gh": "gh/spec.json",
+  "git": "git/spec.json",
+  "kubectl": "kubectl/spec.json",
+  "npm": "npm/spec.json",
+  "pnpm": "pnpm/spec.json",
+  "py.test": "pytest/spec.json",
+  "pytest": "pytest/spec.json",
+  "python": "python/spec.json",
+  "python3": "python/spec.json",
+  "uv": "uv/spec.json"
+}

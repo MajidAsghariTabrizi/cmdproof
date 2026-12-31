@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a crash, wrong validation result, integration failure or documentation error
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not include secrets, tokens or private data.**
+        Security vulnerabilities must be reported privately (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: CmdProof version
+      description: Output of `cmdproof version`
+      placeholder: "cmdproof 0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - CLI check / check-argv
+        - CLI scan
+        - MCP server
+        - Claude Code hook
+        - Codex hook
+        - Python SDK
+        - Framework wrapper (OpenAI Agents / LangChain / CrewAI / Google ADK)
+        - GitHub Action / pre-commit
+        - Spec/coverage issue
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command validated (or file scanned), actual result, expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Exact command or tool call. For wrong validation results include the real CLI version and relevant `--help` output.
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, CLI version (e.g. pytest 9.0.2)"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Output of `cmdproof inspect <tool>` or `--format json` if relevant.

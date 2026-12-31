@@ -1,0 +1,143 @@
+{"id": "valid-001", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest --verbose tests/"}
+{"id": "valid-002", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest -q -x --maxfail=3 tests/test_api.py"}
+{"id": "valid-003", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest -k 'not slow' -m smoke tests/"}
+{"id": "valid-004", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest --tb=short --color=yes --capture=no --durations=10"}
+{"id": "valid-005", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest --junit-xml=report.xml --import-mode=importlib --doctest-modules"}
+{"id": "valid-006", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pytest -p no:cacheprovider --no-header --no-summary --lf"}
+{"id": "valid-007", "category": "valid", "tool": "python", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python --version"}
+{"id": "valid-008", "category": "valid", "tool": "python", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python -m pytest -x"}
+{"id": "valid-009", "category": "valid", "tool": "python", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python -X dev -W error -u -OO script.py"}
+{"id": "valid-010", "category": "valid", "tool": "python", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python -c 'print(1)' --anything-after"}
+{"id": "valid-011", "category": "valid", "tool": "python3", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "python3 -m venv .venv"}
+{"id": "valid-012", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git status -sb"}
+{"id": "valid-013", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git commit -m 'fix: typo' --amend --no-verify"}
+{"id": "valid-014", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git push origin main --force-with-lease"}
+{"id": "valid-015", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git pull --rebase origin main"}
+{"id": "valid-016", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git log --oneline --graph --decorate -n 10"}
+{"id": "valid-017", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git log --author='Jane' --grep='fix' --since='2 weeks ago'"}
+{"id": "valid-018", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git diff --staged --stat"}
+{"id": "valid-019", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git checkout -b feature/login"}
+{"id": "valid-020", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git switch -c feature/login"}
+{"id": "valid-021", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git stash push -u -m wip"}
+{"id": "valid-022", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git stash pop --index"}
+{"id": "valid-023", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git remote add origin git@example.com:x.git"}
+{"id": "valid-024", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git worktree add ../wt -b topic"}
+{"id": "valid-025", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git config --global user.name 'A'"}
+{"id": "valid-026", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git config --type=path --get core.excludesfile"}
+{"id": "valid-027", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git rev-parse --abbrev-ref HEAD"}
+{"id": "valid-028", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git clone https://example.com/repo.git target"}
+{"id": "valid-029", "category": "valid", "tool": "git", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "git -C repo -c user.name=X commit -m x"}
+{"id": "valid-030", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker ps -a --format json"}
+{"id": "valid-031", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker run -it --rm -p 8080:80 nginx:latest"}
+{"id": "valid-032", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker run --rm alpine sh -c 'echo hi'"}
+{"id": "valid-033", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker build -t myapp:1.0 ."}
+{"id": "valid-034", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker exec -it web sh"}
+{"id": "valid-035", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker logs -f --tail 100 web"}
+{"id": "valid-036", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker image ls --filter dangling=true"}
+{"id": "valid-037", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker image prune -a -f"}
+{"id": "valid-038", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker container ls -a"}
+{"id": "valid-039", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker network ls"}
+{"id": "valid-040", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker volume rm data"}
+{"id": "valid-041", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker system df"}
+{"id": "valid-042", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker system prune -af"}
+{"id": "valid-043", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker tag src:1 dst:2"}
+{"id": "valid-044", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose up -d --build"}
+{"id": "valid-045", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose down -v"}
+{"id": "valid-046", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose logs -f --tail=50 web"}
+{"id": "valid-047", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose exec web sh"}
+{"id": "valid-048", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose run --rm web pytest -q"}
+{"id": "valid-049", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose ps --format json"}
+{"id": "valid-050", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose build --no-cache"}
+{"id": "valid-051", "category": "valid", "tool": "docker", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "docker compose config --quiet"}
+{"id": "valid-052", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl get pods"}
+{"id": "valid-053", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl get pods -n prod -o wide"}
+{"id": "valid-054", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl get pods --all-namespaces"}
+{"id": "valid-055", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl describe pod web"}
+{"id": "valid-056", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl apply -f deployment.yaml"}
+{"id": "valid-057", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl create deployment web --image=nginx"}
+{"id": "valid-058", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl delete pod web --grace-period=0 --force"}
+{"id": "valid-059", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl logs -f pod/web -c app"}
+{"id": "valid-060", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl exec -it web -- sh"}
+{"id": "valid-061", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl port-forward svc/web 8080:80"}
+{"id": "valid-062", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl rollout status deployment/web"}
+{"id": "valid-063", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl rollout restart deployment/web"}
+{"id": "valid-064", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl config get-contexts"}
+{"id": "valid-065", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl config use-context prod"}
+{"id": "valid-066", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl config set-context prod --namespace=prod"}
+{"id": "valid-067", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl explain pod.spec --recursive"}
+{"id": "valid-068", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl top pods"}
+{"id": "valid-069", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl top nodes"}
+{"id": "valid-070", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl auth can-i create pods"}
+{"id": "valid-071", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl set image deployment/web web=nginx:1.27"}
+{"id": "valid-072", "category": "valid", "tool": "kubectl", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "kubectl scale deployment web --replicas=3"}
+{"id": "valid-073", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh auth status"}
+{"id": "valid-074", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh auth login --with-token"}
+{"id": "valid-075", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh repo clone owner/repo"}
+{"id": "valid-076", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh repo view owner/repo --web"}
+{"id": "valid-077", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh issue create --title 'Bug' --body 'Details'"}
+{"id": "valid-078", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh issue list --state closed --limit 10"}
+{"id": "valid-079", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr create --title 'x' --body 'y' --base main --fill"}
+{"id": "valid-080", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr list --state open --assignee @me"}
+{"id": "valid-081", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr view 12 --json title,state --jq .title"}
+{"id": "valid-082", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr new --fill"}
+{"id": "valid-083", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh pr merge 12 --squash --delete-branch"}
+{"id": "valid-084", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh run list --workflow ci.yml"}
+{"id": "valid-085", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh run view 12345 --log-failed"}
+{"id": "valid-086", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh workflow run deploy.yml -f env=prod"}
+{"id": "valid-087", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh release create v1.0 --generate-notes"}
+{"id": "valid-088", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh api repos/{owner}/{repo} --jq .id"}
+{"id": "valid-089", "category": "valid", "tool": "gh", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "gh search repos cmdproof --limit 5"}
+{"id": "valid-090", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm install"}
+{"id": "valid-091", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm install --save-dev typescript"}
+{"id": "valid-092", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm i -D typescript"}
+{"id": "valid-093", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm ci --no-audit --no-fund"}
+{"id": "valid-094", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm test -- --watch"}
+{"id": "valid-095", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm run build -- --mode production"}
+{"id": "valid-096", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm publish --access public --dry-run"}
+{"id": "valid-097", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm view react version"}
+{"id": "valid-098", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm ls --depth=0"}
+{"id": "valid-099", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm audit fix"}
+{"id": "valid-100", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm config get registry"}
+{"id": "valid-101", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm cache clean --force"}
+{"id": "valid-102", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm install --no-save"}
+{"id": "valid-103", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm install --save-dev=false"}
+{"id": "valid-104", "category": "valid", "tool": "npm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "npm --version"}
+{"id": "valid-105", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm install"}
+{"id": "valid-106", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm add -D typescript"}
+{"id": "valid-107", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm add --save-dev vitest"}
+{"id": "valid-108", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm remove lodash"}
+{"id": "valid-109", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm run build"}
+{"id": "valid-110", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm test -- --watch"}
+{"id": "valid-111", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm --filter web run build"}
+{"id": "valid-112", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm -r exec tsc"}
+{"id": "valid-113", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm dlx create-vite"}
+{"id": "valid-114", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm exec vitest run"}
+{"id": "valid-115", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm publish --access public"}
+{"id": "valid-116", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm store prune"}
+{"id": "valid-117", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm why react"}
+{"id": "valid-118", "category": "valid", "tool": "pnpm", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "pnpm --version"}
+{"id": "valid-119", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv --version"}
+{"id": "valid-120", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv sync --all-extras --frozen"}
+{"id": "valid-121", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv lock --upgrade"}
+{"id": "valid-122", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv add --dev requests"}
+{"id": "valid-123", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv remove httpx"}
+{"id": "valid-124", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv run pytest -x --tb=short"}
+{"id": "valid-125", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv run --with requests python script.py"}
+{"id": "valid-126", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv tool install ruff"}
+{"id": "valid-127", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv tool run ruff check ."}
+{"id": "valid-128", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv pip install -e '.[dev]'"}
+{"id": "valid-129", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv pip compile requirements.in -o requirements.txt"}
+{"id": "valid-130", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv python install 3.12"}
+{"id": "valid-131", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv venv --python 3.12"}
+{"id": "valid-132", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv build --wheel"}
+{"id": "valid-133", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv cache clean"}
+{"id": "valid-134", "category": "valid", "tool": "uv", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "uv init myproj --lib"}
+{"id": "valid-135", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "sudo -u root git status"}
+{"id": "valid-136", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "env FOO=1 FOO2=2 pytest -q"}
+{"id": "valid-137", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "timeout 30 docker ps -a"}
+{"id": "valid-138", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "command git status"}
+{"id": "valid-139", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "time -p pytest -q"}
+{"id": "valid-140", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "nohup pytest -x"}
+{"id": "valid-141", "category": "valid", "tool": "wrapper", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "command": "sudo env FOO=1 pytest -q"}
+{"id": "valid-142", "category": "valid", "tool": "pytest", "expected_status": "VALID", "expected_codes": [], "expected_suggestion": null, "argv": ["pytest", "--verbose", "tests/"]}
+{"id": "valid-143", "category": "valid-warning", "tool": "pytest", "expected_status": "VALID", "expected_codes": ["DUPLICATE_CONFLICT"], "expected_suggestion": null, "command": "pytest --tb=short --tb=long"}

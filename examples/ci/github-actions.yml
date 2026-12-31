@@ -1,0 +1,15 @@
+name: CmdProof
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  command-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: MajidAsghariTabrizi/cmdproof@v0.1.0
+        with:
+          paths: |
+            README.md
+            scripts/
+            .github/workflows/

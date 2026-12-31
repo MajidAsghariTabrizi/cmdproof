@@ -1,0 +1,6 @@
+Lock down dependency versions for publication
+
+Usage:
+npm shrinkwrap
+
+Run "npm help shrinkwrap" for more info

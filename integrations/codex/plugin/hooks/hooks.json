@@ -1,0 +1,18 @@
+{
+  "description": "CmdProof PreToolUse hook bundled in the CmdProof Codex plugin.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmdproof hook codex",
+            "timeout": 15,
+            "statusMessage": "Validating command with CmdProof"
+          }
+        ]
+      }
+    ]
+  }
+}

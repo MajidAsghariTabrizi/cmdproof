@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use CmdProof in research or technical writing, please cite it as below."
+type: software
+title: "CmdProof: A type checker for terminal commands"
+version: 0.1.0
+date-released: 2026-12-31
+license: MIT
+repository-artifact: https://github.com/MajidAsghariTabrizi/cmdproof
+repository-code: https://github.com/MajidAsghariTabrizi/cmdproof
+url: https://github.com/MajidAsghariTabrizi/cmdproof
+abstract: >-
+  CmdProof validates CLI commands against version-aware, evidence-backed
+  command specifications before AI agents or developers execute them. It ships
+  as a CLI, an MCP server, native pre-execution hooks, Python SDK wrappers and
+  CI/pre-commit integrations. It never executes the command it validates.
+keywords:
+  - cli
+  - command validation
+  - developer tools
+  - ai agents
+  - model context protocol
+  - static analysis
+authors:
+  - family-names: Asghari Tabrizi
+    given-names: Majid
+    alias: MajidAsghariTabrizi
+    website: https://github.com/MajidAsghariTabrizi

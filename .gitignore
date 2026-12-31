@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.coverage.*
+
+# Local runtime / cache
+.cmdproof-cache/
+.handoff/
+*.tmp
+*.bak
+
+# Editors / OS
+.idea/
+.vscode/*.log
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+*.pem
+
+# Local virtualenvs with suffixes
+.venv*/
+

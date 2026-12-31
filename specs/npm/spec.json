@@ -1,0 +1,2956 @@
+{
+  "schema_version": "1",
+  "name": "npm",
+  "executable": "npm",
+  "aliases": [],
+  "description": "Node package manager CLI",
+  "version_tested": "11.21.3",
+  "version_range": ">=9.0,<12",
+  "platforms": [
+    "cross-platform"
+  ],
+  "source": {
+    "type": "local-help-snapshot",
+    "references": [
+      "https://docs.npmjs.com/cli/v11/commands/",
+      "https://docs.npmjs.com/cli/v11/using-npm/config"
+    ],
+    "snapshot": "specs/npm/help/_root.txt",
+    "verified_at": "2026-12-31",
+    "verified_version": "npm 11.21.3",
+    "notes": "Command list from `npm --help`; config options merged from `npm <command> --help` output for every command."
+  },
+  "confidence": "high",
+  "adapter_version": "1",
+  "global_options": [
+    {
+      "long": "--version",
+      "short": "-v",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Print the npm version"
+    },
+    {
+      "long": "--help",
+      "short": "-h",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Display help"
+    },
+    {
+      "long": "--long",
+      "short": "-l",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Display usage info for all commands"
+    },
+    {
+      "long": "--json",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--otp",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "otp",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--registry",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "registry",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--scope",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "@scope",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--auth-type",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "legacy",
+        "web"
+      ],
+      "value_name": "legacy,web",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--all",
+      "short": "-a",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-scripts-pending",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-scripts-pin",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--audit-level",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "info",
+        "low",
+        "moderate",
+        "high",
+        "critical",
+        "none"
+      ],
+      "value_name": "info,low,moderate,high,critical,none",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--dry-run",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--force",
+      "short": "-f",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--package-lock-only",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--package-lock",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--omit",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "dev",
+        "optional",
+        "peer"
+      ],
+      "value_name": "dev,optional,peer",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--include",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "prod",
+        "dev",
+        "optional",
+        "peer"
+      ],
+      "value_name": "prod,dev,optional,peer",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--foreground-scripts",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--ignore-scripts",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--include-attestations",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--workspace",
+      "short": "-w",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "workspace-name",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--workspaces",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--include-workspace-root",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--install-links",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--browser",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "browser",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--cache",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "cache",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--install-strategy",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "hoisted",
+        "nested",
+        "shallow",
+        "linked"
+      ],
+      "value_name": "hoisted,nested,shallow,linked",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--legacy-bundling",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--global-style",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--strict-peer-deps",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-directory",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "all",
+        "none",
+        "root"
+      ],
+      "value_name": "all,none,root",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-file",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "all",
+        "none",
+        "root"
+      ],
+      "value_name": "all,none,root",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-git",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "all",
+        "none",
+        "root"
+      ],
+      "value_name": "all,none,root",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-remote",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "all",
+        "none",
+        "root"
+      ],
+      "value_name": "all,none,root",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-scripts",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "package-list",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--strict-allow-scripts",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--dangerously-allow-all-scripts",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--audit",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--bin-links",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--fund",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--global",
+      "short": "-g",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--editor",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "editor",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--location",
+      "short": "-L",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "global",
+        "user",
+        "project"
+      ],
+      "value_name": "global,user,project",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "package-spec",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-name-only",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-unified",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "number",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-ignore-all-space",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-no-prefix",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-src-prefix",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "path",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-dst-prefix",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "path",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--diff-text",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--tag",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "tag",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--package",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "package-spec",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--call",
+      "short": "-c",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "call",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--shell",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "shell",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--unicode",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--which",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "fundingSourceNumber",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--viewer",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "viewer",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-author-name",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "name",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-author-url",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "url",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-license",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "license",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-module",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "module",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-type",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "type",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-version",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "version",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--init-private",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--yes",
+      "short": "-y",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--workspaces-update",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save",
+      "short": "-S",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-exact",
+      "short": "-E",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--prefer-dedupe",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--before",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "date",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--min-release-age",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "days",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--min-release-age-exclude",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "pkg",
+        "glob"
+      ],
+      "value_name": "pkg,glob",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--cpu",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "cpu",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--os",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "os",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--libc",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "libc",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-prod",
+      "short": "-P",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-dev",
+      "short": "-D",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-optional",
+      "short": "-O",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-peer",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--save-bundle",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--parseable",
+      "short": "-p",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--depth",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "depth",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--link",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--pack-destination",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "pack-destination",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--access",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "restricted",
+        "public",
+        "private"
+      ],
+      "value_name": "restricted,public,private",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--provenance",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--provenance-file",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "file",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--expect-results",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--expect-result-count",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "count",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--script-shell",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "script-shell",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--if-present",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--sbom-format",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "cyclonedx",
+        "spdx"
+      ],
+      "value_name": "cyclonedx,spdx",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--sbom-type",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "library",
+        "application",
+        "framework"
+      ],
+      "value_name": "library,application,framework",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--color",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--description",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--searchlimit",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "number",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--searchopts",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "searchopts",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--searchexclude",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "searchexclude",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--prefer-online",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--prefer-offline",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--offline",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--name",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "name",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--token-description",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "token-description",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--expires",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "expires",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--packages",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "packages",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--packages-all",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--scopes",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "scopes",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--orgs",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "orgs",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--packages-and-scopes-permission",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "read-only",
+        "read-write",
+        "read-write-stage-only",
+        "no-access"
+      ],
+      "value_name": "read-only,read-write,read-write-stage-on",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--orgs-permission",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "read-only",
+        "read-write",
+        "no-access"
+      ],
+      "value_name": "read-only,read-write,no-access",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--cidr",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "cidr",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--bypass-2fa",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--password",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "password",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--read-only",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--allow-same-version",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--commit-hooks",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--git-tag-version",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--preid",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    },
+    {
+      "long": "--sign-git-tag",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": true,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": true,
+      "accepts_bool_literal": true,
+      "terminates_parsing": false,
+      "description": ""
+    }
+  ],
+  "subcommands": {
+    "access": {
+      "name": "access",
+      "description": "Set access level on published packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "adduser": {
+      "name": "adduser",
+      "description": "Add a registry user account",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "approve-scripts": {
+      "name": "approve-scripts",
+      "description": "Approve install scripts for specific dependencies",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "audit": {
+      "name": "audit",
+      "description": "Run a security audit",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "bugs": {
+      "name": "bugs",
+      "description": "Report bugs for a package in a web browser",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "cache": {
+      "name": "cache",
+      "description": "Manipulates packages and npx cache",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "ci": {
+      "name": "ci",
+      "description": "Clean install a project",
+      "aliases": [
+        "clean-install",
+        "ic",
+        "install-clean",
+        "isntall-clean"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "completion": {
+      "name": "completion",
+      "description": "Tab Completion for npm",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "config": {
+      "name": "config",
+      "description": "Manage the npm configuration files",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "dedupe": {
+      "name": "dedupe",
+      "description": "Reduce duplication in the package tree",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "deny-scripts": {
+      "name": "deny-scripts",
+      "description": "Deny install scripts for specific dependencies",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "deprecate": {
+      "name": "deprecate",
+      "description": "Deprecate a version of a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "diff": {
+      "name": "diff",
+      "description": "The registry diff command",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "dist-tag": {
+      "name": "dist-tag",
+      "description": "Modify package distribution tags",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "docs": {
+      "name": "docs",
+      "description": "Open documentation for a package in a web browser",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "doctor": {
+      "name": "doctor",
+      "description": "Check the health of your npm environment",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "edit": {
+      "name": "edit",
+      "description": "Edit an installed package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "exec": {
+      "name": "exec",
+      "description": "Run a command from a local or remote npm package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "command",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "explain": {
+      "name": "explain",
+      "description": "Explain installed packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "explore": {
+      "name": "explore",
+      "description": "Browse an installed package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "find-dupes": {
+      "name": "find-dupes",
+      "description": "Find duplication in the package tree",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "fund": {
+      "name": "fund",
+      "description": "Retrieve funding information",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "get": {
+      "name": "get",
+      "description": "Get a value from the npm configuration",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "help": {
+      "name": "help",
+      "description": "Get help on npm",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "help-search": {
+      "name": "help-search",
+      "description": "Search npm help documentation",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "init": {
+      "name": "init",
+      "description": "Create a package.json file",
+      "aliases": [
+        "create",
+        "innit"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "install": {
+      "name": "install",
+      "description": "Install a package",
+      "aliases": [
+        "add",
+        "i",
+        "in",
+        "ins",
+        "inst",
+        "insta",
+        "instal",
+        "isnt",
+        "isnta",
+        "isntal",
+        "isntall"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "install-ci-test": {
+      "name": "install-ci-test",
+      "description": "Install a project with a clean slate and run tests",
+      "aliases": [
+        "cit",
+        "clean-install-test",
+        "sit"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "install-scripts": {
+      "name": "install-scripts",
+      "description": "Manage install-script approvals for dependencies",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "install-test": {
+      "name": "install-test",
+      "description": "Install package(s) and run tests",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "link": {
+      "name": "link",
+      "description": "Symlink a package folder",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "ll": {
+      "name": "ll",
+      "description": "List installed packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "login": {
+      "name": "login",
+      "description": "Login to a registry user account",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "logout": {
+      "name": "logout",
+      "description": "Log out of the registry",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "ls": {
+      "name": "ls",
+      "description": "List installed packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "org": {
+      "name": "org",
+      "description": "Manage orgs",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "outdated": {
+      "name": "outdated",
+      "description": "Check for outdated packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "owner": {
+      "name": "owner",
+      "description": "Manage package owners",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "pack": {
+      "name": "pack",
+      "description": "Create a tarball from a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "ping": {
+      "name": "ping",
+      "description": "Ping npm registry",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "pkg": {
+      "name": "pkg",
+      "description": "Manages your package.json",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "prefix": {
+      "name": "prefix",
+      "description": "Display prefix",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "profile": {
+      "name": "profile",
+      "description": "Change settings on your registry profile",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "prune": {
+      "name": "prune",
+      "description": "Remove extraneous packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "publish": {
+      "name": "publish",
+      "description": "Publish a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "query": {
+      "name": "query",
+      "description": "Retrieve a filtered list of packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "rebuild": {
+      "name": "rebuild",
+      "description": "Rebuild a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "repo": {
+      "name": "repo",
+      "description": "Open package repository page in the browser",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "restart": {
+      "name": "restart",
+      "description": "Restart a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "script",
+          "min_count": 0,
+          "max_count": 1,
+          "pass_through_rest": false,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "root": {
+      "name": "root",
+      "description": "Display npm root",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "run": {
+      "name": "run",
+      "description": "Run arbitrary package scripts",
+      "aliases": [
+        "run-script",
+        "rum",
+        "urn"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "script",
+          "min_count": 0,
+          "max_count": 1,
+          "pass_through_rest": false,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "sbom": {
+      "name": "sbom",
+      "description": "Generate a Software Bill of Materials (SBOM)",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "search": {
+      "name": "search",
+      "description": "Search for packages",
+      "aliases": [
+        "find",
+        "s",
+        "se"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "set": {
+      "name": "set",
+      "description": "Set a value in the npm configuration",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "shrinkwrap": {
+      "name": "shrinkwrap",
+      "description": "Lock down dependency versions for publication",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "stage": {
+      "name": "stage",
+      "description": "Stage packages for publishing, deferring proof-of-presence (2FA) to a later point in time",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "star": {
+      "name": "star",
+      "description": "Mark your favorite packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "stars": {
+      "name": "stars",
+      "description": "View packages marked as favorites",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "start": {
+      "name": "start",
+      "description": "Start a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "script",
+          "min_count": 0,
+          "max_count": 1,
+          "pass_through_rest": false,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "stop": {
+      "name": "stop",
+      "description": "Stop a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "script",
+          "min_count": 0,
+          "max_count": 1,
+          "pass_through_rest": false,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "team": {
+      "name": "team",
+      "description": "Manage organization teams and team memberships",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "test": {
+      "name": "test",
+      "description": "Test a package",
+      "aliases": [
+        "tst",
+        "t"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "script",
+          "min_count": 0,
+          "max_count": 1,
+          "pass_through_rest": false,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": true,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "token": {
+      "name": "token",
+      "description": "Manage your authentication tokens",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "trust": {
+      "name": "trust",
+      "description": "Create a trusted relationship between a package and a OIDC provider",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "undeprecate": {
+      "name": "undeprecate",
+      "description": "Undeprecate a version of a package",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "uninstall": {
+      "name": "uninstall",
+      "description": "Remove a package",
+      "aliases": [
+        "unlink",
+        "remove",
+        "rm",
+        "r",
+        "un"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "unpublish": {
+      "name": "unpublish",
+      "description": "Remove a package from the registry",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "unstar": {
+      "name": "unstar",
+      "description": "Remove an item from your favorite packages",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "update": {
+      "name": "update",
+      "description": "Update packages",
+      "aliases": [
+        "u",
+        "up",
+        "upgrade",
+        "udpate"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "package",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "version": {
+      "name": "version",
+      "description": "Bump a package version",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "view": {
+      "name": "view",
+      "description": "View registry info",
+      "aliases": [
+        "info",
+        "show",
+        "v"
+      ],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    },
+    "whoami": {
+      "name": "whoami",
+      "description": "Display npm username",
+      "aliases": [],
+      "options": [],
+      "subcommands": {},
+      "positionals": [
+        {
+          "name": "args",
+          "min_count": 0,
+          "pass_through_rest": false,
+          "description": ""
+        }
+      ],
+      "deprecated": false,
+      "opaque": false
+    }
+  },
+  "positionals": [],
+  "unknown_option_policy": "open",
+  "unknown_subcommand_policy": "closed",
+  "option_style": "npm",
+  "opaque": false,
+  "notes": "npm accepts configuration keys as --key=value options, so unknown options are reported as UNVERIFIED unless they are a close typo of a known config option. Boolean config keys are negatable (--no-X) and accept =true/=false."
+}

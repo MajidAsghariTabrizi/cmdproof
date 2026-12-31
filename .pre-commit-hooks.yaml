@@ -1,0 +1,22 @@
+- id: cmdproof-scan
+  name: CmdProof command validation
+  description: >-
+    Statically validate CLI commands in documentation, scripts, Makefiles,
+    CI workflows, Dockerfiles and Compose files without executing them.
+  entry: cmdproof scan
+  language: python
+  types_or: [markdown, shell, yaml, dockerfile, makefile]
+  require_serial: true
+  pass_filenames: true
+  minimum_pre_commit_version: "3.0.0"
+- id: cmdproof-scan-strict
+  name: CmdProof command validation (block unverified)
+  description: >-
+    Same as cmdproof-scan, but also fails on UNVERIFIED and UNSUPPORTED commands
+    (policy block-unverified).
+  entry: cmdproof scan --policy block-unverified
+  language: python
+  types_or: [markdown, shell, yaml, dockerfile, makefile]
+  require_serial: true
+  pass_filenames: true
+  minimum_pre_commit_version: "3.0.0"

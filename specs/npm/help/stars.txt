@@ -1,0 +1,13 @@
+View packages marked as favorites
+
+Usage:
+npm stars [<user>]
+
+Options:
+[--registry <registry>]
+
+  --registry
+    The base URL of the npm registry.
+
+
+Run "npm help stars" for more info

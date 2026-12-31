@@ -1,0 +1,9 @@
+Usage:  docker stack config [OPTIONS]
+
+Outputs the final config file, after doing merges and interpolations
+
+Options:
+  -c, --compose-file strings   Path to a Compose file, or "-" to read
+                               from stdin
+      --skip-interpolation     Skip interpolation and output only merged
+                               config

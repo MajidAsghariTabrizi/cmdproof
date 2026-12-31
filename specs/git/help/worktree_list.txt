@@ -1,0 +1,8 @@
+usage: git worktree list [-v | --porcelain [-z]]
+
+    --[no-]porcelain      machine-readable output
+    -v, --[no-]verbose    show extended annotations and reasons, if available
+    --[no-]expire <expiry-date>
+                          add 'prunable' annotation to worktrees older than <time>
+    -z                    terminate records with a NUL character
+

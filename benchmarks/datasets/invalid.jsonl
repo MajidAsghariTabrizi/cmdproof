@@ -1,0 +1,55 @@
+{"id": "invalid-001", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--verbose", "command": "pytest --verbsoe"}
+{"id": "invalid-002", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "pytest --tb=wrong"}
+{"id": "invalid-003", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "pytest --color=maybe"}
+{"id": "invalid-004", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "pytest --maxfail"}
+{"id": "invalid-005", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "pytest -k"}
+{"id": "invalid-006", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "pytest --unknown-flag"}
+{"id": "invalid-007", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "pytest -Z"}
+{"id": "invalid-008", "category": "invalid", "tool": "pytest", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION", "INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "pytest --verbsoe --tb=wrong"}
+{"id": "invalid-009", "category": "invalid", "tool": "python", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "python --badopt"}
+{"id": "invalid-010", "category": "invalid", "tool": "python", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "python -m"}
+{"id": "invalid-011", "category": "invalid", "tool": "python", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "python -c"}
+{"id": "invalid-012", "category": "invalid", "tool": "python", "expected_status": "INVALID", "expected_codes": ["INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "python --check-hash-based-pycs=sometimes"}
+{"id": "invalid-013", "category": "invalid", "tool": "python", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "python -z script.py"}
+{"id": "invalid-014", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "commit", "command": "git comit -m x"}
+{"id": "invalid-015", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "git status --badopt"}
+{"id": "invalid-016", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--verbose", "command": "git status --verbos"}
+{"id": "invalid-017", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "git commit -m"}
+{"id": "invalid-018", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "git commit --amend --no-verify=yes"}
+{"id": "invalid-019", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "git remote add origin"}
+{"id": "invalid-020", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "git stash pop --bad"}
+{"id": "invalid-021", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": null, "command": "git stash foo"}
+{"id": "invalid-022", "category": "invalid", "tool": "git", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "git --badglobal status"}
+{"id": "invalid-023", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION", "MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "docker run --invalid-flag"}
+{"id": "invalid-024", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "docker run"}
+{"id": "invalid-025", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--format", "command": "docker ps --formatt json"}
+{"id": "invalid-026", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "docker push"}
+{"id": "invalid-027", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "docker exec"}
+{"id": "invalid-028", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "docker build --tag"}
+{"id": "invalid-029", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "docker compose up --invalid-flag"}
+{"id": "invalid-030", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--detach", "command": "docker compose up --detatch"}
+{"id": "invalid-031", "category": "invalid", "tool": "docker", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "docker compose exec"}
+{"id": "invalid-032", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--namespace", "command": "kubectl get pods --namespce prod"}
+{"id": "invalid-033", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "rollout", "command": "kubectl rollut status deploy/web"}
+{"id": "invalid-034", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE"], "expected_suggestion": null, "command": "kubectl get pods --namespace"}
+{"id": "invalid-035", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--filename", "command": "kubectl apply --fil deployment.yaml"}
+{"id": "invalid-036", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "kubectl get pods -Z"}
+{"id": "invalid-037", "category": "invalid", "tool": "kubectl", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "use-context", "command": "kubectl config use-contxt prod"}
+{"id": "invalid-038", "category": "invalid", "tool": "gh", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--title", "command": "gh pr create --titel x"}
+{"id": "invalid-039", "category": "invalid", "tool": "gh", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "create", "command": "gh pr creat"}
+{"id": "invalid-040", "category": "invalid", "tool": "gh", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "gh pr create --bogus"}
+{"id": "invalid-041", "category": "invalid", "tool": "gh", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--state", "command": "gh issue list --stae open"}
+{"id": "invalid-042", "category": "invalid", "tool": "gh", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "status", "command": "gh auth statu"}
+{"id": "invalid-043", "category": "invalid", "tool": "npm", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--save-dev", "command": "npm install --save-devv"}
+{"id": "invalid-044", "category": "invalid", "tool": "npm", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "install", "command": "npm instaall"}
+{"id": "invalid-045", "category": "invalid", "tool": "npm", "expected_status": "INVALID", "expected_codes": ["INVALID_OPTION_VALUE"], "expected_suggestion": null, "command": "npm install --save-dev=maybe"}
+{"id": "invalid-046", "category": "invalid", "tool": "pnpm", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "install", "command": "pnpm instal"}
+{"id": "invalid-047", "category": "invalid", "tool": "pnpm", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": "--save-dev", "command": "pnpm add --save-devv"}
+{"id": "invalid-048", "category": "invalid", "tool": "uv", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "install", "command": "uv pip instll foo"}
+{"id": "invalid-049", "category": "invalid", "tool": "uv", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "uv sync --no-such-flag"}
+{"id": "invalid-050", "category": "invalid", "tool": "uv", "expected_status": "INVALID", "expected_codes": ["MISSING_OPTION_VALUE", "DEPRECATED_OPTION"], "expected_suggestion": null, "command": "uv pip install --index-url"}
+{"id": "invalid-051", "category": "invalid", "tool": "wrapper", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_OPTION"], "expected_suggestion": null, "command": "sudo -Z ls"}
+{"id": "invalid-052", "category": "invalid", "tool": "wrapper", "expected_status": "INVALID", "expected_codes": ["INVALID_ARGUMENT_VALUE"], "expected_suggestion": null, "command": "timeout abc docker ps"}
+{"id": "invalid-053", "category": "invalid", "tool": "wrapper", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "timeout 5"}
+{"id": "invalid-054", "category": "invalid", "tool": "wrapper", "expected_status": "INVALID", "expected_codes": ["MISSING_REQUIRED_ARGUMENT"], "expected_suggestion": null, "command": "nohup"}
+{"id": "invalid-055", "category": "invalid", "tool": "wrapper", "expected_status": "INVALID", "expected_codes": ["UNKNOWN_SUBCOMMAND"], "expected_suggestion": "commit", "command": "sudo git comit -m x"}

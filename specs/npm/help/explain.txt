@@ -1,0 +1,18 @@
+Explain installed packages
+
+Usage:
+npm explain <package-spec>
+
+Options:
+[--json] [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+
+  --json
+    Whether or not to output JSON data, rather than the normal output.
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+
+alias: why
+
+Run "npm help explain" for more info

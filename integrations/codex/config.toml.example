@@ -1,0 +1,22 @@
+# Example ~/.codex/config.toml (or .codex/config.toml) snippet for Codex.
+# Keep your existing settings; merge only the parts you need.
+
+# --- MCP server (agent-invoked tools) ---------------------------------------
+[mcp_servers.cmdproof]
+command = "cmdproof"
+args = ["mcp", "serve", "--transport", "stdio"]
+startup_timeout_sec = 20
+
+# --- Inline PreToolUse hook (alternative to .codex/hooks.json) --------------
+# Codex loads hooks from .codex/hooks.json, ~/.codex/hooks.json or [[hooks.*]]
+# in config.toml. Use one format per layer. After adding hooks, review and
+# trust them with `/hooks` in the Codex CLI.
+
+[[hooks.PreToolUse]]
+matcher = "^Bash$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "cmdproof hook codex"
+timeout = 15
+statusMessage = "Validating command with CmdProof"

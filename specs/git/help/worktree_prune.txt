@@ -1,0 +1,7 @@
+usage: git worktree prune [-n] [-v] [--expire <expire>]
+
+    -n, --[no-]dry-run    do not remove, show only
+    -v, --[no-]verbose    report pruned working trees
+    --[no-]expire <expiry-date>
+                          expire working trees older than <time>
+

@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "cmdproof": {
+      "type": "stdio",
+      "command": "cmdproof",
+      "args": [
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

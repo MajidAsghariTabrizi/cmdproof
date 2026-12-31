@@ -1,0 +1,22 @@
+name: CmdProof
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  command-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate commands
+        uses: MajidAsghariTabrizi/cmdproof@v0.1.0
+        with:
+          paths: |
+            README.md
+            docs/
+            scripts/
+            .github/workflows/
+          policy: block-invalid

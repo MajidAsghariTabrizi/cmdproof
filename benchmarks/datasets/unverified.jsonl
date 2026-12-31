@@ -1,0 +1,9 @@
+{"id": "unverified-001", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "pip install requests"}
+{"id": "unverified-002", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "foo --bar"}
+{"id": "unverified-003", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "sudo -E apt-get update"}
+{"id": "unverified-004", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "env -S 'pytest -q'"}
+{"id": "unverified-005", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "git my-custom-alias --flag"}
+{"id": "unverified-006", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "docker buildx build --platform linux/amd64 ."}
+{"id": "unverified-007", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "npm install --some-unknown-config-key"}
+{"id": "unverified-008", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "pnpm lint"}
+{"id": "unverified-009", "category": "unverified", "tool": "unknown", "expected_status": "UNVERIFIED", "expected_codes": ["UNVERIFIED_COMMAND"], "expected_suggestion": null, "command": "pnpm add --unknown-rc-key foo"}

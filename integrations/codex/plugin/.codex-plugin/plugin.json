@@ -1,0 +1,6 @@
+{
+  "name": "cmdproof",
+  "version": "0.1.0",
+  "description": "Validate CLI commands with CmdProof before Bash tool calls execute (PreToolUse guardrail).",
+  "hooks": "./hooks/hooks.json"
+}

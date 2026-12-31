@@ -1,0 +1,4 @@
+usage: git worktree remove [-f] <worktree>
+
+    -f, --[no-]force      force removal even if worktree is dirty or locked
+

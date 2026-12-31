@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1298" viewBox="0 0 1180 1298" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+<rect width="100%" height="100%" rx="14" fill="#14161a"/>
+<rect x="0" y="0" width="1180" height="38" rx="14" fill="#1c1f26"/>
+<rect x="0" y="26" width="100%" height="12" fill="#1c1f26"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="62" cy="19" r="6" fill="#28c840"/>
+<text x="590.0" y="24" text-anchor="middle" fill="#8b93a1" font-size="13">cmdproof — real captured output (scripts/record_demo.py)</text>
+<text x="18" y="64" fill="#8b93a1" font-size="12">assets/demo.cast · asciinema v2 · generated 2026-12-31T13:49:28+00:00</text>
+<text x="18" y="86" fill="#f5f1e8" font-size="13.5" font-weight="600" xml:space="preserve">$ cmdproof check &quot;pytest --verbsoe&quot;</text>
+<text x="18" y="105" fill="#e9e4d8" font-size="13.5" xml:space="preserve">CmdProof 0.1.0</text>
+<text x="18" y="143" fill="#ff6b6b" font-size="13.5" xml:space="preserve">INVALID COMMAND</text>
+<text x="18" y="181" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Command: pytest --verbsoe</text>
+<text x="18" y="200" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Executable: pytest</text>
+<text x="18" y="219" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Specification: pytest 9.0.2 (range &gt;=8.0,&lt;10, source: builtin, confidence: high)</text>
+<text x="18" y="238" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Summary: INVALID: 1 error(s) found in &#x27;pytest&#x27;.</text>
+<text x="18" y="276" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Finding 1/1:</text>
+<text x="18" y="295" fill="#ff6b6b" font-size="13.5" xml:space="preserve">  UNKNOWN_OPTION</text>
+<text x="18" y="314" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  unknown option &#x27;--verbsoe&#x27; for &#x27;pytest&#x27;</text>
+<text x="18" y="333" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Invalid option:</text>
+<text x="18" y="352" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    --verbsoe</text>
+<text x="18" y="371" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Suggested correction:</text>
+<text x="18" y="390" fill="#4ade80" font-size="13.5" xml:space="preserve">    --verbose (confidence: high)</text>
+<text x="18" y="409" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Evidence:</text>
+<text x="18" y="428" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    Built-in command specification (pytest 9.0.2, specs/pytest/spec.json)</text>
+<text x="18" y="447" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Confidence:</text>
+<text x="18" y="466" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    HIGH (definitive)</text>
+<text x="18" y="485" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Docs: https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags</text>
+<text x="18" y="523" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Original command was NOT executed.</text>
+<text x="18" y="542" fill="#8b93a1" font-size="13.5" xml:space="preserve">(exit 1)</text>
+<text x="18" y="580" fill="#f5f1e8" font-size="13.5" font-weight="600" xml:space="preserve">$ cmdproof check &quot;docker compose up --invalid-flag&quot;</text>
+<text x="18" y="599" fill="#e9e4d8" font-size="13.5" xml:space="preserve">CmdProof 0.1.0</text>
+<text x="18" y="637" fill="#ff6b6b" font-size="13.5" xml:space="preserve">INVALID COMMAND</text>
+<text x="18" y="675" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Command: docker compose up --invalid-flag</text>
+<text x="18" y="694" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Executable: docker</text>
+<text x="18" y="713" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Subcommand: compose up</text>
+<text x="18" y="732" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Specification: docker 29.10.2 (range &gt;=24.0,&lt;30, source: builtin, confidence: high)</text>
+<text x="18" y="751" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Summary: INVALID: 1 error(s) found in &#x27;docker compose up&#x27;.</text>
+<text x="18" y="789" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Finding 1/1:</text>
+<text x="18" y="808" fill="#ff6b6b" font-size="13.5" xml:space="preserve">  UNKNOWN_OPTION</text>
+<text x="18" y="827" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  unknown option &#x27;--invalid-flag&#x27; for &#x27;docker compose up&#x27;</text>
+<text x="18" y="846" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Invalid option:</text>
+<text x="18" y="865" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    --invalid-flag</text>
+<text x="18" y="884" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Evidence:</text>
+<text x="18" y="903" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    Built-in command specification (docker 29.10.2, specs/docker/spec.json)</text>
+<text x="18" y="922" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Confidence:</text>
+<text x="18" y="941" fill="#e9e4d8" font-size="13.5" xml:space="preserve">    HIGH (definitive)</text>
+<text x="18" y="960" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  Docs: https://docs.docker.com/reference/cli/docker/</text>
+<text x="18" y="998" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Original command was NOT executed.</text>
+<text x="18" y="1017" fill="#8b93a1" font-size="13.5" xml:space="preserve">(exit 1)</text>
+<text x="18" y="1055" fill="#f5f1e8" font-size="13.5" font-weight="600" xml:space="preserve">$ cmdproof check &quot;git comit -m &#x27;fix&#x27;&quot;</text>
+<text x="18" y="1074" fill="#e9e4d8" font-size="13.5" xml:space="preserve">CmdProof 0.1.0</text>
+<text x="18" y="1112" fill="#ff6b6b" font-size="13.5" xml:space="preserve">INVALID COMMAND</text>
+<text x="18" y="1150" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Command: git comit -m &#x27;fix&#x27;</text>
+<text x="18" y="1169" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Executable: git</text>
+<text x="18" y="1188" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Specification: git 2.49.0 (range &gt;=2.30,&lt;3, source: builtin, confidence: high)</text>
+<text x="18" y="1207" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Summary: INVALID: 1 error(s) found in &#x27;git&#x27;.</text>
+<text x="18" y="1245" fill="#e9e4d8" font-size="13.5" xml:space="preserve">Finding 1/1:</text>
+<text x="18" y="1264" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  UNKNOWN_SUBCOMMAND</text>
+<text x="18" y="1283" fill="#e9e4d8" font-size="13.5" xml:space="preserve">  unknown subcommand &#x27;comit&#x27; for &#x27;git&#x27;</text>
+</svg>

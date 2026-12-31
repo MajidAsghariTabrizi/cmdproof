@@ -1,0 +1,18 @@
+{
+  "description": "CmdProof command validation hook for OpenAI Codex (PreToolUse).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmdproof hook codex",
+            "timeout": 15,
+            "statusMessage": "Validating command with CmdProof"
+          }
+        ]
+      }
+    ]
+  }
+}

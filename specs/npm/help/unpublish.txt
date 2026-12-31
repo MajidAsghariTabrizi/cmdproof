@@ -1,0 +1,24 @@
+Remove a package from the registry
+
+Usage:
+npm unpublish [<package-spec>]
+
+Options:
+[--dry-run] [-f|--force]
+[-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+[--workspaces]
+
+  --dry-run
+    Indicates that you don't want npm to make any changes and that it should
+
+  -f|--force
+    Removes various protections against unfortunate side effects, common
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+  --workspaces
+    Set to true to run the command in the context of **all** configured
+
+
+Run "npm help unpublish" for more info

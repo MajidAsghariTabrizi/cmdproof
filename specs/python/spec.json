@@ -1,0 +1,319 @@
+{
+  "schema_version": "1",
+  "name": "python",
+  "executable": "python",
+  "aliases": [
+    "python3"
+  ],
+  "description": "CPython interpreter command line",
+  "version_tested": "3.14.3",
+  "version_range": ">=3.10,<4",
+  "platforms": [
+    "cross-platform"
+  ],
+  "source": {
+    "type": "local-help-snapshot",
+    "references": [
+      "https://docs.python.org/3/using/cmdline.html"
+    ],
+    "snapshot": "specs/python/help/_root.txt",
+    "verified_at": "2026-12-31",
+    "verified_version": "Python 3.14.3",
+    "notes": "Option table curated from `python --help` (Python 3.14.3). Python 2 is intentionally not covered by the version range."
+  },
+  "confidence": "high",
+  "adapter_version": "1",
+  "global_options": [
+    {
+      "short": "-b",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Issue warnings about str(bytes_instance), str(bytearray_instance) and comparing bytes/bytearray with str"
+    },
+    {
+      "short": "-B",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Don't write .pyc files on import"
+    },
+    {
+      "short": "-c",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "cmd",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": true,
+      "description": "Program passed in as string (terminates option list)"
+    },
+    {
+      "short": "-d",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Turn on parser debugging output"
+    },
+    {
+      "short": "-E",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Ignore PYTHON* environment variables"
+    },
+    {
+      "long": "--help",
+      "short": "-h",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Print this help message and exit"
+    },
+    {
+      "short": "-i",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Inspect interactively after running script"
+    },
+    {
+      "short": "-I",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Isolate Python from the user's environment (implies -E, -P and -s)"
+    },
+    {
+      "short": "-m",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "mod",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": true,
+      "description": "Run library module as a script (terminates option list)"
+    },
+    {
+      "short": "-O",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Remove assert and __debug__-dependent statements"
+    },
+    {
+      "short": "-P",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Don't prepend a potentially unsafe path to sys.path"
+    },
+    {
+      "short": "-q",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Don't print version and copyright messages on interactive startup"
+    },
+    {
+      "short": "-R",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Turn on hash randomization (default)"
+    },
+    {
+      "short": "-s",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Don't add user site directory to sys.path"
+    },
+    {
+      "short": "-S",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Don't imply 'import site' on initialization"
+    },
+    {
+      "short": "-u",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Force the stdout and stderr streams to be unbuffered"
+    },
+    {
+      "short": "-v",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Print a message each time a module is initialized"
+    },
+    {
+      "long": "--version",
+      "short": "-V",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Print the Python version number and exit"
+    },
+    {
+      "short": "-W",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "arg",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Warning control"
+    },
+    {
+      "short": "-x",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Skip first line of source, allowing use of non-Unix forms of #!cmd"
+    },
+    {
+      "short": "-X",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "opt",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Set implementation-specific option"
+    },
+    {
+      "long": "--check-hash-based-pycs",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "always",
+        "default",
+        "never"
+      ],
+      "value_name": "mode",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "description": "Control hash-based .pyc files"
+    }
+  ],
+  "subcommands": {},
+  "positionals": [
+    {
+      "name": "script",
+      "min_count": 0,
+      "max_count": 1,
+      "pass_through_rest": true,
+      "description": ""
+    }
+  ],
+  "unknown_option_policy": "closed",
+  "unknown_subcommand_policy": "closed",
+  "option_style": "posix",
+  "opaque": false,
+  "notes": "Arguments after -c CODE, -m MODULE or the script path belong to the program being run and are passed through without validation."
+}

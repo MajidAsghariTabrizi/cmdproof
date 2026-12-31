@@ -1,0 +1,19 @@
+Mark your favorite packages
+
+Usage:
+npm star [<package-spec>...]
+
+Options:
+[--registry <registry>] [--no-unicode] [--otp <otp>]
+
+  --registry
+    The base URL of the npm registry.
+
+  --unicode
+    When set to true, npm uses unicode characters in the tree output.  When
+
+  --otp
+    This is a one-time password from a two-factor authenticator.  It's needed
+
+
+Run "npm help star" for more info

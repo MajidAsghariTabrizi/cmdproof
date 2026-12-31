@@ -1,0 +1,49 @@
+Rebuild a package
+
+Usage:
+npm rebuild [<package-spec>] ...]
+
+Options:
+[-g|--global] [--no-bin-links] [--foreground-scripts] [--ignore-scripts]
+[--allow-scripts <package-list> [--allow-scripts <package-list> ...]]
+[--strict-allow-scripts] [--dangerously-allow-all-scripts]
+[-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+[--workspaces] [--include-workspace-root] [--install-links]
+
+  -g|--global
+    Operates in "global" mode, so that packages are installed into the
+
+  --bin-links
+    Tells npm to create symlinks (or `.cmd` shims on Windows) for package
+
+  --foreground-scripts
+    Run all build scripts (ie, `preinstall`, `install`, and
+
+  --ignore-scripts
+    If true, npm does not run scripts specified in package.json files.
+
+  --allow-scripts
+    Comma-separated list of packages whose install-time lifecycle scripts
+
+  --strict-allow-scripts
+    If `true`, turn the install-script policy from a warning into a hard
+
+  --dangerously-allow-all-scripts
+    If `true`, bypass the `allowScripts` policy entirely and run every
+
+  -w|--workspace
+    Enable running a command in the context of the configured workspaces of the
+
+  --workspaces
+    Set to true to run the command in the context of **all** configured
+
+  --include-workspace-root
+    Include the workspace root when workspaces are enabled for a command.
+
+  --install-links
+    When set file: protocol dependencies will be packed and installed as
+
+
+alias: rb
+
+Run "npm help rebuild" for more info

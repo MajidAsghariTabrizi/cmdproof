@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-31T13:44:35+00:00",
+  "cmdproof_version": "0.1.0",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "AMD64"
+  },
+  "metrics": {
+    "total_cases": 247,
+    "status_accuracy_pct": 100.0,
+    "exact_match_accuracy_pct": 100.0,
+    "invalid_detection_precision_pct": 100.0,
+    "invalid_detection_recall_pct": 100.0,
+    "invalid_detection_f1_pct": 100.0,
+    "false_positive_rate_pct": 0.0,
+    "false_positive_count": 0,
+    "false_negative_count": 0,
+    "suggestion_accuracy_pct": 100.0,
+    "suggestion_cases": 19,
+    "by_category": {
+      "valid": {
+        "total": 142,
+        "correct": 142,
+        "accuracy_pct": 100.0
+      },
+      "valid-warning": {
+        "total": 1,
+        "correct": 1,
+        "accuracy_pct": 100.0
+      },
+      "invalid": {
+        "total": 55,
+        "correct": 55,
+        "accuracy_pct": 100.0
+      },
+      "unverified": {
+        "total": 9,
+        "correct": 9,
+        "accuracy_pct": 100.0
+      },
+      "version": {
+        "total": 18,
+        "correct": 18,
+        "accuracy_pct": 100.0
+      },
+      "unsupported-syntax": {
+        "total": 22,
+        "correct": 22,
+        "accuracy_pct": 100.0
+      }
+    }
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "mismatches": [],
+  "latency": {
+    "in_process_warm": {
+      "iterations_per_case": 15,
+      "samples": 3705,
+      "mean_ms": 0.47,
+      "median_ms": 0.335,
+      "p95_ms": 1.387,
+      "max_ms": 9.933,
+      "by_tool_mean_ms": {
+        "docker": 0.492,
+        "gh": 0.379,
+        "git": 0.443,
+        "kubectl": 0.432,
+        "npm": 0.605,
+        "pnpm": 0.516,
+        "pytest": 0.758,
+        "python": 0.353,
+        "python3": 0.291,
+        "shell": 0.012,
+        "unknown": 1.43,
+        "uv": 0.467,
+        "wrapper": 0.27
+      }
+    },
+    "cache": {
+      "cold_first_validation_mean_ms": 7.858,
+      "warm_second_validation_mean_ms": 0.594,
+      "speedup_x": 13.2,
+      "note": "Cold = fresh in-process SpecStore (first spec load + validation). Warm = same store, cached spec."
+    },
+    "cli_process_wall": {
+      "runs": 5,
+      "mean_ms": 281.9,
+      "min_ms": 274.9
+    },
+    "scan": {
+      "fixture": "benchmarks/fixtures/sample_repo",
+      "duration_ms": 23.74,
+      "files_scanned": 7,
+      "counts": {
+        "occurrences": 22,
+        "valid": 9,
+        "invalid": 9,
+        "unverified": 0,
+        "skipped_sensitive": 1,
+        "skipped_unsupported_syntax": 4,
+        "skipped_builtin": 4
+      }
+    }
+  }
+}

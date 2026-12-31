@@ -1,0 +1,5 @@
+usage: git worktree move <worktree> <new-path>
+
+    -f, --[no-]force      force move even if worktree is dirty or locked
+    --[no-]relative-paths use relative paths for worktrees
+

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="CmdProof hero">
+  <defs>
+    <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171b23"/>
+      <stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <linearGradient id="ha" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1c222d" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="480" rx="24" fill="url(#hb)"/>
+  <rect width="1200" height="480" rx="24" fill="url(#grid)" opacity="0.55"/>
+  <g transform="translate(72 92)">
+    <text x="0" y="0" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="20" fill="#60a5fa" letter-spacing="4">CMDPROOF</text>
+    <text x="0" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="#f5f1e8">A type checker for</text>
+    <text x="0" y="148" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="#f5f1e8">terminal commands.</text>
+    <text x="0" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" fill="#b6bdc9">Validate CLI commands before your agents execute them.</text>
+    <rect x="0" y="244" width="300" height="48" rx="10" fill="#1d2432" stroke="#2b3650"/>
+    <text x="20" y="275" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="18" fill="#f5f1e8">$ cmdproof check "…"</text>
+    <text x="330" y="236" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15" fill="#8b93a1">VALID · INVALID · UNVERIFIED · UNSUPPORTED</text>
+    <rect x="330" y="248" width="100" height="30" rx="8" fill="#123020" stroke="#1f6b45"/>
+    <text x="346" y="268" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" fill="#4ade80">VALID</text>
+    <rect x="442" y="248" width="118" height="30" rx="8" fill="#33161a" stroke="#7f2a33"/>
+    <text x="458" y="268" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" fill="#ff7b7b">INVALID</text>
+    <rect x="572" y="248" width="140" height="30" rx="8" fill="#302a12" stroke="#7a641d"/>
+    <text x="588" y="268" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" fill="#fbbf24">UNVERIFIED</text>
+    <rect x="724" y="248" width="150" height="30" rx="8" fill="#15252e" stroke="#2a5568"/>
+    <text x="740" y="268" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" fill="#67e8f9">UNSUPPORTED</text>
+  </g>
+  <!-- terminal card -->
+  <g transform="translate(760 64)">
+    <rect width="380" height="352" rx="18" fill="#12151c" stroke="#2a3242" stroke-width="2"/>
+    <rect width="380" height="40" rx="18" fill="#1a1f29"/>
+    <circle cx="26" cy="20" r="6" fill="#ff5f57"/><circle cx="46" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/>
+    <g font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14.5">
+      <text x="22" y="76" fill="#60a5fa">$ pytest --verbsoe</text>
+      <text x="22" y="112" fill="#ff7b7b" font-weight="700">INVALID</text>
+      <text x="22" y="142" fill="#e9e4d8">UNKNOWN_OPTION  --verbsoe</text>
+      <text x="22" y="168" fill="#8b93a1">suggested correction</text>
+      <text x="22" y="194" fill="#4ade80" font-weight="700">--verbose</text>
+      <text x="22" y="230" fill="#8b93a1">evidence</text>
+      <text x="22" y="254" fill="#e9e4d8">pytest 9.0.2 · specs/pytest/spec.json</text>
+      <text x="22" y="290" fill="#8b93a1">confidence  HIGH · definitive</text>
+      <text x="22" y="326" fill="#fbbf24">Original command was NOT executed.</text>
+    </g>
+  </g>
+  <rect x="72" y="420" width="1056" height="2" fill="url(#ha)" opacity="0.5"/>
+</svg>

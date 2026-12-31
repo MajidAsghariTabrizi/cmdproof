@@ -1,0 +1,23 @@
+Manage user preferences (kuberc) file.
+
+ The kuberc file allows you to customize your kubectl experience.
+
+Examples:
+  # View the current kuberc configuration
+  kubectl kuberc view
+  
+  # Set a default value for a command flag
+  kubectl kuberc set --section defaults --command get --option output=wide
+  
+  # Create an alias for a command
+  kubectl kuberc set --section aliases --name getn --command get --prependarg nodes --option output=wide
+
+Available Commands:
+  set           Set values in the kuberc configuration
+  view          Display the current kuberc configuration
+
+Usage:
+  kubectl kuberc SUBCOMMAND [options]
+
+Use "kubectl kuberc <command> --help" for more information about a given command.
+Use "kubectl options" for a list of global command-line options (applies to all commands).

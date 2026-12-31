@@ -1,0 +1,77 @@
+# Changelog
+
+All notable changes to CmdProof are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/) with 0.x releases treating the public
+output schema as versioned separately (`schema_version: "1"`).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-31
+
+First public alpha release.
+
+### Added
+
+- **Core validation engine**
+  - Static POSIX-style simple-command parser (quotes, escapes, `--`, short
+    option bundles, `--option=value`). Pipelines, command lists, redirections,
+    substitutions, variable expansion and multi-line input are reported as
+    `UNSUPPORTED` instead of being silently ignored.
+  - Structured argv validation (`validate_argv` / `check-argv`).
+  - Version-aware command specifications for **git, docker (incl. docker
+    compose), kubectl, gh, npm, pnpm, pytest, uv and python** with evidence
+    provenance and raw help snapshots under `specs/<tool>/help/`.
+  - Findings with codes, severity, confidence, evidence source and suggested
+    corrections: `UNKNOWN_OPTION`, `UNKNOWN_SUBCOMMAND`, `MISSING_OPTION_VALUE`,
+    `INVALID_OPTION_VALUE`, `INVALID_ARGUMENT_VALUE`, `UNEXPECTED_ARGUMENT`,
+    `MISSING_REQUIRED_ARGUMENT`, `DUPLICATE_CONFLICT`, `DEPRECATED_OPTION`,
+    `DEPRECATED_SUBCOMMAND`, `VERSION_MISMATCH`, `UNVERIFIED_COMMAND`,
+    `UNSUPPORTED_SYNTAX`, `UNKNOWN_COMMAND`.
+  - Known wrapper handling for `env`, `sudo`, `command`, `time`, `nohup` and
+    `timeout`, plus leading `VAR=value` assignments.
+  - Conservative edit-distance suggestions (single unambiguous best candidate).
+  - `UNVERIFIED` for unknown executables or constructs outside the verified
+    specification. Validation never executes the command.
+- **CLI** — `cmdproof check`, `check-argv`, `scan`, `list`, `inspect`,
+  `specs refresh --allow-help-probe`, `cache info|clear|path`, `explain`,
+  `mcp serve`, `hook`, `init`, `version`; text, JSON and SARIF 2.1.0 output;
+  stable exit codes (0/1/2/3).
+- **Repository scanner** — static extraction from Markdown code blocks, shell
+  scripts, Makefiles, GitHub Actions workflows, GitLab CI, Dockerfiles and
+  Compose files. No execution; symlink/sensitive/oversized file handling.
+- **MCP server** (official `mcp` Python SDK, `MCPServer`, stdio transport) with
+  five tools: `validate_command`, `validate_argv`, `scan_script`,
+  `list_supported_commands`, `get_validation_explanation`.
+- **Explicit help probe (Mode B)** — allowlisted tools only, `shell=False`,
+  minimal environment, temporary working directory, timeout with process-tree
+  kill, bounded output, cached local specification + detected version.
+- **Native pre-execution hooks** — Claude Code and OpenAI Codex `PreToolUse`
+  handlers following the documented hook JSON schemas. Valid commands produce
+  no decision (never an approval); blocking follows the configured policy.
+- **Framework wrappers** — OpenAI Agents SDK (`FunctionTool`), LangChain
+  (`StructuredTool`), CrewAI (`BaseTool` + MCP client verified), Google ADK
+  (`FunctionTool` + `McpToolset` verified).
+- **CI / hooks** — composite GitHub Action (`action.yml`),
+  `.pre-commit-hooks.yaml`, example workflows and configs.
+- **Guided setup** — `cmdproof init` plans config changes, prints diffs, backs
+  up existing files and requires confirmation; never overwrites existing keys.
+- **Docs and assets** — README, architecture, threat model, benchmark,
+  integration guides, command specification guide, FAQ, SVG visual identity,
+  asciinema demo recording script.
+- **Tests** — deterministic unit, security, hook and integration suites,
+  including fake-executable sentinel tests proving no command execution.
+- **Benchmarks** — 247-case curated dataset with accuracy, precision/recall,
+  latency and cache reporting (`benchmarks/reports/REPORT.md`).
+
+### Known limitations
+
+- Only simple POSIX-style commands are parsed; pipelines, chained commands,
+  redirections, substitutions and scripting constructs return `UNSUPPORTED`.
+- PowerShell, cmd.exe and Bash-specific syntax are not parsed in v0.1.
+- Modelling is deep for common workflows but not exhaustive for every flag of
+  every subcommand; see each spec's provenance notes and `docs/FAQ.md`.
+- `git` aliases, external `git-<cmd>` commands, gh extensions, docker plugins
+  and pnpm package scripts are reported as `UNVERIFIED` rather than guessed.
+- Remote MCP transports (Streamable HTTP / SSE) are not implemented in v0.1.
+- No PyPI/npm publication is performed by this release; install from GitHub.

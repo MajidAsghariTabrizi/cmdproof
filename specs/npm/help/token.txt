@@ -1,0 +1,63 @@
+Manage your authentication tokens
+
+Usage:
+npm token list
+npm token revoke <id|token>
+npm token create
+
+Options:
+[--name <name>] [--token-description <token-description>] [--expires <expires>]
+[--packages <packages> [--packages <packages> ...]] [--packages-all]
+[--scopes <scopes> [--scopes <scopes> ...]] [--orgs <orgs> [--orgs <orgs> ...]]
+[--packages-and-scopes-permission <read-only|read-write|read-write-stage-only|no-access>]
+[--orgs-permission <read-only|read-write|no-access>]
+[--cidr <cidr> [--cidr <cidr> ...]] [--bypass-2fa] [--password <password>]
+[--registry <registry>] [--otp <otp>] [--read-only]
+
+  --name
+    When creating a Granular Access Token with `npm token create`,
+
+  --token-description
+    Description text for the token when using `npm token create`.
+
+  --expires
+    When creating a Granular Access Token with `npm token create`,
+
+  --packages
+    When creating a Granular Access Token with `npm token create`,
+
+  --packages-all
+    When creating a Granular Access Token with `npm token create`,
+
+  --scopes
+    When creating a Granular Access Token with `npm token create`,
+
+  --orgs
+    When creating a Granular Access Token with `npm token create`,
+
+  --packages-and-scopes-permission
+    When creating a Granular Access Token with `npm token create`,
+
+  --orgs-permission
+    When creating a Granular Access Token with `npm token create`,
+
+  --cidr
+    This is a list of CIDR address to be used when configuring limited access
+
+  --bypass-2fa
+    When creating a Granular Access Token with `npm token create`,
+
+  --password
+    Password for authentication. Can be provided via command line when
+
+  --registry
+    The base URL of the npm registry.
+
+  --otp
+    This is a one-time password from a two-factor authenticator.  It's needed
+
+  --read-only
+    This is used to mark a token as unable to publish when configuring
+
+
+Run "npm help token" for more info

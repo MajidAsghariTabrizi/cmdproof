@@ -1,0 +1,7 @@
+services:
+  web:
+    image: node:22
+    command: ["npm", "run", "start"]
+  worker:
+    image: python:3.12
+    command: pytest --verbsoe
