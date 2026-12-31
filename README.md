@@ -18,7 +18,7 @@ returns `VALID`, `INVALID`, `UNVERIFIED` or `UNSUPPORTED` with findings, evidenc
 and suggested corrections. **It never executes the command it validates and
 never approves execution.**
 
-[Quick start](#installation) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
+[Quick start](#installation) · [Docs site](https://majidasgharitabrizi.github.io/cmdproof/) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
 
 ![CmdProof terminal demo — real captured CLI output](https://raw.githubusercontent.com/MajidAsghariTabrizi/cmdproof/main/docs/assets/demo.gif)
 

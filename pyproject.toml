@@ -51,6 +51,7 @@ Homepage = "https://github.com/MajidAsghariTabrizi/cmdproof"
 Repository = "https://github.com/MajidAsghariTabrizi/cmdproof"
 Issues = "https://github.com/MajidAsghariTabrizi/cmdproof/issues"
 Changelog = "https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/CHANGELOG.md"
+Documentation = "https://majidasgharitabrizi.github.io/cmdproof/"
 
 [project.scripts]
 cmdproof = "cmdproof.cli:main"
