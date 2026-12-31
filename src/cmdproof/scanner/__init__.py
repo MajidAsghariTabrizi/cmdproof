@@ -1021,3 +1021,62 @@ def scan_script_file(
         )
         counts[result.status.value.lower()] = counts.get(result.status.value.lower(), 0) + 1
     return _aggregate(occurrences, counts, policy, rel.as_posix())
+
+def scan_text(
+    text: str,
+    *,
+    filename: str = "README.md",
+    policy: str = "warn",
+    target_version: str | None = None,
+    include_builtins: bool = False,
+    severity_threshold: str = "info",
+    store: SpecStore | None = None,
+    extension_context: bool | None = None,
+) -> ScanResult:
+    """Scan in-memory documentation or script text without touching the filesystem.
+
+    ``filename`` selects the extractor by extension (for example ``README.md``,
+    ``scripts/setup.sh``, ``.github/workflows/ci.yml`` or ``Dockerfile``) and is
+    used as the displayed relative path. Nothing is executed. This powers
+    in-browser report cards (Pyodide) and other tools that hold text in memory.
+    """
+    if policy not in POLICIES:
+        raise ValueError(f"unknown policy {policy!r}; expected one of {', '.join(POLICIES)}")
+    normalize_threshold(severity_threshold)
+    rel = str(filename).replace("\\", "/").lstrip("/") or "input.txt"
+    kind = classify_file(Path(rel))
+    if kind is None:
+        raise ValueError("unsupported file type for scanning")
+    if len(text.encode("utf-8", errors="replace")) > MAX_SCAN_FILE_BYTES:
+        raise ValueError(f"text exceeds the scan size limit of {MAX_SCAN_FILE_BYTES} bytes")
+    store = store or get_default_store()
+    if extension_context is None:
+        extension_context = bool(PYTEST_PLUGIN_EVIDENCE_RE.search(text))
+    counts: dict[str, int] = {"_files_scanned": 1}
+    if extension_context:
+        counts["extension_context_pytest"] = 1
+    occurrences: list[ScanOccurrence] = []
+    for cand in extract_candidates(kind, text, rel):
+        command_text = cand.command if cand.command is not None else " ".join(cand.argv or [])
+        if not command_text.strip():
+            continue
+        if PLACEHOLDER_RE.search(command_text):
+            occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason="placeholder-template"))
+            counts["skipped_placeholder"] = counts.get("skipped_placeholder", 0) + 1
+            continue
+        if _is_builtin_candidate(cand):
+            if include_builtins:
+                occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason="shell-builtin-or-utility"))
+            counts["skipped_builtin"] = counts.get("skipped_builtin", 0) + 1
+            continue
+        result, skip = _validate_candidate(cand, store=store, target_version=target_version, extension_context=extension_context)
+        if skip:
+            occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason=skip))
+            counts["skipped_unsupported_syntax"] = counts.get("skipped_unsupported_syntax", 0) + 1
+            continue
+        assert result is not None
+        occurrences.append(
+            ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, status=result.status, findings=result.findings)
+        )
+        counts[result.status.value.lower()] = counts.get(result.status.value.lower(), 0) + 1
+    return _aggregate(occurrences, counts, policy, rel, severity_threshold=severity_threshold)

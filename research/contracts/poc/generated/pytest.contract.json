@@ -1,0 +1,1317 @@
+{
+  "contract_version": "cli-contract-poc-v0.1",
+  "status": "proof-of-concept",
+  "notice": "Experimental POC artifact from CmdProof Mission 07. This is not a proposed standard and carries no compatibility promise.",
+  "tool": {
+    "name": "pytest",
+    "executable": "pytest",
+    "aliases": [
+      "py.test"
+    ],
+    "description": "Python testing framework command line",
+    "platforms": [
+      "cross-platform"
+    ],
+    "option_style": "posix",
+    "unknown_option_policy": "closed",
+    "unknown_subcommand_policy": "closed",
+    "plugin_capable": true
+  },
+  "release": {
+    "version": "9.0.2",
+    "version_range": ">=8.0,<10"
+  },
+  "scope": {
+    "kind": "full",
+    "path": []
+  },
+  "provenance": {
+    "source_type": "local-help-snapshot",
+    "references": [
+      "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+      "https://pytest-xdist.readthedocs.io/en/stable/",
+      "https://pytest-cov.readthedocs.io/en/latest/config.html"
+    ],
+    "verified_version": "pytest 9.0.2",
+    "verified_at": "2026-12-31",
+    "confidence": "high",
+    "adapter_version": "1",
+    "limitations": [
+      "Syntax-level POC export of the pinned CmdProof spec: it does not describe runtime semantics, side effects, permissions or security requirements.",
+      "Applies only to release.version_range (>=8.0,<10); behaviour outside that range is not covered.",
+      "Derived from captured --help output: hidden, undocumented or plugin-provided options may be absent unless pinned in the source spec.",
+      "Source spec declares plugin/extension capability; project- or plugin-added options may exist that this contract does not list.",
+      "Parser-mechanics flags (negatable, accepts_bool_literal, terminates_parsing, value_may_start_with_dash, pass_through_rest) are omitted from cli-contract-poc-v0.1."
+    ],
+    "snapshot": "specs/pytest/help/_root.txt",
+    "notes": "Built-in option table generated from `pytest --help` (pytest 9.0.2). Closed value choices for --tb, --color, --pastebin, --capture, --assert and log levels are curated from the same help text. Extension option profiles for pytest-xdist and pytest-cov are transcribed from their upstream plugin sources at pinned commits (see doc_ref on each option). pytest supports project/plugin-defined options via pytest_addoption; when a repository's conftest/plugins/docs declare plugin options, CmdProof reports unknown pytest options as UNVERIFIED instead of INVALID (extension_context), except options in the shipped profiles above.",
+    "spec_notes": "pytest options can also be supplied through addopts/ini files; CmdProof only validates the command line. Shipped extension profiles cover common pytest-xdist and pytest-cov options; arbitrary project-defined plugin options are classified as UNVERIFIED when repository plugin context is detected."
+  },
+  "root": {
+    "name": "pytest",
+    "description": "Python testing framework command line",
+    "aliases": [
+      "py.test"
+    ],
+    "deprecated": false,
+    "options": [
+      {
+        "short": "-k",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "EXPRESSION",
+        "description": ""
+      },
+      {
+        "short": "-m",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "MARKEXPR",
+        "description": ""
+      },
+      {
+        "long": "--markers",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--exitfirst",
+        "short": "-x",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--maxfail",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "num",
+        "description": ""
+      },
+      {
+        "long": "--strict-config",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--strict-markers",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--strict",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--fixtures",
+        "aliases": [
+          "--funcargs"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--fixtures-per-test",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--pdb",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--pdbcls",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "modulename:classname",
+        "description": ""
+      },
+      {
+        "long": "--trace",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--capture",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "method",
+        "choices": [
+          "fd",
+          "sys",
+          "no",
+          "tee-sys"
+        ],
+        "description": ""
+      },
+      {
+        "short": "-s",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--runxfail",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--lf",
+        "aliases": [
+          "--last-failed"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--ff",
+        "aliases": [
+          "--failed-first"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--nf",
+        "aliases": [
+          "--new-first"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--cache-show",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": true,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "CACHESHOW",
+        "description": ""
+      },
+      {
+        "long": "--cache-clear",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--lfnf",
+        "aliases": [
+          "--last-failed-no-failures"
+        ],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "all",
+          "none"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--sw",
+        "aliases": [
+          "--stepwise"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--sw-skip",
+        "aliases": [
+          "--stepwise-skip"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--sw-reset",
+        "aliases": [
+          "--stepwise-reset"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--durations",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "N",
+        "description": ""
+      },
+      {
+        "long": "--durations-min",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "N",
+        "description": ""
+      },
+      {
+        "long": "--verbose",
+        "short": "-v",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-header",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-summary",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-fold-skipped",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--force-short-summary",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--quiet",
+        "short": "-q",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--verbosity",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "VERBOSE",
+        "description": ""
+      },
+      {
+        "short": "-r",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "chars",
+        "description": ""
+      },
+      {
+        "long": "--disable-warnings",
+        "aliases": [
+          "--disable-pytest-warnings"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--showlocals",
+        "short": "-l",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-showlocals",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--tb",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "style",
+        "choices": [
+          "auto",
+          "long",
+          "short",
+          "line",
+          "native",
+          "no"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--xfail-tb",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--show-capture",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "no",
+          "stdout",
+          "stderr",
+          "log",
+          "all"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--full-trace",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--color",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "color",
+        "choices": [
+          "yes",
+          "no",
+          "auto"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--code-highlight",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "yes",
+          "no"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--pastebin",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "mode",
+        "choices": [
+          "failed",
+          "all"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--junitxml",
+        "aliases": [
+          "--junit-xml"
+        ],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "path",
+        "description": ""
+      },
+      {
+        "long": "--junitprefix",
+        "aliases": [
+          "--junit-prefix"
+        ],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "str",
+        "description": ""
+      },
+      {
+        "long": "--pythonwarnings",
+        "short": "-W",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "PYTHONWARNINGS",
+        "description": ""
+      },
+      {
+        "long": "--collect-only",
+        "aliases": [
+          "--co"
+        ],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--pyargs",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--ignore",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "path",
+        "description": ""
+      },
+      {
+        "long": "--ignore-glob",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "path",
+        "description": ""
+      },
+      {
+        "long": "--deselect",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "nodeid_prefix",
+        "description": ""
+      },
+      {
+        "long": "--confcutdir",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "dir",
+        "description": ""
+      },
+      {
+        "long": "--noconftest",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--keep-duplicates",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--collect-in-virtualenv",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--continue-on-collection-errors",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--import-mode",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "prepend",
+          "append",
+          "importlib"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--doctest-modules",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--doctest-report",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "none",
+          "cdiff",
+          "ndiff",
+          "udiff",
+          "only_first_failure"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--doctest-glob",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "pat",
+        "description": ""
+      },
+      {
+        "long": "--doctest-ignore-import-errors",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--doctest-continue-on-failure",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--config-file",
+        "short": "-c",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "FILE",
+        "description": ""
+      },
+      {
+        "long": "--rootdir",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "ROOTDIR",
+        "description": ""
+      },
+      {
+        "long": "--basetemp",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "dir",
+        "description": ""
+      },
+      {
+        "long": "--version",
+        "short": "-V",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--help",
+        "short": "-h",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "short": "-p",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "name",
+        "description": ""
+      },
+      {
+        "long": "--disable-plugin-autoload",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--trace-config",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--debug",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": true,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "DEBUG_FILE_NAME",
+        "description": ""
+      },
+      {
+        "long": "--override-ini",
+        "short": "-o",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "OVERRIDE_INI",
+        "description": ""
+      },
+      {
+        "long": "--assert",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "MODE",
+        "choices": [
+          "plain",
+          "rewrite"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--setup-only",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--setup-show",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--setup-plan",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--log-level",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LEVEL",
+        "choices": [
+          "NOTSET",
+          "DEBUG",
+          "INFO",
+          "WARNING",
+          "ERROR",
+          "CRITICAL"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--log-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-date-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_DATE_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-cli-level",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_CLI_LEVEL",
+        "choices": [
+          "NOTSET",
+          "DEBUG",
+          "INFO",
+          "WARNING",
+          "ERROR",
+          "CRITICAL"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--log-cli-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_CLI_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-cli-date-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_CLI_DATE_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-file",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_FILE",
+        "description": ""
+      },
+      {
+        "long": "--log-file-mode",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "choice",
+        "choices": [
+          "w",
+          "a"
+        ],
+        "description": ""
+      },
+      {
+        "long": "--log-file-level",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_FILE_LEVEL",
+        "description": ""
+      },
+      {
+        "long": "--log-file-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_FILE_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-file-date-format",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_FILE_DATE_FORMAT",
+        "description": ""
+      },
+      {
+        "long": "--log-auto-indent",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOG_AUTO_INDENT",
+        "description": ""
+      },
+      {
+        "long": "--log-disable",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "LOGGER_DISABLE",
+        "description": ""
+      },
+      {
+        "long": "--numprocesses",
+        "short": "-n",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "numprocesses",
+        "description": "[pytest-xdist] Shortcut for '--dist=load --tx=NUM*popen' (auto, logical or a number)",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--maxprocesses",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "maxprocesses",
+        "description": "[pytest-xdist] Cap the worker count selected by --numprocesses",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--max-worker-restart",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "n",
+        "description": "[pytest-xdist] Maximum number of workers that can be restarted when crashed",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--ramp",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "DURATION",
+        "description": "[pytest-xdist] Gradually start worker test execution over the given duration",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--dist",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "distmode",
+        "choices": [
+          "each",
+          "load",
+          "loadscope",
+          "loadfile",
+          "loadgroup",
+          "worksteal",
+          "no"
+        ],
+        "description": "[pytest-xdist] Set mode for distributing tests to exec environments",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--loadscope-reorder",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-xdist] Reorder tests by scope with --dist=loadscope",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--no-loadscope-reorder",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-xdist] Disable loadscope reordering",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--tx",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "xspec",
+        "description": "[pytest-xdist] Add a test execution environment",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--px",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "xspec",
+        "description": "[pytest-xdist] Load a plugin packaged as an executable",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "short": "-d",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-xdist] Enable distributed testing loop on failures",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--rsyncdir",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "DIR",
+        "description": "[pytest-xdist] Add a directory to be rsynced to remote exec environments",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--rsyncignore",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "GLOB",
+        "description": "[pytest-xdist] Add a glob pattern to exclude from rsync",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--testrunuid",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "uid",
+        "description": "[pytest-xdist] Provide an explicit testrun UID",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--maxschedchunk",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "n",
+        "description": "[pytest-xdist] Maximum number of tests scheduled in one step",
+        "evidence": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+      },
+      {
+        "long": "--cov",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": true,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "SOURCE",
+        "description": "[pytest-cov] Measure coverage for SOURCE (package or directory name)",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-reset",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-cov] Reset cov sources accumulated in options so far",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-report",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": true,
+        "deprecated": false,
+        "value_name": "TYPE",
+        "description": "[pytest-cov] Type of report to generate (term, term-missing, annotate, html, xml, json, markdown, lcov)",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-config",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "PATH",
+        "description": "[pytest-cov] Config file for coverage (default: .coveragerc)",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--no-cov-on-fail",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-cov] Do not report coverage if test run fails",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--no-cov",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-cov] Disable coverage report completely",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-fail-under",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "MIN",
+        "description": "[pytest-cov] Fail if the total coverage is less than MIN",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-append",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-cov] Append coverage data instead of replacing it",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-branch",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": "[pytest-cov] Enable branch coverage",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-precision",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "int",
+        "description": "[pytest-cov] Override the reporting precision",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      },
+      {
+        "long": "--cov-context",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "CONTEXT",
+        "description": "[pytest-cov] Dynamic contexts to use",
+        "evidence": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+      }
+    ],
+    "positionals": [
+      {
+        "name": "file_or_dir",
+        "min_count": 0,
+        "description": ""
+      }
+    ],
+    "subcommands": {}
+  }
+}

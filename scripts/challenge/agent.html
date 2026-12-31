@@ -1,0 +1,97 @@
+<!-- CmdProof Challenge — Bring Your Own Agent (fragment; the site template supplies html/head/body). -->
+<section class="challenge-app ch-page" data-challenge-root data-root="{{ROOT}}" data-page="agent" data-questions-url="{{ROOT}}/assets/challenge/questions.json" aria-labelledby="ch-title">
+  <header class="ch-hero ch-hero-agent">
+    <div class="ch-hero-top">
+      <p class="ch-eyebrow"><span class="ch-prompt-dot" aria-hidden="true">$_</span> CmdProof Challenge · Bring your own agent</p>
+      <span class="ch-hero-chip">Local comparison · no API keys</span>
+    </div>
+    <h1 id="ch-title" class="ch-title">You vs your <span class="ch-title-accent">agent</span></h1>
+    <p class="ch-hook">Same 10 commands. <strong>See who catches more mistakes.</strong></p>
+    <p class="ch-lede">Take a fixed 10-question round yourself, copy a machine-readable prompt (questions and options only — no answer key) into any AI client, then paste its JSON answers back here. Everything is parsed, scored and compared locally in this page; nothing is uploaded and no API key is involved.</p>
+    <ol class="ch-stepper" aria-label="How the comparison works">
+      <li><span class="ch-step-n">1</span> Declare closed-book or tool-assisted and take the human round.</li>
+      <li><span class="ch-step-n">2</span> Copy or download the agent prompt for the exact same 10 questions.</li>
+      <li><span class="ch-step-n">3</span> Paste the agent's JSON answer and compare locally.</li>
+    </ol>
+  </header>
+
+  <div class="ch-modebar">
+    <nav class="ch-routes" aria-label="Challenge modes">
+      <a class="ch-route" href="{{ROOT}}/challenge/">Timed run</a>
+      <a class="ch-route" href="{{ROOT}}/challenge/daily/">Daily challenge</a>
+      <a class="ch-route is-current" href="{{ROOT}}/challenge/agent/" aria-current="page">Bring your own agent</a>
+    </nav>
+  </div>
+
+  <div id="ch-workspace" class="ch-workspace" aria-live="off">
+    <div class="ch-card ch-loading-card" role="status">
+      <span class="ch-spinner" aria-hidden="true"></span>
+      <div>
+        <strong>Loading the fixed 10-question comparison set…</strong>
+        <p class="ch-muted">A small local JSON file is fetched from this site. No account, no tracking, no external requests.</p>
+      </div>
+    </div>
+    <noscript>
+      <div class="ch-card ch-notice"><strong>JavaScript is required.</strong> The human round, prompt generation, JSON import and comparison all run locally in the browser. Nothing is sent anywhere.</div>
+    </noscript>
+  </div>
+
+  <section class="ch-about" aria-labelledby="ch-about-title">
+    <h2 id="ch-about-title" class="ch-h2">How the comparison works</h2>
+    <div class="ch-about-grid">
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Fixed set, shared prompt</h3>
+        <p>Both rounds use the same fixed 10 questions from the verified bank (challenge <code>cmdproof-agent-10-v1</code>). The prompt you give your agent contains only the question IDs, prompts and options — never the answer key, explanations or evidence.</p>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Declare your tools</h3>
+        <p>Before the human round you declare <strong>closed-book</strong> (no tools) or <strong>tool-assisted</strong> (terminal, docs lookup, AI or other tools). Tool-assisted results are shown separately and are not directly comparable to closed-book results. The agent's declared mode comes from its JSON answer.</p>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Self-reported, local, not an exam</h3>
+        <p>Agent answers are self-reported text you paste in. This is a local educational comparison, not a secure or scientifically independent evaluation: there is no remote grader, no identity check and no verification that the agent followed the prompt. Malformed JSON, unknown IDs, duplicates, invalid choices and mismatched versions are reported in plain language.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch-next" aria-labelledby="ch-next-title">
+    <h2 id="ch-next-title" class="ch-h2">Keep going</h2>
+    <div class="ch-next-grid">
+      <a class="ch-next-card" href="{{ROOT}}/challenge/">
+        <span class="ch-next-kicker">10 questions · 60 seconds</span>
+        <strong>Play the timed challenge</strong>
+        <span>Test yourself against the clock, then try the agent round.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/playground/">
+        <span class="ch-next-kicker">Try the real validator</span>
+        <strong>Playground</strong>
+        <span>Run CmdProof's static validator in your browser — no execution.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/report-card/">
+        <span class="ch-next-kicker">See what CmdProof catches</span>
+        <strong>Report card</strong>
+        <span>A quick tour of CmdProof findings and corrections.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/quickstart/">
+        <span class="ch-next-kicker">Install in seconds</span>
+        <strong>Quick start</strong>
+        <span><code>pip install cmdproof=={{VERSION}}</code> — validate commands before they run.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="ch-footer">
+    <p>CmdProof validates commands statically and never executes them. This page makes no network requests after loading its question bank; imported answers stay in page memory.</p>
+    <nav class="ch-footer-links" aria-label="CmdProof links">
+      <a href="{{ROOT}}/challenge/">Full challenge</a>
+      <a href="{{ROOT}}/challenge/daily/">Daily challenge</a>
+      <a href="{{ROOT}}/playground/">Playground</a>
+      <a href="{{ROOT}}/report-card/">Report card</a>
+      <a href="{{ROOT}}/quickstart/">Quick start</a>
+      <a href="{{ROOT}}/supported-commands/">Supported commands</a>
+      <a href="{{ROOT}}/limitations/">Limitations</a>
+      <a href="{{ROOT}}/contributing/">Contributing</a>
+      <a href="https://pypi.org/project/cmdproof/" rel="noopener">PyPI</a>
+    </nav>
+  </footer>
+</section>

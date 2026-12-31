@@ -46,7 +46,7 @@ Once the report-only noise level is understood:
 Only after evaluating findings, opt in to blocking explicitly:
 
 ```yaml
-- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.1
   with:
     paths: docs/
     policy: block-invalid      # explicit enforcement: fail the job on INVALID

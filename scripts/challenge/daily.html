@@ -1,0 +1,91 @@
+<!-- CmdProof Challenge — daily 5-question set (fragment; the site template supplies html/head/body). -->
+<section class="challenge-app ch-page" data-challenge-root data-root="{{ROOT}}" data-page="daily" data-questions-url="{{ROOT}}/assets/challenge/questions.json" aria-labelledby="ch-title">
+  <header class="ch-hero ch-hero-daily">
+    <div class="ch-hero-top">
+      <p class="ch-eyebrow"><span class="ch-prompt-dot" aria-hidden="true">$_</span> CmdProof Daily</p>
+      <span class="ch-hero-chip">Same set all UTC day</span>
+    </div>
+    <h1 id="ch-title" class="ch-title">Daily challenge — <span data-daily-date>today</span> <span class="ch-title-sub">(UTC)</span></h1>
+    <p class="ch-hook">Five questions. <strong>Same set for everyone on the same UTC day.</strong></p>
+    <p class="ch-lede">Today's five questions are selected deterministically from the 24-question verified bank by hashing the UTC date (YYYY-MM-DD). The set rotates when the UTC date changes. There is no account, no backend and no leaderboard — just your own answers.</p>
+    <p class="ch-daily-line" id="ch-daily-line">Daily challenge — <span data-daily-date>today</span> (UTC)</p>
+  </header>
+
+  <div class="ch-modebar">
+    <nav class="ch-routes" aria-label="Challenge modes">
+      <a class="ch-route" href="{{ROOT}}/challenge/">Timed run</a>
+      <a class="ch-route is-current" href="{{ROOT}}/challenge/daily/" aria-current="page">Daily challenge</a>
+      <a class="ch-route" href="{{ROOT}}/challenge/agent/">Bring your own agent</a>
+    </nav>
+  </div>
+
+  <div id="ch-workspace" class="ch-workspace" aria-live="off">
+    <div class="ch-card ch-loading-card" role="status">
+      <span class="ch-spinner" aria-hidden="true"></span>
+      <div>
+        <strong>Loading today's daily set…</strong>
+        <p class="ch-muted">Five questions are picked locally from the verified bank using the current UTC date.</p>
+      </div>
+    </div>
+    <noscript>
+      <div class="ch-card ch-notice"><strong>JavaScript is required.</strong> The daily set is selected and scored locally in the browser. Nothing is sent anywhere.</div>
+    </noscript>
+  </div>
+
+  <section class="ch-about" aria-labelledby="ch-about-title">
+    <h2 id="ch-about-title" class="ch-h2">How the daily set works</h2>
+    <div class="ch-about-grid">
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Deterministic from the UTC date</h3>
+        <p>The page takes the current UTC date as YYYY-MM-DD and hashes it to rotate through the bank. The same date always produces the same five questions, so two people opening the page on the same UTC day see the same set — with no server involved.</p>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Learn with instant feedback</h3>
+        <p>Each answer is locked in and immediately shows whether it matches CmdProof's verification, with the reasoning, the spec entry and a reference link. At the end you get a full review and a local score card.</p>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">No global score</h3>
+        <p>Nothing is uploaded, stored or ranked. The score card is generated in your browser for you to keep or share yourself. There is no leaderboard and no claim about how anyone else did.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch-next" aria-labelledby="ch-next-title">
+    <h2 id="ch-next-title" class="ch-h2">Keep going</h2>
+    <div class="ch-next-grid">
+      <a class="ch-next-card" href="{{ROOT}}/challenge/">
+        <span class="ch-next-kicker">10 questions · 60 seconds</span>
+        <strong>Play the full challenge</strong>
+        <span>Take the timed run with a mixed 10-question set.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/challenge/agent/">
+        <span class="ch-next-kicker">Human vs AI</span>
+        <strong>Bring your own agent</strong>
+        <span>Give the same fixed questions to any AI and compare locally.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/playground/">
+        <span class="ch-next-kicker">Try the real validator</span>
+        <strong>Playground</strong>
+        <span>Check any command against CmdProof without installing.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/quickstart/">
+        <span class="ch-next-kicker">Install in seconds</span>
+        <strong>Quick start</strong>
+        <span><code>pip install cmdproof=={{VERSION}}</code> — catch invalid flags before running.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="ch-footer">
+    <p>CmdProof validates commands statically and never executes them. Daily sets are deterministic from the UTC date and computed in your browser; no results leave this page.</p>
+    <nav class="ch-footer-links" aria-label="CmdProof links">
+      <a href="{{ROOT}}/challenge/">Full challenge</a>
+      <a href="{{ROOT}}/report-card/">Report card</a>
+      <a href="{{ROOT}}/quickstart/">Quick start</a>
+      <a href="{{ROOT}}/supported-commands/">Supported commands</a>
+      <a href="{{ROOT}}/limitations/">Limitations</a>
+      <a href="{{ROOT}}/contributing/">Contributing</a>
+      <a href="https://pypi.org/project/cmdproof/" rel="noopener">PyPI</a>
+    </nav>
+  </footer>
+</section>

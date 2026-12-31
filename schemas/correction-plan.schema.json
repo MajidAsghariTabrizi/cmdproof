@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MajidAsghariTabrizi/cmdproof/schemas/correction-plan.schema.json",
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "CorrectionOption": {
+      "additionalProperties": false,
+      "description": "A candidate correction, applied or only proposed for human review.",
+      "properties": {
+        "finding_code": {
+          "$ref": "#/$defs/FindingCode"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "replacement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacement"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "requires_review": {
+          "title": "Requires Review",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Reference"
+        },
+        "preview_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preview Command"
+        },
+        "preview_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Status"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "finding_code",
+        "token",
+        "applied",
+        "requires_review",
+        "reason"
+      ],
+      "title": "CorrectionOption",
+      "type": "object"
+    },
+    "CorrectionStep": {
+      "additionalProperties": false,
+      "description": "One applied, high-confidence token replacement followed by re-validation.",
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "finding_code": {
+          "$ref": "#/$defs/FindingCode"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "replacement": {
+          "title": "Replacement",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Reference"
+        },
+        "corrected_command": {
+          "title": "Corrected Command",
+          "type": "string"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/Status"
+        },
+        "remaining_issue_count": {
+          "title": "Remaining Issue Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "finding_code",
+        "token",
+        "replacement",
+        "confidence",
+        "reason",
+        "corrected_command",
+        "validation_status",
+        "remaining_issue_count"
+      ],
+      "title": "CorrectionStep",
+      "type": "object"
+    },
+    "FindingCode": {
+      "enum": [
+        "UNKNOWN_COMMAND",
+        "UNKNOWN_SUBCOMMAND",
+        "UNKNOWN_OPTION",
+        "MISSING_OPTION_VALUE",
+        "INVALID_OPTION_VALUE",
+        "INVALID_ARGUMENT_VALUE",
+        "UNEXPECTED_ARGUMENT",
+        "MISSING_REQUIRED_ARGUMENT",
+        "DUPLICATE_CONFLICT",
+        "DEPRECATED_OPTION",
+        "DEPRECATED_SUBCOMMAND",
+        "UNSUPPORTED_SYNTAX",
+        "VERSION_MISMATCH",
+        "UNVERIFIED_COMMAND"
+      ],
+      "title": "FindingCode",
+      "type": "string"
+    },
+    "SpecInfo": {
+      "additionalProperties": false,
+      "description": "Summary of the specification used for a validation.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version_tested": {
+          "title": "Version Tested",
+          "type": "string"
+        },
+        "version_range": {
+          "title": "Version Range",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "adapter_version": {
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "spec_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec Path"
+        }
+      },
+      "required": [
+        "name",
+        "version_tested",
+        "version_range",
+        "source",
+        "confidence",
+        "adapter_version"
+      ],
+      "title": "SpecInfo",
+      "type": "object"
+    },
+    "Status": {
+      "description": "Top level validation status.",
+      "enum": [
+        "VALID",
+        "INVALID",
+        "UNVERIFIED",
+        "UNSUPPORTED"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured Validate -> Explain -> Correct -> Revalidate representation.",
+  "properties": {
+    "schema_version": {
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool_version": {
+      "default": "0.3.0",
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "correction_schema": {
+      "const": "cmdproof-correction-v1",
+      "default": "cmdproof-correction-v1",
+      "title": "Correction Schema",
+      "type": "string"
+    },
+    "original_command": {
+      "title": "Original Command",
+      "type": "string"
+    },
+    "original_status": {
+      "$ref": "#/$defs/Status"
+    },
+    "original_summary": {
+      "title": "Original Summary",
+      "type": "string"
+    },
+    "corrected_command": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Corrected Command"
+    },
+    "corrected_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Status"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "corrected_summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Corrected Summary"
+    },
+    "changed": {
+      "default": false,
+      "title": "Changed",
+      "type": "boolean"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Confidence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "requires_review": {
+      "default": false,
+      "title": "Requires Review",
+      "type": "boolean"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/CorrectionStep"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "options": {
+      "items": {
+        "$ref": "#/$defs/CorrectionOption"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "remaining_findings": {
+      "default": 0,
+      "title": "Remaining Findings",
+      "type": "integer"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpecInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "original_command_executed": {
+      "const": false,
+      "default": false,
+      "title": "Original Command Executed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "original_command",
+    "original_status",
+    "original_summary"
+  ],
+  "title": "CorrectionPlan",
+  "type": "object"
+}

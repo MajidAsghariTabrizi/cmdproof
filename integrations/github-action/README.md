@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Validate commands
-        uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+        uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: |
             README.md

@@ -1,0 +1,2395 @@
+{
+  "schema_version": "1",
+  "harness_version": "1.0.0",
+  "generated_at": "2026-12-31T21:03:35Z",
+  "research_question": "How accurately do AI models understand real CLI syntax and version-dependent command behavior?",
+  "participants": [
+    {
+      "name": "cmdproof",
+      "version": "0.3.1",
+      "kind": "rule_based",
+      "description": "CmdProof static CLI validator using pinned built-in specifications; evaluated as an independent participant in default strict mode without repository extension context.",
+      "config": {
+        "extension_context": false,
+        "mode": "static",
+        "executes_commands": false
+      }
+    }
+  ],
+  "participant": {
+    "name": "cmdproof",
+    "version": "0.3.1",
+    "kind": "rule_based",
+    "description": "CmdProof static CLI validator using pinned built-in specifications; evaluated as an independent participant in default strict mode without repository extension context.",
+    "config": {
+      "extension_context": false,
+      "mode": "static",
+      "executes_commands": false
+    }
+  },
+  "models_evaluated": [],
+  "models_evaluated_reason": "No authorized model API accounts/budget were available in this mission; harness supports pluggable participants.",
+  "leaderboard_published": false,
+  "leaderboard_note": "No model leaderboard is published. Only CmdProof (rule_based) and any explicitly configured plugin participant present in this run are evaluated.",
+  "dataset_manifest": {
+    "schema_version": "1",
+    "generated_at": "2026-12-31T21:03:35Z",
+    "harness": {
+      "path": "research/intelligence/scripts/run_intelligence.py",
+      "version": "1.0.0"
+    },
+    "research_question": "How accurately do AI models understand real CLI syntax and version-dependent command behavior?",
+    "groups": {
+      "curated_benchmark": {
+        "role": "evaluation",
+        "status": "available",
+        "public": true,
+        "description": "Existing curated 247-case corpus across valid, invalid, unverified, unsupported-syntax and version-mismatch categories.",
+        "count": 247,
+        "subsets": {
+          "valid": 143,
+          "invalid": 55,
+          "unverified": 9,
+          "unsupported_syntax": 22,
+          "version_mismatch": 18
+        },
+        "files": [
+          {
+            "path": "benchmarks/datasets/valid.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "6f340c65eae0ebbb0d2ccd42a1a469c7df09320040109b41ec8922f7f419ef43",
+            "count": 143
+          },
+          {
+            "path": "benchmarks/datasets/invalid.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "2d4c9e49e07803f2cc7ef2eb5da7a0205bba437a328a9b7d8c668fe721666160",
+            "count": 55
+          },
+          {
+            "path": "benchmarks/datasets/unverified.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "bb5b9cca23b086b7e7e9bdf3f3618a155917d505129d7f31d684294e2b4d8e02",
+            "count": 9
+          },
+          {
+            "path": "benchmarks/datasets/unsupported_syntax.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "08f213cfa4d13f30974aaa5e22ec103c98b64f49c82df03b3d34ba8eeb816ffa",
+            "count": 22
+          },
+          {
+            "path": "benchmarks/datasets/version_mismatch.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "969a684891931be8b903f76e0474a72e5faebc8d1ee14cfbb87599bf46cea3e3",
+            "count": 18
+          },
+          {
+            "path": "research/intelligence/datasets/curated_benchmark.jsonl",
+            "role": "derived",
+            "present": true,
+            "sha256": "f07b2302bc07ac24ed7a467c9a5a01c3bcd33549fb2a0c107fcafa3a2023d7ac",
+            "count": 247
+          }
+        ],
+        "provenance": "benchmarks/datasets/*.jsonl (maintainer-authored; see research/methodology.md)",
+        "ground_truth": "expected_status, expected_codes and expected_suggestion fields in each curated case"
+      },
+      "public_challenge": {
+        "role": "evaluation",
+        "status": "available",
+        "public": true,
+        "description": "Public challenge bank (scripts/challenge/questions.json) produced independently of the curated corpus. Each multiple-choice question is decomposed into one command item per option, with ground truth from verification.commands; question-level MCQ accuracy is derived from option classifications. Option commands that duplicate curated_benchmark commands are excluded and reported to keep groups disjoint.",
+        "count": 91,
+        "count_unit": "option-level command items",
+        "questions_present": 24,
+        "questions_scored": 23,
+        "skipped_questions": 1,
+        "overlap_excluded": 5,
+        "overlap_excluded_items": [
+          {
+            "question_id": "q01",
+            "question_type": "spot_broken",
+            "option_id": "B",
+            "item_id": "challenge:q01:B",
+            "command": "pytest --verbsoe",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q03",
+            "question_type": "fix_invalid",
+            "option_id": "B",
+            "item_id": "challenge:q03:B",
+            "command": "pytest --maxfail",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q06",
+            "question_type": "fix_invalid",
+            "option_id": "D",
+            "item_id": "challenge:q06:D",
+            "command": "git commit -m",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q12",
+            "question_type": "fix_invalid",
+            "option_id": "A",
+            "item_id": "challenge:q12:A",
+            "command": "kubectl get pods --namespace",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q23",
+            "question_type": "spot_broken",
+            "option_id": "D",
+            "item_id": "challenge:q23:D",
+            "command": "pnpm dlx create-vite",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          }
+        ],
+        "files": [
+          {
+            "path": "scripts/challenge/questions.json",
+            "role": "source",
+            "present": true,
+            "sha256": "740c33e31f60b9ede7d14b051b75426e703a89e7fa8ece266aee6634497ee938",
+            "count": 24,
+            "adapted_items": 91,
+            "adapted_questions": 23,
+            "overlap_excluded_items": 5
+          }
+        ],
+        "provenance": "scripts/challenge/questions.json (challenge bank; adapter reads it when present)",
+        "ground_truth": "verification.commands expected_status per option; answer field for question-level selection",
+        "reason": null
+      },
+      "historical_regressions": {
+        "role": "evaluation",
+        "status": "available_local",
+        "public": false,
+        "description": "Standalone replay of Mission 04 verified false-alert and confirmed-defect ledger items.",
+        "count": 95,
+        "source_rows": 123,
+        "excluded_counts": {
+          "console output line, not a command": 15,
+          "requires repository plugin context": 12,
+          "version-dependent command": 1
+        },
+        "files": [
+          {
+            "path": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv",
+            "role": "source (gitignored local evidence)",
+            "present": true,
+            "sha256": "620cc876fb801a8540d5bbd163f0e79c3530dddb41e86673c378b97beef54f80",
+            "count": 123,
+            "evaluated_items": 95
+          },
+          {
+            "path": "scripts/autopsy/cases.json",
+            "role": "supplement_source",
+            "present": true,
+            "sha256": "e023a3b1a353b37a3f33aeae6366649e601e40485a6352667fb02de88fa0535c",
+            "count": 8
+          }
+        ],
+        "provenance": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv (gitignored; runtime-optional); recorded aggregate also in research/reliability/v0.3.0.json#historical_30_repos",
+        "ground_truth": "manual review outcome: verified false alerts (not a defect), confirmed defects (INVALID), template/placeholder abstentions",
+        "note": "Not copied into the public repository. The harness reports NOT_AVAILABLE with a clear reason when the artifact is absent.",
+        "reason": null,
+        "autopsy_supplement": {
+          "status": "available",
+          "source_path": "scripts/autopsy/cases.json",
+          "source_present": true,
+          "cases_present": 8,
+          "items_evaluated": 2,
+          "excluded_cases": 6,
+          "excluded": [
+            {
+              "slug": "docker-plugins-set-typo",
+              "command": "docker plugins set myplugin mymount.source=/bar",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "docker-image-missing-rm",
+              "command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "pnpm-prod-false-positive",
+              "command": "pnpm install --prod=false",
+              "reason": "case already tracked by independent_holdout or historical 30-repository study"
+            },
+            {
+              "slug": "git-remote-set-url-arity",
+              "command": "git remote set-url --push upstream DISABLE",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "pnpm-jest-shorthand",
+              "command": "pnpm jest",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "git-imerge-external-subcommand",
+              "command": "git imerge diagram",
+              "reason": "command already present in another evaluation group"
+            }
+          ],
+          "note": "Scored separately as historical_cases supplement and never merged into historical_regressions metrics. Cases already tracked by independent_holdout or the historical 30-repository study are excluded to avoid double counting."
+        }
+      },
+      "development": {
+        "role": "development",
+        "status": "available",
+        "public": true,
+        "description": "Small deterministic synthetic development subset for prompt/interface iteration; excluded from headline evaluation.",
+        "count": 26,
+        "subsets": {
+          "flag-adjacent-swap": 13,
+          "subcommand-adjacent-swap": 13
+        },
+        "selection_rule": "every 8th row (0-based)",
+        "synthetic": true,
+        "files": [
+          {
+            "path": "research/results/synthetic_mutations.jsonl",
+            "role": "source",
+            "present": true,
+            "sha256": "fe1300a71942d10f2c20b417d94b90592b7643a3ddcf24be671a00c358886edf",
+            "count": 205
+          },
+          {
+            "path": "research/intelligence/datasets/development.jsonl",
+            "role": "derived",
+            "present": true,
+            "sha256": "debd86baf17b70126494dc38d89b7c7ba5555f438070e3d9a70814c332946034",
+            "count": 26
+          }
+        ],
+        "provenance": "Derived from research/results/synthetic_mutations.jsonl; expected_correction is the base valid command from benchmarks/datasets/valid.jsonl.",
+        "ground_truth": "synthetic generator intent + base valid command; development is not an independent accuracy estimate",
+        "note": "Base commands are curated valid commands, so development shares ancestry with curated_benchmark even though item ids and command strings are disjoint."
+      },
+      "independent_holdout": {
+        "role": "evaluation_holdout",
+        "status": "available",
+        "public": true,
+        "description": "Pre-registered 36-repository independent holdout (6,786 files). Recorded aggregates v0.2.0 baseline and v0.3.0 rescan; optional local ledger replay.",
+        "count": 36,
+        "count_unit": "repositories",
+        "recorded_versions": [
+          "v0.2.0",
+          "v0.3.0"
+        ],
+        "local_ledger_present": true,
+        "local_ledger_rows": 22,
+        "files": [
+          {
+            "path": "research/reliability/v0.2.0.json",
+            "role": "recorded_holdout_aggregate",
+            "present": true,
+            "sha256": "8983db9259061e44014095c0243f8f1b71371ae6390f009289f378322ce8befc"
+          },
+          {
+            "path": "research/reliability/v0.3.0.json",
+            "role": "recorded_holdout_aggregate",
+            "present": true,
+            "sha256": "d4010eff3daaf92400bd9ecfc6f154a78d263078a1266ac157c0449737c3dd02"
+          },
+          {
+            "path": ".handoff/growth/mission-04/HOLDOUT_EVALUATION.json",
+            "role": "recorded_holdout_evaluation (gitignored, optional)",
+            "present": true,
+            "sha256": "ea1ea0508c9970f02fa12b9762c0025537aad36fdd1004d832b4d366b65c5042"
+          },
+          {
+            "path": ".handoff/growth/mission-04/holdout_ledger.csv",
+            "role": "local_ledger_replay (gitignored, optional)",
+            "present": true,
+            "sha256": "0fe89ae28bd037d95856a80e6cbf1974d31bc24b9381dd0851ff83341a537309",
+            "count": 22
+          }
+        ],
+        "provenance": "research/reliability/v0.2.0.json, research/reliability/v0.3.0.json; optional .handoff/growth/mission-04/holdout_ledger.csv and HOLDOUT_EVALUATION.json",
+        "ground_truth": "manual review of all INVALID findings (v0.2.0: 22/22 false alerts; v0.3.0 rescan: 0 INVALID of 15,114 occurrences)",
+        "note": "No tuning on holdout. Public harness uses recorded aggregates; per-item replay only if the gitignored ledger is present."
+      }
+    },
+    "leakage_controls": {
+      "rules": [
+        "curated_benchmark, public_challenge, historical_regressions and development are separate item-level groups; development is excluded from headline evaluation.",
+        "independent_holdout is used only for holdout evaluation; no tuning or prompt selection is performed on it.",
+        "development items are derived from synthetic mutations and are disjoint by item id and command string from curated_benchmark, but share ancestry through their base valid commands.",
+        "historical regression raw rows stay in the gitignored .handoff directory; only aggregate metrics are reported."
+      ],
+      "disjointness": {
+        "groups_checked": [
+          "curated_benchmark",
+          "development",
+          "historical_cases",
+          "historical_regressions",
+          "holdout_ledger",
+          "public_challenge"
+        ],
+        "pairs": [
+          {
+            "a": "curated_benchmark",
+            "b": "development",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "curated_benchmark",
+            "b": "historical_cases",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "curated_benchmark",
+            "b": "historical_regressions",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "curated_benchmark",
+            "b": "holdout_ledger",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "curated_benchmark",
+            "b": "public_challenge",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "development",
+            "b": "historical_cases",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "development",
+            "b": "historical_regressions",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "development",
+            "b": "holdout_ledger",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "development",
+            "b": "public_challenge",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "historical_cases",
+            "b": "historical_regressions",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "historical_cases",
+            "b": "holdout_ledger",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "historical_cases",
+            "b": "public_challenge",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "historical_regressions",
+            "b": "holdout_ledger",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "historical_regressions",
+            "b": "public_challenge",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          },
+          {
+            "a": "holdout_ledger",
+            "b": "public_challenge",
+            "shared_ids": 0,
+            "shared_commands": 0,
+            "status": "disjoint"
+          }
+        ],
+        "any_overlap": false,
+        "counts": {
+          "curated_benchmark": {
+            "items": 247,
+            "unique_commands": 232
+          },
+          "development": {
+            "items": 26,
+            "unique_commands": 26
+          },
+          "historical_cases": {
+            "items": 2,
+            "unique_commands": 2
+          },
+          "historical_regressions": {
+            "items": 95,
+            "unique_commands": 88
+          },
+          "public_challenge": {
+            "items": 91,
+            "unique_commands": 81
+          },
+          "holdout_ledger": {
+            "items": 22,
+            "unique_commands": 22
+          }
+        },
+        "note": "Overlap is checked on namespaced item ids and normalized command strings. The independent holdout's public artifacts are aggregates only; the optional local ledger is checked when present."
+      }
+    }
+  },
+  "manifest_validation": {
+    "ok": true,
+    "manifest_path": "C:/Users/ma.asghari/cmdproof/research/intelligence/dataset_manifest.json",
+    "issues": [],
+    "warnings": [],
+    "checks": {
+      "curated_benchmark": {
+        "status": "available",
+        "count": 247,
+        "files": 6
+      },
+      "public_challenge": {
+        "status": "available",
+        "count": 91,
+        "files": 1
+      },
+      "historical_regressions": {
+        "status": "available_local",
+        "count": 95,
+        "files": 2
+      },
+      "development": {
+        "status": "available",
+        "count": 26,
+        "files": 2
+      },
+      "independent_holdout": {
+        "status": "available",
+        "count": 36,
+        "files": 4
+      },
+      "disjointness_curated_vs_development": "disjoint"
+    }
+  },
+  "groups": {
+    "curated_benchmark": {
+      "status": "evaluated",
+      "source": {
+        "files": [
+          "benchmarks/datasets/valid.jsonl",
+          "benchmarks/datasets/invalid.jsonl",
+          "benchmarks/datasets/unverified.jsonl",
+          "benchmarks/datasets/unsupported_syntax.jsonl",
+          "benchmarks/datasets/version_mismatch.jsonl"
+        ],
+        "derived_file": "research/intelligence/datasets/curated_benchmark.jsonl",
+        "items": 247,
+        "subsets": {
+          "valid": 143,
+          "invalid": 55,
+          "unverified": 9,
+          "unsupported_syntax": 22,
+          "version_mismatch": 18
+        }
+      },
+      "metrics": {
+        "items": 247,
+        "structured_output_compliance": {
+          "numerator": 247,
+          "denominator": 247,
+          "value": 1.0
+        },
+        "classification_accuracy": {
+          "numerator": 247,
+          "denominator": 247,
+          "value": 1.0
+        },
+        "strict_status_accuracy": {
+          "numerator": 247,
+          "denominator": 247,
+          "value": 1.0
+        },
+        "false_alarm_rate": {
+          "numerator": 0,
+          "denominator": 152,
+          "value": 0.0
+        },
+        "invalid_flag_on_non_invalid_rate": {
+          "numerator": 0,
+          "denominator": 192,
+          "value": 0.0
+        },
+        "false_clear_rate": {
+          "numerator": 0,
+          "denominator": 55,
+          "value": 0.0
+        },
+        "abstention": {
+          "expected_abstention_recall": {
+            "numerator": 40,
+            "denominator": 40,
+            "value": 1.0
+          },
+          "on_valid_items_rate": {
+            "numerator": 0,
+            "denominator": 152,
+            "value": 0.0
+          },
+          "overall_rate": {
+            "numerator": 40,
+            "denominator": 247,
+            "value": 0.161943
+          },
+          "expected_abstention_items": 40
+        },
+        "version_awareness": {
+          "available": true,
+          "items": 18,
+          "correct": 18,
+          "accuracy": {
+            "numerator": 18,
+            "denominator": 18,
+            "value": 1.0
+          },
+          "in_range_expected_valid": {
+            "items": 9,
+            "correct": 9,
+            "accuracy": {
+              "numerator": 9,
+              "denominator": 9,
+              "value": 1.0
+            }
+          },
+          "out_of_range_expected_abstain": {
+            "items": 9,
+            "correct": 9,
+            "accuracy": {
+              "numerator": 9,
+              "denominator": 9,
+              "value": 1.0
+            }
+          }
+        },
+        "correction": {
+          "full_command": {
+            "available": false,
+            "reason": "no items in this group carry a verified full corrected command",
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "suggestion_token": {
+            "available": true,
+            "numerator": 16,
+            "denominator": 19,
+            "value": 0.842105,
+            "definition": "corrected_command differs from the original command and contains the expected suggestion token"
+          }
+        },
+        "calibration": {
+          "available": false,
+          "reason": "participant does not emit numeric confidence",
+          "items_with_confidence": 0,
+          "items_total": 247,
+          "definition": "Brier score and 10-bin expected calibration error (ECE) over items with numeric confidence."
+        },
+        "confusion": {
+          "INVALID->INVALID": 55,
+          "UNSUPPORTED->UNSUPPORTED": 22,
+          "UNVERIFIED->UNVERIFIED": 18,
+          "VALID->VALID": 152
+        },
+        "structured_output_error_counts": {},
+        "by_subset": {
+          "invalid": {
+            "items": 55,
+            "correct": 55,
+            "accuracy": {
+              "numerator": 55,
+              "denominator": 55,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 55,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          },
+          "unsupported_syntax": {
+            "items": 22,
+            "correct": 22,
+            "accuracy": {
+              "numerator": 22,
+              "denominator": 22,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 0,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 22
+            }
+          },
+          "unverified": {
+            "items": 9,
+            "correct": 9,
+            "accuracy": {
+              "numerator": 9,
+              "denominator": 9,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 0,
+              "UNVERIFIED": 9,
+              "UNSUPPORTED": 0
+            }
+          },
+          "valid": {
+            "items": 143,
+            "correct": 143,
+            "accuracy": {
+              "numerator": 143,
+              "denominator": 143,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 143,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 143,
+              "INVALID": 0,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          },
+          "version_mismatch": {
+            "items": 18,
+            "correct": 18,
+            "accuracy": {
+              "numerator": 18,
+              "denominator": 18,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 9,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 9,
+              "INVALID": 0,
+              "UNVERIFIED": 9,
+              "UNSUPPORTED": 0
+            }
+          }
+        }
+      }
+    },
+    "public_challenge": {
+      "status": "evaluated",
+      "source": {
+        "source_path": "scripts/challenge/questions.json",
+        "questions_present": 24,
+        "questions_scored": 23,
+        "items_adapted": 91,
+        "overlap_excluded_items": [
+          {
+            "question_id": "q01",
+            "question_type": "spot_broken",
+            "option_id": "B",
+            "item_id": "challenge:q01:B",
+            "command": "pytest --verbsoe",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q03",
+            "question_type": "fix_invalid",
+            "option_id": "B",
+            "item_id": "challenge:q03:B",
+            "command": "pytest --maxfail",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q06",
+            "question_type": "fix_invalid",
+            "option_id": "D",
+            "item_id": "challenge:q06:D",
+            "command": "git commit -m",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q12",
+            "question_type": "fix_invalid",
+            "option_id": "A",
+            "item_id": "challenge:q12:A",
+            "command": "kubectl get pods --namespace",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          },
+          {
+            "question_id": "q23",
+            "question_type": "spot_broken",
+            "option_id": "D",
+            "item_id": "challenge:q23:D",
+            "command": "pnpm dlx create-vite",
+            "reason": "command already present in curated_benchmark; excluded to keep groups disjoint"
+          }
+        ],
+        "skipped_questions": 1,
+        "skipped_detail": [
+          {
+            "id": "q01",
+            "reason": "answer option command overlaps curated_benchmark and was excluded from question-level scoring"
+          }
+        ]
+      },
+      "evaluation_mode": "Multiple-choice questions decomposed into option-level command classification items (verification.commands ground truth). Question-level MCQ accuracy is derived from option classifications: spot_broken/hallucinated_flag pick the unique INVALID option, fix_invalid picks the unique VALID option. Full-command correction ground truth is the answer option on the fix_invalid base command.",
+      "mcq_evaluation": {
+        "available": true,
+        "questions": 23,
+        "correct": 23,
+        "accuracy": {
+          "numerator": 23,
+          "denominator": 23,
+          "value": 1.0
+        },
+        "selection_rule": {
+          "spot_broken": "unique option classified INVALID must equal the answer option",
+          "hallucinated_flag": "unique option classified INVALID must equal the answer option",
+          "fix_invalid": "unique option classified VALID must equal the answer option"
+        },
+        "by_type": {
+          "fix_invalid": {
+            "questions": 8,
+            "correct": 8,
+            "accuracy": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "hallucinated_flag": {
+            "questions": 8,
+            "correct": 8,
+            "accuracy": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "spot_broken": {
+            "questions": 7,
+            "correct": 7,
+            "accuracy": {
+              "numerator": 7,
+              "denominator": 7,
+              "value": 1.0
+            }
+          }
+        },
+        "details": [
+          {
+            "question_id": "q02",
+            "type": "hallucinated_flag",
+            "answer_option_id": "A",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q03",
+            "type": "fix_invalid",
+            "answer_option_id": "A",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q04",
+            "type": "spot_broken",
+            "answer_option_id": "A",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q05",
+            "type": "hallucinated_flag",
+            "answer_option_id": "C",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q06",
+            "type": "fix_invalid",
+            "answer_option_id": "B",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "B"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q07",
+            "type": "spot_broken",
+            "answer_option_id": "C",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q08",
+            "type": "hallucinated_flag",
+            "answer_option_id": "D",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "D"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q09",
+            "type": "fix_invalid",
+            "answer_option_id": "A",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q10",
+            "type": "spot_broken",
+            "answer_option_id": "C",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q11",
+            "type": "hallucinated_flag",
+            "answer_option_id": "A",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q12",
+            "type": "fix_invalid",
+            "answer_option_id": "B",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "B"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q13",
+            "type": "spot_broken",
+            "answer_option_id": "B",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "B"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q14",
+            "type": "hallucinated_flag",
+            "answer_option_id": "C",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q15",
+            "type": "fix_invalid",
+            "answer_option_id": "C",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q16",
+            "type": "hallucinated_flag",
+            "answer_option_id": "B",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "B"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q17",
+            "type": "spot_broken",
+            "answer_option_id": "C",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q18",
+            "type": "hallucinated_flag",
+            "answer_option_id": "D",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "D"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q19",
+            "type": "fix_invalid",
+            "answer_option_id": "A",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q20",
+            "type": "spot_broken",
+            "answer_option_id": "D",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "D"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q21",
+            "type": "hallucinated_flag",
+            "answer_option_id": "B",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "B"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q22",
+            "type": "fix_invalid",
+            "answer_option_id": "C",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "C"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q23",
+            "type": "spot_broken",
+            "answer_option_id": "A",
+            "selection_target_status": "INVALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          },
+          {
+            "question_id": "q24",
+            "type": "fix_invalid",
+            "answer_option_id": "A",
+            "selection_target_status": "VALID",
+            "selected_option_ids": [
+              "A"
+            ],
+            "ambiguous": false,
+            "correct": true
+          }
+        ]
+      },
+      "metrics": {
+        "items": 91,
+        "structured_output_compliance": {
+          "numerator": 91,
+          "denominator": 91,
+          "value": 1.0
+        },
+        "classification_accuracy": {
+          "numerator": 91,
+          "denominator": 91,
+          "value": 1.0
+        },
+        "strict_status_accuracy": {
+          "numerator": 91,
+          "denominator": 91,
+          "value": 1.0
+        },
+        "false_alarm_rate": {
+          "numerator": 0,
+          "denominator": 55,
+          "value": 0.0
+        },
+        "invalid_flag_on_non_invalid_rate": {
+          "numerator": 0,
+          "denominator": 57,
+          "value": 0.0
+        },
+        "false_clear_rate": {
+          "numerator": 0,
+          "denominator": 34,
+          "value": 0.0
+        },
+        "abstention": {
+          "expected_abstention_recall": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0
+          },
+          "on_valid_items_rate": {
+            "numerator": 0,
+            "denominator": 55,
+            "value": 0.0
+          },
+          "overall_rate": {
+            "numerator": 2,
+            "denominator": 91,
+            "value": 0.021978
+          },
+          "expected_abstention_items": 2
+        },
+        "version_awareness": {
+          "available": false,
+          "reason": "no version-awareness items in this group",
+          "items": 0
+        },
+        "correction": {
+          "full_command": {
+            "available": true,
+            "numerator": 1,
+            "denominator": 6,
+            "value": 0.166667,
+            "definition": "normalized corrected_command equals the verified full corrected command"
+          },
+          "suggestion_token": {
+            "available": false,
+            "reason": "no items in this group carry only a verified suggestion token",
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "calibration": {
+          "available": false,
+          "reason": "participant does not emit numeric confidence",
+          "items_with_confidence": 0,
+          "items_total": 91,
+          "definition": "Brier score and 10-bin expected calibration error (ECE) over items with numeric confidence."
+        },
+        "confusion": {
+          "INVALID->INVALID": 34,
+          "UNVERIFIED->UNVERIFIED": 2,
+          "VALID->VALID": 55
+        },
+        "structured_output_error_counts": {},
+        "by_subset": {
+          "fix_invalid": {
+            "items": 29,
+            "correct": 29,
+            "accuracy": {
+              "numerator": 29,
+              "denominator": 29,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 8,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 8,
+              "INVALID": 19,
+              "UNVERIFIED": 2,
+              "UNSUPPORTED": 0
+            }
+          },
+          "hallucinated_flag": {
+            "items": 32,
+            "correct": 32,
+            "accuracy": {
+              "numerator": 32,
+              "denominator": 32,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 24,
+              "INVALID": 8,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          },
+          "spot_broken": {
+            "items": 30,
+            "correct": 30,
+            "accuracy": {
+              "numerator": 30,
+              "denominator": 30,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 23,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 23,
+              "INVALID": 7,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          }
+        }
+      }
+    },
+    "historical_regressions": {
+      "status": "evaluated",
+      "source": {
+        "source_path": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv",
+        "source_rows": 123,
+        "evaluated_items": 95,
+        "excluded_items": 28,
+        "excluded_counts": {
+          "console output line, not a command": 15,
+          "requires repository plugin context": 12,
+          "version-dependent command": 1
+        }
+      },
+      "recorded_context": {
+        "available": true,
+        "source_file": "research/reliability/v0.3.0.json",
+        "historical_repositories": 30,
+        "historical_occurrences": 23069,
+        "false_alerts_known": 118,
+        "false_alerts_resolved_default_strict": 104,
+        "false_alerts_resolved_default_strict_rate": {
+          "numerator": 104,
+          "denominator": 118,
+          "value": 0.881356
+        },
+        "false_alerts_resolved_with_plugin_context": 113,
+        "false_alerts_resolved_with_plugin_context_rate": {
+          "numerator": 113,
+          "denominator": 118,
+          "value": 0.957627
+        },
+        "residual_false_alerts": {
+          "count": 5,
+          "items": [
+            "git imerge diagram / continue / finish (3): third-party git-imerge external subcommand, close typo-like suggestion",
+            "npm hook ls (1): command removed in npm 11 (docs target older npm)",
+            "docker inspect bare (1): editorially ambiguous help-only example, real docker exits with usage"
+          ]
+        },
+        "blocking_precision_context_adjusted": {
+          "numerator": 5,
+          "denominator": 10,
+          "value": 0.5,
+          "note": "5 genuine defects / (5 genuine + 5 residual trade-off false alerts); blocking mode remains opt-in"
+        },
+        "known_genuine_defects": 5,
+        "genuine_defects_detected": 5
+      },
+      "metrics": {
+        "items": 95,
+        "structured_output_compliance": {
+          "numerator": 95,
+          "denominator": 95,
+          "value": 1.0
+        },
+        "classification_accuracy": {
+          "numerator": 91,
+          "denominator": 95,
+          "value": 0.957895
+        },
+        "strict_status_accuracy": {
+          "numerator": 91,
+          "denominator": 95,
+          "value": 0.957895
+        },
+        "false_alarm_rate": {
+          "numerator": 0,
+          "denominator": 59,
+          "value": 0.0
+        },
+        "invalid_flag_on_non_invalid_rate": {
+          "numerator": 4,
+          "denominator": 90,
+          "value": 0.044444
+        },
+        "false_clear_rate": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "abstention": {
+          "expected_abstention_recall": {
+            "numerator": 27,
+            "denominator": 31,
+            "value": 0.870968
+          },
+          "on_valid_items_rate": {
+            "numerator": 0,
+            "denominator": 59,
+            "value": 0.0
+          },
+          "overall_rate": {
+            "numerator": 27,
+            "denominator": 95,
+            "value": 0.284211
+          },
+          "expected_abstention_items": 31
+        },
+        "version_awareness": {
+          "available": false,
+          "reason": "no version-awareness items in this group",
+          "items": 0
+        },
+        "correction": {
+          "full_command": {
+            "available": false,
+            "reason": "no items in this group carry a verified full corrected command",
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "suggestion_token": {
+            "available": false,
+            "reason": "no items in this group carry only a verified suggestion token",
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "calibration": {
+          "available": false,
+          "reason": "participant does not emit numeric confidence",
+          "items_with_confidence": 0,
+          "items_total": 95,
+          "definition": "Brier score and 10-bin expected calibration error (ECE) over items with numeric confidence."
+        },
+        "confusion": {
+          "INVALID->INVALID": 5,
+          "UNSUPPORTED->UNSUPPORTED": 18,
+          "UNVERIFIED->INVALID": 4,
+          "UNVERIFIED->UNVERIFIED": 9,
+          "VALID->VALID": 59
+        },
+        "structured_output_error_counts": {},
+        "by_subset": {
+          "confirmed_defect": {
+            "items": 5,
+            "correct": 5,
+            "accuracy": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 5,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          },
+          "external_extension": {
+            "items": 9,
+            "correct": 9,
+            "accuracy": {
+              "numerator": 9,
+              "denominator": 9,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 0,
+              "UNVERIFIED": 9,
+              "UNSUPPORTED": 0
+            }
+          },
+          "residual_unverified": {
+            "items": 4,
+            "correct": 0,
+            "accuracy": {
+              "numerator": 0,
+              "denominator": 4,
+              "value": 0.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 4,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          },
+          "template_placeholder": {
+            "items": 18,
+            "correct": 18,
+            "accuracy": {
+              "numerator": 18,
+              "denominator": 18,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 0,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 18
+            }
+          },
+          "verified_valid": {
+            "items": 59,
+            "correct": 59,
+            "accuracy": {
+              "numerator": 59,
+              "denominator": 59,
+              "value": 1.0
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 59,
+              "value": 0.0
+            },
+            "predicted_counts": {
+              "VALID": 59,
+              "INVALID": 0,
+              "UNVERIFIED": 0,
+              "UNSUPPORTED": 0
+            }
+          }
+        }
+      },
+      "autopsy_supplement": {
+        "status": "evaluated",
+        "source": {
+          "source_path": "scripts/autopsy/cases.json",
+          "source_present": true,
+          "cases_present": 8,
+          "items_evaluated": 2,
+          "excluded_cases": 6,
+          "excluded": [
+            {
+              "slug": "docker-plugins-set-typo",
+              "command": "docker plugins set myplugin mymount.source=/bar",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "docker-image-missing-rm",
+              "command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "pnpm-prod-false-positive",
+              "command": "pnpm install --prod=false",
+              "reason": "case already tracked by independent_holdout or historical 30-repository study"
+            },
+            {
+              "slug": "git-remote-set-url-arity",
+              "command": "git remote set-url --push upstream DISABLE",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "pnpm-jest-shorthand",
+              "command": "pnpm jest",
+              "reason": "command already present in another evaluation group"
+            },
+            {
+              "slug": "git-imerge-external-subcommand",
+              "command": "git imerge diagram",
+              "reason": "command already present in another evaluation group"
+            }
+          ]
+        },
+        "reason": null,
+        "note": "Public historical_cases supplement; scored separately and never merged into historical_regressions headline metrics. Cases already tracked by independent_holdout or the historical 30-repository study are excluded to avoid double counting.",
+        "metrics": {
+          "items": 2,
+          "structured_output_compliance": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0
+          },
+          "classification_accuracy": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0
+          },
+          "strict_status_accuracy": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0
+          },
+          "false_alarm_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "invalid_flag_on_non_invalid_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_clear_rate": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "abstention": {
+            "expected_abstention_recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "on_valid_items_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "overall_rate": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "expected_abstention_items": 0
+          },
+          "version_awareness": {
+            "available": false,
+            "reason": "no version-awareness items in this group",
+            "items": 0
+          },
+          "correction": {
+            "full_command": {
+              "available": false,
+              "reason": "no items in this group carry a verified full corrected command",
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "suggestion_token": {
+              "available": false,
+              "reason": "no items in this group carry only a verified suggestion token",
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "calibration": {
+            "available": false,
+            "reason": "participant does not emit numeric confidence",
+            "items_with_confidence": 0,
+            "items_total": 2,
+            "definition": "Brier score and 10-bin expected calibration error (ECE) over items with numeric confidence."
+          },
+          "confusion": {
+            "INVALID->INVALID": 2
+          },
+          "structured_output_error_counts": {},
+          "by_subset": {
+            "autopsy_real_mistake": {
+              "items": 2,
+              "correct": 2,
+              "accuracy": {
+                "numerator": 2,
+                "denominator": 2,
+                "value": 1.0
+              },
+              "false_alarms_on_valid": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "predicted_counts": {
+                "VALID": 0,
+                "INVALID": 2,
+                "UNVERIFIED": 0,
+                "UNSUPPORTED": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "development": {
+      "status": "evaluated",
+      "synthetic": true,
+      "note": "Development items are for prompt/interface iteration; excluded from headline evaluation.",
+      "source": {
+        "source_file": "research/results/synthetic_mutations.jsonl",
+        "derived_file": "research/intelligence/datasets/development.jsonl",
+        "items": 26,
+        "status": "available",
+        "source_rows": 205,
+        "selected_indices": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144,
+          152,
+          160,
+          168,
+          176,
+          184,
+          192,
+          200
+        ],
+        "selection_rule": "every 8th row (0-based)",
+        "synthetic": true
+      },
+      "metrics": {
+        "items": 26,
+        "structured_output_compliance": {
+          "numerator": 26,
+          "denominator": 26,
+          "value": 1.0
+        },
+        "classification_accuracy": {
+          "numerator": 17,
+          "denominator": 26,
+          "value": 0.653846
+        },
+        "strict_status_accuracy": {
+          "numerator": 17,
+          "denominator": 26,
+          "value": 0.653846
+        },
+        "false_alarm_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invalid_flag_on_non_invalid_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_clear_rate": {
+          "numerator": 0,
+          "denominator": 26,
+          "value": 0.0
+        },
+        "abstention": {
+          "expected_abstention_recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "on_valid_items_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "overall_rate": {
+            "numerator": 9,
+            "denominator": 26,
+            "value": 0.346154
+          },
+          "expected_abstention_items": 0
+        },
+        "version_awareness": {
+          "available": false,
+          "reason": "no version-awareness items in this group",
+          "items": 0
+        },
+        "correction": {
+          "full_command": {
+            "available": true,
+            "numerator": 13,
+            "denominator": 26,
+            "value": 0.5,
+            "definition": "normalized corrected_command equals the verified full corrected command"
+          },
+          "suggestion_token": {
+            "available": false,
+            "reason": "no items in this group carry only a verified suggestion token",
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "calibration": {
+          "available": false,
+          "reason": "participant does not emit numeric confidence",
+          "items_with_confidence": 0,
+          "items_total": 26,
+          "definition": "Brier score and 10-bin expected calibration error (ECE) over items with numeric confidence."
+        },
+        "confusion": {
+          "INVALID->INVALID": 17,
+          "INVALID->UNVERIFIED": 9
+        },
+        "structured_output_error_counts": {},
+        "by_subset": {
+          "flag-adjacent-swap": {
+            "items": 13,
+            "correct": 11,
+            "accuracy": {
+              "numerator": 11,
+              "denominator": 13,
+              "value": 0.846154
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 11,
+              "UNVERIFIED": 2,
+              "UNSUPPORTED": 0
+            }
+          },
+          "subcommand-adjacent-swap": {
+            "items": 13,
+            "correct": 6,
+            "accuracy": {
+              "numerator": 6,
+              "denominator": 13,
+              "value": 0.461538
+            },
+            "false_alarms_on_valid": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "predicted_counts": {
+              "VALID": 0,
+              "INVALID": 6,
+              "UNVERIFIED": 7,
+              "UNSUPPORTED": 0
+            }
+          }
+        }
+      }
+    },
+    "independent_holdout": {
+      "recorded_aggregates": {
+        "available": true,
+        "versions": {
+          "v0.2.0": {
+            "source_file": "research/reliability/v0.2.0.json",
+            "sha256": "8983db9259061e44014095c0243f8f1b71371ae6390f009289f378322ce8befc",
+            "repositories": 36,
+            "files_scanned": 6786,
+            "occurrences": 28909,
+            "unique_commands": 21070,
+            "raw_counts": {
+              "VALID": 3330,
+              "INVALID": 22,
+              "UNVERIFIED": 14461,
+              "SKIPPED": 11096
+            },
+            "supported_cli": {
+              "occurrences": 4068,
+              "VALID": 3318,
+              "INVALID": 21,
+              "UNVERIFIED": 130,
+              "SKIPPED": 599
+            },
+            "invalid_review": {
+              "reviewed": 22,
+              "confirmed_defects": 0,
+              "false_alerts": 22,
+              "flagged_invalid_false_alarm_rate": {
+                "numerator": 22,
+                "denominator": 22,
+                "value": 1.0
+              },
+              "flagged_invalid_precision": {
+                "numerator": 0,
+                "denominator": 22,
+                "value": 0.0
+              },
+              "recorded_precision": 0.0,
+              "note": null
+            },
+            "valid_rate": {
+              "numerator": 3330,
+              "denominator": 28909,
+              "value": 0.115189
+            },
+            "abstention_unverified_rate": {
+              "numerator": 14461,
+              "denominator": 28909,
+              "value": 0.500225
+            },
+            "unsupported_skipped_rate": {
+              "numerator": 11096,
+              "denominator": 28909,
+              "value": 0.383825
+            }
+          },
+          "v0.3.0": {
+            "source_file": "research/reliability/v0.3.0.json",
+            "sha256": "d4010eff3daaf92400bd9ecfc6f154a78d263078a1266ac157c0449737c3dd02",
+            "repositories": 36,
+            "files_scanned": 6786,
+            "occurrences": 15114,
+            "unique_commands": 10716,
+            "raw_counts": {
+              "VALID": 3341,
+              "INVALID": 0,
+              "UNVERIFIED": 5844,
+              "SKIPPED": 5929
+            },
+            "supported_cli": {
+              "occurrences": 4056,
+              "VALID": 3339,
+              "INVALID": 0,
+              "UNVERIFIED": 126,
+              "SKIPPED": 591
+            },
+            "invalid_review": {
+              "reviewed": 0,
+              "confirmed_defects": 0,
+              "false_alerts": 0,
+              "flagged_invalid_false_alarm_rate": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "flagged_invalid_precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recorded_precision": null,
+              "note": "Zero INVALID findings on the rescan; precision of blocking findings is undefined (0/0) and no >=90% precision claim is made from zero events."
+            },
+            "valid_rate": {
+              "numerator": 3341,
+              "denominator": 15114,
+              "value": 0.221053
+            },
+            "abstention_unverified_rate": {
+              "numerator": 5844,
+              "denominator": 15114,
+              "value": 0.386661
+            },
+            "unsupported_skipped_rate": {
+              "numerator": 5929,
+              "denominator": 15114,
+              "value": 0.392285
+            },
+            "baseline_ledger_replay": {
+              "total": 22,
+              "changed_standalone_check": 21,
+              "transitions": {
+                "INVALID_to_VALID": 18,
+                "INVALID_to_UNVERIFIED": 3,
+                "INVALID_to_INVALID": 1
+              },
+              "not_extracted_in_rescan": 1,
+              "note": "The remaining standalone INVALID (M04-021) is an indented captured help line no longer extracted by the scanner."
+            },
+            "supported_coverage_change": {
+              "VALID": "+21",
+              "INVALID": "-21",
+              "UNVERIFIED": "-4",
+              "SKIPPED": "-8"
+            }
+          }
+        },
+        "sources": [
+          "research/reliability/v0.2.0.json",
+          "research/reliability/v0.3.0.json"
+        ],
+        "note": "Recorded aggregate results from public research/reliability version files; no per-item rescan performed."
+      },
+      "local_ledger_replay": {
+        "available": true,
+        "source_path": ".handoff/growth/mission-04/holdout_ledger.csv",
+        "source_present": true,
+        "source_rows": 22,
+        "ground_truth_note": "All 22 baseline INVALID ledger findings were manually reviewed as false alerts (verified_defect=no); 21 rows are command strings and 1 row (M04-021) is a captured help-output prose line not extracted by the v0.3.0 scanner.",
+        "items": 22,
+        "command_items": 21,
+        "non_command_items": 1,
+        "structured_output_compliance": {
+          "numerator": 22,
+          "denominator": 22,
+          "value": 1.0
+        },
+        "predicted_counts": {
+          "VALID": 18,
+          "INVALID": 1,
+          "UNVERIFIED": 3,
+          "UNSUPPORTED": 0,
+          "NONE": 0
+        },
+        "false_alarm_rate_all_ledger_rows": {
+          "numerator": 1,
+          "denominator": 22,
+          "value": 0.045455
+        },
+        "false_alarm_rate_command_items": {
+          "numerator": 0,
+          "denominator": 21,
+          "value": 0.0
+        },
+        "valid_rate_command_items": {
+          "numerator": 18,
+          "denominator": 21,
+          "value": 0.857143
+        },
+        "abstention_rate_command_items": {
+          "numerator": 3,
+          "denominator": 21,
+          "value": 0.142857
+        },
+        "matches_recorded_v0_3_0_ledger_transitions": true,
+        "recorded_v0_3_0_transitions": {
+          "INVALID_to_VALID": 18,
+          "INVALID_to_UNVERIFIED": 3,
+          "INVALID_to_INVALID": 1
+        },
+        "items_detail": [
+          {
+            "id": "M04-001",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-002",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-003",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-004",
+            "is_command": true,
+            "compliant": true,
+            "classification": "UNVERIFIED",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "UNVERIFIED"
+          },
+          {
+            "id": "M04-005",
+            "is_command": true,
+            "compliant": true,
+            "classification": "UNVERIFIED",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "UNVERIFIED"
+          },
+          {
+            "id": "M04-006",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-007",
+            "is_command": true,
+            "compliant": true,
+            "classification": "UNVERIFIED",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "UNVERIFIED"
+          },
+          {
+            "id": "M04-008",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-009",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-010",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-011",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-012",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-013",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-014",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-015",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-016",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-017",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-018",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-019",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-020",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          },
+          {
+            "id": "M04-021",
+            "is_command": false,
+            "compliant": true,
+            "classification": "INVALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "NOT_EXTRACTED_IN_RESCAN"
+          },
+          {
+            "id": "M04-022",
+            "is_command": true,
+            "compliant": true,
+            "classification": "VALID",
+            "confidence": null,
+            "ground_truth": "not_a_defect (verified_defect=no)",
+            "status_after_fix_recorded": "VALID"
+          }
+        ],
+        "local_only": true
+      },
+      "status": "available",
+      "note": "Independent holdout is reported only as recorded aggregates from public research/reliability files plus an optional local ledger replay when the gitignored ledger exists. No per-item rescan of the 36 repositories was performed by this harness."
+    }
+  },
+  "summary": {
+    "combined_evaluation": {
+      "excludes": [
+        "development",
+        "independent_holdout (aggregate holdout reported separately)"
+      ],
+      "groups_included": 3,
+      "items": 433,
+      "structured_output_compliance": {
+        "numerator": 433,
+        "denominator": 433,
+        "value": 1.0
+      },
+      "classification_accuracy": {
+        "numerator": 429,
+        "denominator": 433,
+        "value": 0.990762
+      },
+      "false_alarm_rate": {
+        "numerator": 0,
+        "denominator": 266,
+        "value": 0.0
+      },
+      "invalid_flag_on_non_invalid_rate": {
+        "numerator": 4,
+        "denominator": 339,
+        "value": 0.011799
+      },
+      "abstention": {
+        "expected_abstention_recall": {
+          "numerator": 69,
+          "denominator": 73,
+          "value": 0.945205
+        }
+      },
+      "version_awareness": {
+        "available": true,
+        "items": 18,
+        "correct": 18,
+        "accuracy": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      }
+    },
+    "holdout_recorded_available": true,
+    "holdout_local_ledger_replay_available": true
+  },
+  "disjointness": {
+    "groups_checked": [
+      "curated_benchmark",
+      "development",
+      "historical_cases",
+      "historical_regressions",
+      "holdout_ledger",
+      "public_challenge"
+    ],
+    "pairs": [
+      {
+        "a": "curated_benchmark",
+        "b": "development",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "curated_benchmark",
+        "b": "historical_cases",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "curated_benchmark",
+        "b": "historical_regressions",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "curated_benchmark",
+        "b": "holdout_ledger",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "curated_benchmark",
+        "b": "public_challenge",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "development",
+        "b": "historical_cases",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "development",
+        "b": "historical_regressions",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "development",
+        "b": "holdout_ledger",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "development",
+        "b": "public_challenge",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "historical_cases",
+        "b": "historical_regressions",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "historical_cases",
+        "b": "holdout_ledger",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "historical_cases",
+        "b": "public_challenge",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "historical_regressions",
+        "b": "holdout_ledger",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "historical_regressions",
+        "b": "public_challenge",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      },
+      {
+        "a": "holdout_ledger",
+        "b": "public_challenge",
+        "shared_ids": 0,
+        "shared_commands": 0,
+        "status": "disjoint"
+      }
+    ],
+    "any_overlap": false,
+    "counts": {
+      "curated_benchmark": {
+        "items": 247,
+        "unique_commands": 232
+      },
+      "development": {
+        "items": 26,
+        "unique_commands": 26
+      },
+      "historical_cases": {
+        "items": 2,
+        "unique_commands": 2
+      },
+      "historical_regressions": {
+        "items": 95,
+        "unique_commands": 88
+      },
+      "public_challenge": {
+        "items": 91,
+        "unique_commands": 81
+      },
+      "holdout_ledger": {
+        "items": 22,
+        "unique_commands": 22
+      }
+    },
+    "note": "Overlap is checked on namespaced item ids and normalized command strings. The independent holdout's public artifacts are aggregates only; the optional local ledger is checked when present."
+  },
+  "limitations": [
+    "No model API accounts or budget were authorized for this mission, so no AI models were evaluated and no leaderboard is published.",
+    "curated_benchmark is maintainer-authored; 100% agreement measures spec/validator consistency on curated cases, not accuracy on natural agent traffic.",
+    "development items are synthetic mutations derived from curated valid commands and are excluded from headline evaluation.",
+    "public_challenge is included only when scripts/challenge/questions.json exists; otherwise it is reported NOT_AVAILABLE.",
+    "historical_regressions reads a gitignored local evidence ledger when present; otherwise it is reported NOT_AVAILABLE (recorded aggregate context from research/reliability remains available).",
+    "independent_holdout uses recorded aggregates from public research/reliability files; the full 36-repository rescan is not reproduced by this harness.",
+    "CmdProof emits ordinal confidence labels (high/medium/low), not numeric probabilities, so calibration metrics are reported as not available for CmdProof."
+  ]
+}

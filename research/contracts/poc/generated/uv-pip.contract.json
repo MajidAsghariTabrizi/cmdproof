@@ -1,0 +1,3344 @@
+{
+  "contract_version": "cli-contract-poc-v0.1",
+  "status": "proof-of-concept",
+  "notice": "Experimental POC artifact from CmdProof Mission 07. This is not a proposed standard and carries no compatibility promise.",
+  "tool": {
+    "name": "uv",
+    "executable": "uv",
+    "aliases": [],
+    "description": "An extremely fast Python package and project manager",
+    "platforms": [
+      "cross-platform"
+    ],
+    "option_style": "posix",
+    "unknown_option_policy": "closed",
+    "unknown_subcommand_policy": "closed",
+    "plugin_capable": false
+  },
+  "release": {
+    "version": "0.14.0",
+    "version_range": ">=0.8,<1"
+  },
+  "scope": {
+    "kind": "subtree",
+    "path": [
+      "pip"
+    ]
+  },
+  "provenance": {
+    "source_type": "local-help-snapshot",
+    "references": [
+      "https://docs.astral.sh/uv/reference/cli/",
+      "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+    ],
+    "verified_version": "uv 0.14.0",
+    "verified_at": "2026-12-31",
+    "confidence": "high",
+    "adapter_version": "1",
+    "limitations": [
+      "Syntax-level POC export of the pinned CmdProof spec: it does not describe runtime semantics, side effects, permissions or security requirements.",
+      "Applies only to release.version_range (>=0.8,<1); behaviour outside that range is not covered.",
+      "Derived from captured --help output: hidden, undocumented or plugin-provided options may be absent unless pinned in the source spec.",
+      "Subtree export only: global options and sibling commands outside the selected path are not included.",
+      "Parser-mechanics flags (negatable, accepts_bool_literal, terminates_parsing, value_may_start_with_dash, pass_through_rest) are omitted from cli-contract-poc-v0.1."
+    ],
+    "snapshot": "specs/uv/help/_root.txt",
+    "notes": "Commands and options generated from `uv --help` and `uv <command> --help` output captured on the maintainer's machine. Hidden global flags/aliases (--preview, --preview-features, --no-installer-metadata, --constraint/--override/--build-constraint aliases, --no-editable, --pin-python, --upgrade-package) are curated from uv-cli's clap definitions at tag 0.14.0 (crates/uv-cli/src/lib.rs). Arguments after the COMMAND of `uv run` / `uv tool run` are passed through without validation."
+  },
+  "root": {
+    "name": "pip",
+    "description": "Manage Python packages with a pip-compatible interface",
+    "aliases": [],
+    "deprecated": false,
+    "options": [
+      {
+        "long": "--cert",
+        "aliases": [],
+        "takes_value": true,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "value_name": "FILE",
+        "description": "Path to a PEM-encoded CA certificate bundle"
+      },
+      {
+        "long": "--managed-python",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-managed-python",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      },
+      {
+        "long": "--no-python-downloads",
+        "aliases": [],
+        "takes_value": false,
+        "value_optional": false,
+        "repeatable": false,
+        "deprecated": false,
+        "description": ""
+      }
+    ],
+    "positionals": [],
+    "subcommands": {
+      "check": {
+        "name": "check",
+        "description": "Verify installed packages have compatible dependencies",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--python-version",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_VERSION",
+            "description": "The Python version against which packages should be checked"
+          },
+          {
+            "long": "--python-platform",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_PLATFORM",
+            "choices": [
+              "windows",
+              "linux",
+              "macos",
+              "x86_64-pc-windows-msvc",
+              "aarch64-pc-windows-msvc",
+              "i686-pc-windows-msvc",
+              "x86_64-unknown-linux-gnu",
+              "aarch64-apple-darwin",
+              "x86_64-apple-darwin",
+              "aarch64-unknown-linux-gnu",
+              "aarch64-unknown-linux-musl",
+              "x86_64-unknown-linux-musl",
+              "riscv64-unknown-linux",
+              "x86_64-manylinux2014",
+              "x86_64-manylinux_2_17",
+              "x86_64-manylinux_2_28",
+              "x86_64-manylinux_2_31",
+              "x86_64-manylinux_2_32",
+              "x86_64-manylinux_2_33",
+              "x86_64-manylinux_2_34",
+              "x86_64-manylinux_2_35",
+              "x86_64-manylinux_2_36",
+              "x86_64-manylinux_2_37",
+              "x86_64-manylinux_2_38",
+              "x86_64-manylinux_2_39",
+              "x86_64-manylinux_2_40",
+              "aarch64-manylinux2014",
+              "aarch64-manylinux_2_17",
+              "aarch64-manylinux_2_28",
+              "aarch64-manylinux_2_31",
+              "aarch64-manylinux_2_32",
+              "aarch64-manylinux_2_33",
+              "aarch64-manylinux_2_34",
+              "aarch64-manylinux_2_35",
+              "aarch64-manylinux_2_36",
+              "aarch64-manylinux_2_37",
+              "aarch64-manylinux_2_38",
+              "aarch64-manylinux_2_39",
+              "aarch64-manylinux_2_40",
+              "aarch64-linux-android",
+              "x86_64-linux-android",
+              "wasm32-pyodide2024",
+              "wasm32-pyodide2025",
+              "wasm32-pyemscripten_2026_0",
+              "arm64-apple-ios",
+              "arm64-apple-ios-simulator",
+              "x86_64-apple-ios-simulator"
+            ],
+            "description": "The platform for which packages should be checked [possible values: windows, linux, macos, x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, i686-pc-windows-msvc, x86_64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin, aarch64-unknown-linux-gnu, aarch64-unknown-linux-musl, x86_64-unknown"
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter for which packages should be checked. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "compile": {
+        "name": "compile",
+        "description": "Compile a `requirements.in` file to a `requirements.txt` or `pylock.toml` file",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--constraints",
+            "short": "-c",
+            "aliases": [
+              "--constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONSTRAINTS",
+            "description": "Constrain versions using the given requirements files [env: `UV_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--overrides",
+            "aliases": [
+              "--override"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "OVERRIDES",
+            "description": "Override versions using the given requirements files [env: `UV_OVERRIDE`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--excludes",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDES",
+            "description": "Exclude packages from resolution using the given requirements files [env: `UV_EXCLUDE`=]"
+          },
+          {
+            "long": "--build-constraints",
+            "short": "-b",
+            "aliases": [
+              "--build-constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "BUILD_CONSTRAINTS",
+            "description": "Constrain build dependencies using the given requirements files when building source distributions [env: `UV_BUILD_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--require-build-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--extra",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXTRA",
+            "description": "Include optional dependencies from the specified extra name; may be provided more than once"
+          },
+          {
+            "long": "--all-extras",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--group",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "GROUP",
+            "description": "Install the specified dependency group from a `pyproject.toml`"
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--no-deps",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "the resulting requirements file"
+          },
+          {
+            "long": "--output-file",
+            "short": "-o",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "OUTPUT_FILE",
+            "description": "Write the compiled requirements to the given `requirements.txt` or `pylock.toml` file"
+          },
+          {
+            "long": "--format",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FORMAT",
+            "choices": [
+              "requirements.txt",
+              "pylock.toml"
+            ],
+            "description": "The format in which the resolution should be output [possible values: requirements.txt, pylock.toml]"
+          },
+          {
+            "long": "--no-strip-extras",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-strip-markers",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-annotate",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-header",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--annotation-style",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "ANNOTATION_STYLE",
+            "choices": [
+              "line",
+              "split"
+            ],
+            "description": "The style of the annotation comments included in the output file, used to indicate the source of each package [possible values: line, split]"
+          },
+          {
+            "long": "--custom-compile-command",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CUSTOM_COMPILE_COMMAND",
+            "description": "The header comment to include at the top of the output file generated by `uv pip compile` [env: UV_CUSTOM_COMPILE_COMMAND=]"
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--generate-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-build",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_BINARY",
+            "description": "Don't install pre-built wheels"
+          },
+          {
+            "long": "--only-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "ONLY_BINARY",
+            "description": "Only use pre-built wheels; don't build source distributions"
+          },
+          {
+            "long": "--python-platform",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_PLATFORM",
+            "choices": [
+              "windows",
+              "linux",
+              "macos",
+              "x86_64-pc-windows-msvc",
+              "aarch64-pc-windows-msvc",
+              "i686-pc-windows-msvc",
+              "x86_64-unknown-linux-gnu",
+              "aarch64-apple-darwin",
+              "x86_64-apple-darwin",
+              "aarch64-unknown-linux-gnu",
+              "aarch64-unknown-linux-musl",
+              "x86_64-unknown-linux-musl",
+              "riscv64-unknown-linux",
+              "x86_64-manylinux2014",
+              "x86_64-manylinux_2_17",
+              "x86_64-manylinux_2_28",
+              "x86_64-manylinux_2_31",
+              "x86_64-manylinux_2_32",
+              "x86_64-manylinux_2_33",
+              "x86_64-manylinux_2_34",
+              "x86_64-manylinux_2_35",
+              "x86_64-manylinux_2_36",
+              "x86_64-manylinux_2_37",
+              "x86_64-manylinux_2_38",
+              "x86_64-manylinux_2_39",
+              "x86_64-manylinux_2_40",
+              "aarch64-manylinux2014",
+              "aarch64-manylinux_2_17",
+              "aarch64-manylinux_2_28",
+              "aarch64-manylinux_2_31",
+              "aarch64-manylinux_2_32",
+              "aarch64-manylinux_2_33",
+              "aarch64-manylinux_2_34",
+              "aarch64-manylinux_2_35",
+              "aarch64-manylinux_2_36",
+              "aarch64-manylinux_2_37",
+              "aarch64-manylinux_2_38",
+              "aarch64-manylinux_2_39",
+              "aarch64-manylinux_2_40",
+              "aarch64-linux-android",
+              "x86_64-linux-android",
+              "wasm32-pyodide2024",
+              "wasm32-pyodide2025",
+              "wasm32-pyemscripten_2026_0",
+              "arm64-apple-ios",
+              "arm64-apple-ios-simulator",
+              "x86_64-apple-ios-simulator"
+            ],
+            "description": "The platform for which requirements should be resolved [possible values: windows, linux, macos, x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, i686-pc-windows-msvc, x86_64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin, aarch64-unknown-linux-gnu, aarch64-unknown-linux-musl, x86_64-un"
+          },
+          {
+            "long": "--universal",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "compatible with all operating systems, architectures, and Python implementations"
+          },
+          {
+            "long": "--no-emit-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_EMIT_PACKAGE",
+            "description": "Specify a package to omit from the output resolution. Its dependencies will still be included in the resolution. Equivalent to pip-compile's `--unsafe-package` option"
+          },
+          {
+            "long": "--emit-index-url",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--emit-find-links",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--emit-build-options",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--emit-index-annotation",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "https://pypi.org/simple`)"
+          },
+          {
+            "long": "--torch-backend",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TORCH_BACKEND",
+            "choices": [
+              "auto",
+              "cpu",
+              "cu132",
+              "cu130",
+              "cu129",
+              "cu128",
+              "cu126",
+              "cu125",
+              "cu124",
+              "cu123",
+              "cu122",
+              "cu121",
+              "cu120",
+              "cu118",
+              "cu117",
+              "cu116",
+              "cu115",
+              "cu114",
+              "cu113",
+              "cu112",
+              "cu111",
+              "cu110",
+              "cu102",
+              "cu101",
+              "cu100",
+              "cu92",
+              "cu91",
+              "cu90",
+              "cu80",
+              "rocm7.2",
+              "rocm7.1",
+              "rocm7.0",
+              "rocm6.4",
+              "rocm6.3",
+              "rocm6.2.4",
+              "rocm6.2",
+              "rocm6.1",
+              "rocm6.0",
+              "rocm5.7",
+              "rocm5.6",
+              "rocm5.5",
+              "rocm5.4.2",
+              "rocm5.4",
+              "rocm5.3",
+              "rocm5.2",
+              "rocm5.1.1",
+              "rocm4.2",
+              "rocm4.1",
+              "rocm4.0.1",
+              "xpu"
+            ],
+            "description": "The backend to use when fetching packages in the PyTorch ecosystem (e.g., `cpu`, `cu126`, or `auto`) [env: UV_TORCH_BACKEND=] [possible values: auto, cpu, cu132, cu130, cu129, cu128, cu126, cu125, cu124, cu123, cu122, cu121, cu120, cu118, cu117, cu116, cu115, cu114, cu113, cu112, cu111, cu110, cu102"
+          },
+          {
+            "long": "--index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX",
+            "description": "The indexes to use when resolving dependencies, in addition to the default index [env: UV_INDEX]"
+          },
+          {
+            "long": "--default-index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEFAULT_INDEX",
+            "description": "The default package index (by default: <https://pypi.org/simple>) [env: UV_DEFAULT_INDEX]"
+          },
+          {
+            "long": "--index-url",
+            "short": "-i",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--default-index` instead)",
+            "description": "(Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>) [env: UV_INDEX_URL]"
+          },
+          {
+            "long": "--extra-index-url",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "EXTRA_INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--index` instead)",
+            "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url` [env: UV_EXTRA_INDEX_URL]"
+          },
+          {
+            "long": "--find-links",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FIND_LINKS",
+            "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes [env: UV_FIND_LINKS]"
+          },
+          {
+            "long": "--no-index",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "`--find-links`"
+          },
+          {
+            "long": "--index-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX_STRATEGY",
+            "choices": [
+              "first-index",
+              "unsafe-first-match",
+              "unsafe-best-match"
+            ],
+            "description": "The strategy to use when resolving against multiple index URLs [env: UV_INDEX_STRATEGY=] [possible values: first-index, unsafe-first-match, unsafe-best-match]"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for index URLs [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--upgrade",
+            "short": "-U",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--upgrade-package",
+            "short": "-P",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "UPGRADE_PACKAGE",
+            "description": "Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies `--refresh-package`"
+          },
+          {
+            "long": "--resolution",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "RESOLUTION",
+            "choices": [
+              "highest",
+              "lowest",
+              "lowest-direct"
+            ],
+            "description": "The strategy to use when selecting between the different compatible versions for a given package requirement [env: UV_RESOLUTION=] [possible values: highest, lowest, lowest-direct]"
+          },
+          {
+            "long": "--prerelease",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PRERELEASE",
+            "choices": [
+              "disallow",
+              "allow",
+              "if-necessary",
+              "explicit",
+              "if-necessary-or-explicit"
+            ],
+            "description": "The strategy to use when considering pre-release versions [env: UV_PRERELEASE=] [possible values: disallow, allow, if-necessary, explicit, if-necessary-or-explicit]"
+          },
+          {
+            "long": "--prerelease-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PRERELEASE_PACKAGE",
+            "description": "The strategy to use when considering pre-release versions for a specific package"
+          },
+          {
+            "long": "--fork-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FORK_STRATEGY",
+            "choices": [
+              "fewest",
+              "requires-python"
+            ],
+            "description": "The strategy to use when selecting multiple versions of a given package across Python versions and platforms [env: UV_FORK_STRATEGY=] [possible values: fewest, requires-python]"
+          },
+          {
+            "long": "--exclude-newer",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER",
+            "description": "Limit candidate packages to those that were uploaded prior to the given date [env: UV_EXCLUDE_NEWER=]"
+          },
+          {
+            "long": "--exclude-newer-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER_PACKAGE",
+            "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date"
+          },
+          {
+            "long": "--no-sources",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "standards-compliant, publishable package metadata, as opposed to using any workspace, Git, URL, or local path sources [env: UV_NO_SOURCES=]"
+          },
+          {
+            "long": "--no-sources-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_SOURCES_PACKAGE",
+            "description": "Don't use sources from the `tool.uv.sources` table for the specified packages [env: `UV_NO_SOURCES_PACKAGE`=]"
+          },
+          {
+            "long": "--config-setting",
+            "short": "-C",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTING",
+            "description": "Settings to pass to the PEP 517 build backend, specified as `KEY=VALUE` pairs"
+          },
+          {
+            "long": "--config-settings-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTINGS_PACKAGE",
+            "description": "Settings to pass to the PEP 517 build backend for a specific package, specified as `PACKAGE:KEY=VALUE` pairs"
+          },
+          {
+            "long": "--no-build-isolation",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Disable isolation when building source distributions [env: UV_NO_BUILD_ISOLATION=]"
+          },
+          {
+            "long": "--no-build-isolation-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_BUILD_ISOLATION_PACKAGE",
+            "description": "Disable isolation when building source distributions for a specific package"
+          },
+          {
+            "long": "--link-mode",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "LINK_MODE",
+            "choices": [
+              "clone",
+              "copy",
+              "hardlink",
+              "symlink"
+            ],
+            "description": "The method to use when installing packages from the global cache [env: UV_LINK_MODE=] [possible values: clone, copy, hardlink, symlink]"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter to use during resolution."
+          },
+          {
+            "long": "--python-version",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_VERSION",
+            "description": "The Python version to use for resolution"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--pre",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Include pre-release and development versions (hidden alias of --prerelease)",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "freeze": {
+        "name": "freeze",
+        "description": "List, in requirements format, packages installed in an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--exclude-editable",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--exclude",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE",
+            "description": "Exclude the specified package(s) from the output"
+          },
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--path",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PATHS",
+            "description": "Restrict to the specified installation path for listing packages (can be used multiple times)"
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "List packages from the specified `--target` directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "List packages from the specified `--prefix` directory"
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter for which packages should be listed. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "install": {
+        "name": "install",
+        "description": "Install packages into an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--requirements",
+            "short": "-r",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "REQUIREMENTS",
+            "description": "Install the packages listed in the given files"
+          },
+          {
+            "long": "--editable",
+            "short": "-e",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EDITABLE",
+            "description": "Install the editable package based on the provided local file path"
+          },
+          {
+            "long": "--no-editable",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-editable-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_EDITABLE_PACKAGE",
+            "description": "Install the specified editable packages as non-editable"
+          },
+          {
+            "long": "--constraints",
+            "short": "-c",
+            "aliases": [
+              "--constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONSTRAINTS",
+            "description": "Constrain versions using the given requirements files [env: `UV_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--overrides",
+            "aliases": [
+              "--override"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "OVERRIDES",
+            "description": "Override versions using the given requirements files [env: `UV_OVERRIDE`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--excludes",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDES",
+            "description": "Exclude packages from resolution using the given requirements files [env: `UV_EXCLUDE`=]"
+          },
+          {
+            "long": "--build-constraints",
+            "short": "-b",
+            "aliases": [
+              "--build-constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "BUILD_CONSTRAINTS",
+            "description": "Constrain build dependencies using the given requirements files when building source distributions [env: `UV_BUILD_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--extra",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXTRA",
+            "description": "Include optional dependencies from the specified extra name; may be provided more than once"
+          },
+          {
+            "long": "--all-extras",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--group",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "GROUP",
+            "description": "Install the specified dependency group from a `pylock.toml` or `pyproject.toml`"
+          },
+          {
+            "long": "--no-deps",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "in the requirements files"
+          },
+          {
+            "long": "--require-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-verify-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--require-build-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "Install packages into the specified directory, rather than into the virtual or system Python environment. The packages will be installed at the top-level of the directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "Install packages into `lib`, `bin`, and other top-level folders under the specified directory, as if a virtual environment were present at that location"
+          },
+          {
+            "long": "--no-build",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_BINARY",
+            "description": "Don't install pre-built wheels"
+          },
+          {
+            "long": "--only-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "ONLY_BINARY",
+            "description": "Only use pre-built wheels; don't build source distributions"
+          },
+          {
+            "long": "--python-version",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_VERSION",
+            "description": "The minimum Python version that should be supported by the requirements (e.g., `3.7` or `3.7.9`)"
+          },
+          {
+            "long": "--python-platform",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_PLATFORM",
+            "choices": [
+              "windows",
+              "linux",
+              "macos",
+              "x86_64-pc-windows-msvc",
+              "aarch64-pc-windows-msvc",
+              "i686-pc-windows-msvc",
+              "x86_64-unknown-linux-gnu",
+              "aarch64-apple-darwin",
+              "x86_64-apple-darwin",
+              "aarch64-unknown-linux-gnu",
+              "aarch64-unknown-linux-musl",
+              "x86_64-unknown-linux-musl",
+              "riscv64-unknown-linux",
+              "x86_64-manylinux2014",
+              "x86_64-manylinux_2_17",
+              "x86_64-manylinux_2_28",
+              "x86_64-manylinux_2_31",
+              "x86_64-manylinux_2_32",
+              "x86_64-manylinux_2_33",
+              "x86_64-manylinux_2_34",
+              "x86_64-manylinux_2_35",
+              "x86_64-manylinux_2_36",
+              "x86_64-manylinux_2_37",
+              "x86_64-manylinux_2_38",
+              "x86_64-manylinux_2_39",
+              "x86_64-manylinux_2_40",
+              "aarch64-manylinux2014",
+              "aarch64-manylinux_2_17",
+              "aarch64-manylinux_2_28",
+              "aarch64-manylinux_2_31",
+              "aarch64-manylinux_2_32",
+              "aarch64-manylinux_2_33",
+              "aarch64-manylinux_2_34",
+              "aarch64-manylinux_2_35",
+              "aarch64-manylinux_2_36",
+              "aarch64-manylinux_2_37",
+              "aarch64-manylinux_2_38",
+              "aarch64-manylinux_2_39",
+              "aarch64-manylinux_2_40",
+              "aarch64-linux-android",
+              "x86_64-linux-android",
+              "wasm32-pyodide2024",
+              "wasm32-pyodide2025",
+              "wasm32-pyemscripten_2026_0",
+              "arm64-apple-ios",
+              "arm64-apple-ios-simulator",
+              "x86_64-apple-ios-simulator"
+            ],
+            "description": "The platform for which requirements should be installed [possible values: windows, linux, macos, x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, i686-pc-windows-msvc, x86_64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin, aarch64-unknown-linux-gnu, aarch64-unknown-linux-musl, x86_64-u"
+          },
+          {
+            "long": "--exact",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "dependencies or other issues"
+          },
+          {
+            "long": "--dry-run",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "plan"
+          },
+          {
+            "long": "--check",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--output-format",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "OUTPUT_FORMAT",
+            "choices": [
+              "text",
+              "json"
+            ],
+            "description": "Select the output format [default: text] [possible values: text, json]"
+          },
+          {
+            "long": "--torch-backend",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TORCH_BACKEND",
+            "choices": [
+              "auto",
+              "cpu",
+              "cu132",
+              "cu130",
+              "cu129",
+              "cu128",
+              "cu126",
+              "cu125",
+              "cu124",
+              "cu123",
+              "cu122",
+              "cu121",
+              "cu120",
+              "cu118",
+              "cu117",
+              "cu116",
+              "cu115",
+              "cu114",
+              "cu113",
+              "cu112",
+              "cu111",
+              "cu110",
+              "cu102",
+              "cu101",
+              "cu100",
+              "cu92",
+              "cu91",
+              "cu90",
+              "cu80",
+              "rocm7.2",
+              "rocm7.1",
+              "rocm7.0",
+              "rocm6.4",
+              "rocm6.3",
+              "rocm6.2.4",
+              "rocm6.2",
+              "rocm6.1",
+              "rocm6.0",
+              "rocm5.7",
+              "rocm5.6",
+              "rocm5.5",
+              "rocm5.4.2",
+              "rocm5.4",
+              "rocm5.3",
+              "rocm5.2",
+              "rocm5.1.1",
+              "rocm4.2",
+              "rocm4.1",
+              "rocm4.0.1",
+              "xpu"
+            ],
+            "description": "The backend to use when fetching packages in the PyTorch ecosystem (e.g., `cpu`, `cu126`, or `auto`) [env: UV_TORCH_BACKEND=] [possible values: auto, cpu, cu132, cu130, cu129, cu128, cu126, cu125, cu124, cu123, cu122, cu121, cu120, cu118, cu117, cu116, cu115, cu114, cu113, cu112, cu111, cu110, cu102"
+          },
+          {
+            "long": "--user",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX",
+            "description": "The indexes to use when resolving dependencies, in addition to the default index [env: UV_INDEX]"
+          },
+          {
+            "long": "--default-index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEFAULT_INDEX",
+            "description": "The default package index (by default: <https://pypi.org/simple>) [env: UV_DEFAULT_INDEX]"
+          },
+          {
+            "long": "--index-url",
+            "short": "-i",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--default-index` instead)",
+            "description": "(Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>) [env: UV_INDEX_URL]"
+          },
+          {
+            "long": "--extra-index-url",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "EXTRA_INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--index` instead)",
+            "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url` [env: UV_EXTRA_INDEX_URL]"
+          },
+          {
+            "long": "--find-links",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FIND_LINKS",
+            "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes [env: UV_FIND_LINKS]"
+          },
+          {
+            "long": "--no-index",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "`--find-links`"
+          },
+          {
+            "long": "--index-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX_STRATEGY",
+            "choices": [
+              "first-index",
+              "unsafe-first-match",
+              "unsafe-best-match"
+            ],
+            "description": "The strategy to use when resolving against multiple index URLs [env: UV_INDEX_STRATEGY=] [possible values: first-index, unsafe-first-match, unsafe-best-match]"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for index URLs [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--upgrade",
+            "short": "-U",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--upgrade-package",
+            "short": "-P",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "UPGRADE_PACKAGE",
+            "description": "Allow upgrades for a specific package, ignoring pinned versions in any existing output file. Implies `--refresh-package`"
+          },
+          {
+            "long": "--resolution",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "RESOLUTION",
+            "choices": [
+              "highest",
+              "lowest",
+              "lowest-direct"
+            ],
+            "description": "The strategy to use when selecting between the different compatible versions for a given package requirement [env: UV_RESOLUTION=] [possible values: highest, lowest, lowest-direct]"
+          },
+          {
+            "long": "--prerelease",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PRERELEASE",
+            "choices": [
+              "disallow",
+              "allow",
+              "if-necessary",
+              "explicit",
+              "if-necessary-or-explicit"
+            ],
+            "description": "The strategy to use when considering pre-release versions [env: UV_PRERELEASE=] [possible values: disallow, allow, if-necessary, explicit, if-necessary-or-explicit]"
+          },
+          {
+            "long": "--prerelease-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PRERELEASE_PACKAGE",
+            "description": "The strategy to use when considering pre-release versions for a specific package"
+          },
+          {
+            "long": "--fork-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FORK_STRATEGY",
+            "choices": [
+              "fewest",
+              "requires-python"
+            ],
+            "description": "The strategy to use when selecting multiple versions of a given package across Python versions and platforms [env: UV_FORK_STRATEGY=] [possible values: fewest, requires-python]"
+          },
+          {
+            "long": "--exclude-newer",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER",
+            "description": "Limit candidate packages to those that were uploaded prior to the given date [env: UV_EXCLUDE_NEWER=]"
+          },
+          {
+            "long": "--exclude-newer-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER_PACKAGE",
+            "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date"
+          },
+          {
+            "long": "--no-sources",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "standards-compliant, publishable package metadata, as opposed to using any workspace, Git, URL, or local path sources [env: UV_NO_SOURCES=]"
+          },
+          {
+            "long": "--no-sources-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_SOURCES_PACKAGE",
+            "description": "Don't use sources from the `tool.uv.sources` table for the specified packages [env: `UV_NO_SOURCES_PACKAGE`=]"
+          },
+          {
+            "long": "--reinstall",
+            "aliases": [
+              "--force-reinstall"
+            ],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--reinstall-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "REINSTALL_PACKAGE",
+            "description": "Reinstall a specific package, regardless of whether it's already installed. Implies `--refresh-package`"
+          },
+          {
+            "long": "--link-mode",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "LINK_MODE",
+            "choices": [
+              "clone",
+              "copy",
+              "hardlink",
+              "symlink"
+            ],
+            "description": "The method to use when installing packages from the global cache [env: UV_LINK_MODE=] [possible values: clone, copy, hardlink, symlink]"
+          },
+          {
+            "long": "--compile-bytecode",
+            "aliases": [
+              "--compile"
+            ],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--config-setting",
+            "short": "-C",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTING",
+            "description": "Settings to pass to the PEP 517 build backend, specified as `KEY=VALUE` pairs"
+          },
+          {
+            "long": "--config-settings-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTINGS_PACKAGE",
+            "description": "Settings to pass to the PEP 517 build backend for a specific package, specified as `PACKAGE:KEY=VALUE` pairs"
+          },
+          {
+            "long": "--no-build-isolation",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Disable isolation when building source distributions [env: UV_NO_BUILD_ISOLATION=]"
+          },
+          {
+            "long": "--no-build-isolation-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_BUILD_ISOLATION_PACKAGE",
+            "description": "Disable isolation when building source distributions for a specific package"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter into which packages should be installed. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--pre",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Include pre-release and development versions (hidden alias of --prerelease)",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "list": {
+        "name": "list",
+        "description": "List, in tabular format, packages installed in an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--editable",
+            "short": "-e",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--exclude-editable",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--exclude",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE",
+            "description": "Exclude the specified package(s) from the output"
+          },
+          {
+            "long": "--format",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FORMAT",
+            "choices": [
+              "columns",
+              "freeze",
+              "json"
+            ],
+            "description": "Select the output format [default: columns] [possible values: columns, freeze, json]"
+          },
+          {
+            "long": "--outdated",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "List packages from the specified `--target` directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "List packages from the specified `--prefix` directory"
+          },
+          {
+            "long": "--index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX",
+            "description": "The indexes to use when resolving dependencies, in addition to the default index [env: UV_INDEX]"
+          },
+          {
+            "long": "--default-index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEFAULT_INDEX",
+            "description": "The default package index (by default: <https://pypi.org/simple>) [env: UV_DEFAULT_INDEX]"
+          },
+          {
+            "long": "--index-url",
+            "short": "-i",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--default-index` instead)",
+            "description": "(Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>) [env: UV_INDEX_URL]"
+          },
+          {
+            "long": "--extra-index-url",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "EXTRA_INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--index` instead)",
+            "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url` [env: UV_EXTRA_INDEX_URL]"
+          },
+          {
+            "long": "--find-links",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FIND_LINKS",
+            "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes [env: UV_FIND_LINKS]"
+          },
+          {
+            "long": "--no-index",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "`--find-links`"
+          },
+          {
+            "long": "--index-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX_STRATEGY",
+            "choices": [
+              "first-index",
+              "unsafe-first-match",
+              "unsafe-best-match"
+            ],
+            "description": "The strategy to use when resolving against multiple index URLs [env: UV_INDEX_STRATEGY=] [possible values: first-index, unsafe-first-match, unsafe-best-match]"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for index URLs [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--exclude-newer",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER",
+            "description": "Limit candidate packages to those that were uploaded prior to the given date [env: UV_EXCLUDE_NEWER=]"
+          },
+          {
+            "long": "--exclude-newer-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER_PACKAGE",
+            "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter for which packages should be listed. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "show": {
+        "name": "show",
+        "description": "Show information about one or more installed packages",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--files",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "Show a package from the specified `--target` directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "Show a package from the specified `--prefix` directory"
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter to find the package in. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "sync": {
+        "name": "sync",
+        "description": "Sync an environment with a `requirements.txt` or `pylock.toml` file",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--constraints",
+            "short": "-c",
+            "aliases": [
+              "--constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONSTRAINTS",
+            "description": "Constrain versions using the given requirements files [env: `UV_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--build-constraints",
+            "short": "-b",
+            "aliases": [
+              "--build-constraint"
+            ],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "BUILD_CONSTRAINTS",
+            "description": "Constrain build dependencies using the given requirements files when building source distributions [env: `UV_BUILD_CONSTRAINT`=]",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--extra",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXTRA",
+            "description": "Include optional dependencies from the specified extra name; may be provided more than once"
+          },
+          {
+            "long": "--all-extras",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--group",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "GROUP",
+            "description": "Install the specified dependency group from a `pylock.toml` or `pyproject.toml`"
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--require-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-verify-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--require-build-hashes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "Install packages into the specified directory, rather than into the virtual or system Python environment. The packages will be installed at the top-level of the directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "Install packages into `lib`, `bin`, and other top-level folders under the specified directory, as if a virtual environment were present at that location"
+          },
+          {
+            "long": "--no-build",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_BINARY",
+            "description": "Don't install pre-built wheels"
+          },
+          {
+            "long": "--only-binary",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "ONLY_BINARY",
+            "description": "Only use pre-built wheels; don't build source distributions"
+          },
+          {
+            "long": "--allow-empty-requirements",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-allow-empty-requirements",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--python-version",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_VERSION",
+            "description": "The minimum Python version that should be supported by the requirements (e.g., `3.7` or `3.7.9`)"
+          },
+          {
+            "long": "--python-platform",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON_PLATFORM",
+            "choices": [
+              "windows",
+              "linux",
+              "macos",
+              "x86_64-pc-windows-msvc",
+              "aarch64-pc-windows-msvc",
+              "i686-pc-windows-msvc",
+              "x86_64-unknown-linux-gnu",
+              "aarch64-apple-darwin",
+              "x86_64-apple-darwin",
+              "aarch64-unknown-linux-gnu",
+              "aarch64-unknown-linux-musl",
+              "x86_64-unknown-linux-musl",
+              "riscv64-unknown-linux",
+              "x86_64-manylinux2014",
+              "x86_64-manylinux_2_17",
+              "x86_64-manylinux_2_28",
+              "x86_64-manylinux_2_31",
+              "x86_64-manylinux_2_32",
+              "x86_64-manylinux_2_33",
+              "x86_64-manylinux_2_34",
+              "x86_64-manylinux_2_35",
+              "x86_64-manylinux_2_36",
+              "x86_64-manylinux_2_37",
+              "x86_64-manylinux_2_38",
+              "x86_64-manylinux_2_39",
+              "x86_64-manylinux_2_40",
+              "aarch64-manylinux2014",
+              "aarch64-manylinux_2_17",
+              "aarch64-manylinux_2_28",
+              "aarch64-manylinux_2_31",
+              "aarch64-manylinux_2_32",
+              "aarch64-manylinux_2_33",
+              "aarch64-manylinux_2_34",
+              "aarch64-manylinux_2_35",
+              "aarch64-manylinux_2_36",
+              "aarch64-manylinux_2_37",
+              "aarch64-manylinux_2_38",
+              "aarch64-manylinux_2_39",
+              "aarch64-manylinux_2_40",
+              "aarch64-linux-android",
+              "x86_64-linux-android",
+              "wasm32-pyodide2024",
+              "wasm32-pyodide2025",
+              "wasm32-pyemscripten_2026_0",
+              "arm64-apple-ios",
+              "arm64-apple-ios-simulator",
+              "x86_64-apple-ios-simulator"
+            ],
+            "description": "The platform for which requirements should be installed [possible values: windows, linux, macos, x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, i686-pc-windows-msvc, x86_64-unknown-linux-gnu, aarch64-apple-darwin, x86_64-apple-darwin, aarch64-unknown-linux-gnu, aarch64-unknown-linux-musl, x86_64-u"
+          },
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "or other issues"
+          },
+          {
+            "long": "--dry-run",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "plan"
+          },
+          {
+            "long": "--check",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--output-format",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "OUTPUT_FORMAT",
+            "choices": [
+              "text",
+              "json"
+            ],
+            "description": "Select the output format [default: text] [possible values: text, json]"
+          },
+          {
+            "long": "--torch-backend",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TORCH_BACKEND",
+            "choices": [
+              "auto",
+              "cpu",
+              "cu132",
+              "cu130",
+              "cu129",
+              "cu128",
+              "cu126",
+              "cu125",
+              "cu124",
+              "cu123",
+              "cu122",
+              "cu121",
+              "cu120",
+              "cu118",
+              "cu117",
+              "cu116",
+              "cu115",
+              "cu114",
+              "cu113",
+              "cu112",
+              "cu111",
+              "cu110",
+              "cu102",
+              "cu101",
+              "cu100",
+              "cu92",
+              "cu91",
+              "cu90",
+              "cu80",
+              "rocm7.2",
+              "rocm7.1",
+              "rocm7.0",
+              "rocm6.4",
+              "rocm6.3",
+              "rocm6.2.4",
+              "rocm6.2",
+              "rocm6.1",
+              "rocm6.0",
+              "rocm5.7",
+              "rocm5.6",
+              "rocm5.5",
+              "rocm5.4.2",
+              "rocm5.4",
+              "rocm5.3",
+              "rocm5.2",
+              "rocm5.1.1",
+              "rocm4.2",
+              "rocm4.1",
+              "rocm4.0.1",
+              "xpu"
+            ],
+            "description": "The backend to use when fetching packages in the PyTorch ecosystem (e.g., `cpu`, `cu126`, or `auto`) [env: UV_TORCH_BACKEND=] [possible values: auto, cpu, cu132, cu130, cu129, cu128, cu126, cu125, cu124, cu123, cu122, cu121, cu120, cu118, cu117, cu116, cu115, cu114, cu113, cu112, cu111, cu110, cu102"
+          },
+          {
+            "long": "--index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX",
+            "description": "The indexes to use when resolving dependencies, in addition to the default index [env: UV_INDEX]"
+          },
+          {
+            "long": "--default-index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEFAULT_INDEX",
+            "description": "The default package index (by default: <https://pypi.org/simple>) [env: UV_DEFAULT_INDEX]"
+          },
+          {
+            "long": "--index-url",
+            "short": "-i",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--default-index` instead)",
+            "description": "(Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>) [env: UV_INDEX_URL]"
+          },
+          {
+            "long": "--extra-index-url",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "EXTRA_INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--index` instead)",
+            "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url` [env: UV_EXTRA_INDEX_URL]"
+          },
+          {
+            "long": "--find-links",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FIND_LINKS",
+            "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes [env: UV_FIND_LINKS]"
+          },
+          {
+            "long": "--no-index",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "`--find-links`"
+          },
+          {
+            "long": "--index-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX_STRATEGY",
+            "choices": [
+              "first-index",
+              "unsafe-first-match",
+              "unsafe-best-match"
+            ],
+            "description": "The strategy to use when resolving against multiple index URLs [env: UV_INDEX_STRATEGY=] [possible values: first-index, unsafe-first-match, unsafe-best-match]"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for index URLs [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--reinstall",
+            "aliases": [
+              "--force-reinstall"
+            ],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--reinstall-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "REINSTALL_PACKAGE",
+            "description": "Reinstall a specific package, regardless of whether it's already installed. Implies `--refresh-package`"
+          },
+          {
+            "long": "--link-mode",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "LINK_MODE",
+            "choices": [
+              "clone",
+              "copy",
+              "hardlink",
+              "symlink"
+            ],
+            "description": "The method to use when installing packages from the global cache [env: UV_LINK_MODE=] [possible values: clone, copy, hardlink, symlink]"
+          },
+          {
+            "long": "--compile-bytecode",
+            "aliases": [
+              "--compile"
+            ],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "",
+            "evidence": "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+          },
+          {
+            "long": "--config-setting",
+            "short": "-C",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTING",
+            "description": "Settings to pass to the PEP 517 build backend, specified as `KEY=VALUE` pairs"
+          },
+          {
+            "long": "--config-settings-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "CONFIG_SETTINGS_PACKAGE",
+            "description": "Settings to pass to the PEP 517 build backend for a specific package, specified as `PACKAGE:KEY=VALUE` pairs"
+          },
+          {
+            "long": "--no-build-isolation",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--exclude-newer",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER",
+            "description": "Limit candidate packages to those that were uploaded prior to the given date [env: UV_EXCLUDE_NEWER=]"
+          },
+          {
+            "long": "--exclude-newer-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER_PACKAGE",
+            "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date"
+          },
+          {
+            "long": "--no-sources",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "standards-compliant, publishable package metadata, as opposed to using any workspace, Git, URL, or local path sources [env: UV_NO_SOURCES=]"
+          },
+          {
+            "long": "--no-sources-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "NO_SOURCES_PACKAGE",
+            "description": "Don't use sources from the `tool.uv.sources` table for the specified packages [env: `UV_NO_SOURCES_PACKAGE`=]"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter into which packages should be installed. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "tree": {
+        "name": "tree",
+        "description": "Display the dependency tree for an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--show-version-specifiers",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--depth",
+            "short": "-d",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEPTH",
+            "description": "Maximum display depth of the dependency tree [default: 255]"
+          },
+          {
+            "long": "--prune",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PRUNE",
+            "description": "Prune the given package from the display of the dependency tree"
+          },
+          {
+            "long": "--package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PACKAGE",
+            "description": "Display only the specified packages"
+          },
+          {
+            "long": "--no-dedupe",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "will not re-display its dependencies, and will include a (*) to indicate it has already been shown. This flag will cause those duplicates to be repeated"
+          },
+          {
+            "long": "--invert",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "given package"
+          },
+          {
+            "long": "--outdated",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--show-sizes",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--strict",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX",
+            "description": "The indexes to use when resolving dependencies, in addition to the default index [env: UV_INDEX]"
+          },
+          {
+            "long": "--default-index",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "DEFAULT_INDEX",
+            "description": "The default package index (by default: <https://pypi.org/simple>) [env: UV_DEFAULT_INDEX]"
+          },
+          {
+            "long": "--index-url",
+            "short": "-i",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--default-index` instead)",
+            "description": "(Deprecated: use `--default-index` instead) The URL of the Python package index (by default: <https://pypi.org/simple>) [env: UV_INDEX_URL]"
+          },
+          {
+            "long": "--extra-index-url",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "value_name": "EXTRA_INDEX_URL",
+            "deprecated_message": "(Deprecated: use `--index` instead)",
+            "description": "(Deprecated: use `--index` instead) Extra URLs of package indexes to use, in addition to `--index-url` [env: UV_EXTRA_INDEX_URL]"
+          },
+          {
+            "long": "--find-links",
+            "short": "-f",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FIND_LINKS",
+            "description": "Locations to search for candidate distributions, in addition to those found in the registry indexes [env: UV_FIND_LINKS]"
+          },
+          {
+            "long": "--no-index",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "`--find-links`"
+          },
+          {
+            "long": "--index-strategy",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "INDEX_STRATEGY",
+            "choices": [
+              "first-index",
+              "unsafe-first-match",
+              "unsafe-best-match"
+            ],
+            "description": "The strategy to use when resolving against multiple index URLs [env: UV_INDEX_STRATEGY=] [possible values: first-index, unsafe-first-match, unsafe-best-match]"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for index URLs [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--exclude-newer",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER",
+            "description": "Limit candidate packages to those that were uploaded prior to the given date [env: UV_EXCLUDE_NEWER=]"
+          },
+          {
+            "long": "--exclude-newer-package",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "EXCLUDE_NEWER_PACKAGE",
+            "description": "Limit candidate packages for specific packages to those that were uploaded prior to the given date"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter for which packages should be listed. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      },
+      "uninstall": {
+        "name": "uninstall",
+        "description": "Uninstall packages from an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--requirements",
+            "short": "-r",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "REQUIREMENTS",
+            "description": "Uninstall the packages listed in the given files"
+          },
+          {
+            "long": "--keyring-provider",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "KEYRING_PROVIDER",
+            "choices": [
+              "disabled",
+              "subprocess"
+            ],
+            "description": "Attempt to use `keyring` for authentication for remote requirements files [env: UV_KEYRING_PROVIDER=] [possible values: disabled, subprocess]"
+          },
+          {
+            "long": "--system",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-break-system-packages",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--target",
+            "short": "-t",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TARGET",
+            "description": "Uninstall packages from the specified `--target` directory"
+          },
+          {
+            "long": "--prefix",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PREFIX",
+            "description": "Uninstall packages from the specified `--prefix` directory"
+          },
+          {
+            "long": "--dry-run",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--cert",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "FILE",
+            "description": "Path to a PEM-encoded CA certificate bundle"
+          },
+          {
+            "long": "--python",
+            "short": "-p",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "PYTHON",
+            "description": "The Python interpreter from which packages should be uninstalled. [env: UV_PYTHON=]"
+          },
+          {
+            "long": "--managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-managed-python",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          },
+          {
+            "long": "--no-python-downloads",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": ""
+          }
+        ],
+        "positionals": [
+          {
+            "name": "args",
+            "min_count": 0,
+            "description": ""
+          }
+        ],
+        "subcommands": {}
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@ pipx install "cmdproof[mcp]"
 pip install "cmdproof[mcp]"
 ```
 
-CmdProof 0.3.0 is published on PyPI; the `[mcp]` extra is a backwards-compatible
+CmdProof 0.3.1 is published on PyPI; the `[mcp]` extra is a backwards-compatible
 alias because the MCP server is included by default. You can also install from
 a built wheel or a GitHub release.
 
@@ -32,7 +32,7 @@ cmdproof list
 
 ```bash
 $ cmdproof check "pytest --verbsoe"
-CmdProof 0.3.0
+CmdProof 0.3.1
 
 INVALID COMMAND
 

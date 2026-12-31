@@ -1,7 +1,7 @@
 # CI examples
 
 - `github-actions.yml` — pull-request workflow using the repository action
-  (`uses: MajidAsghariTabrizi/cmdproof@v0.3.0`).
+  (`uses: MajidAsghariTabrizi/cmdproof@v0.3.1`).
 - Pre-commit: `integrations/pre-commit/.pre-commit-config.example.yaml`.
 - GitLab CI example (runner with CmdProof installed):
 

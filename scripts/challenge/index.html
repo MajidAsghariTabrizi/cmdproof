@@ -1,0 +1,102 @@
+<!-- CmdProof Challenge — timed 10-question run (fragment; the site template supplies html/head/body). -->
+<section class="challenge-app ch-page" data-challenge-root data-root="{{ROOT}}" data-page="timed" data-questions-url="{{ROOT}}/assets/challenge/questions.json" aria-labelledby="ch-title">
+  <header class="ch-hero">
+    <div class="ch-hero-top">
+      <p class="ch-eyebrow"><span class="ch-prompt-dot" aria-hidden="true">$_</span> CmdProof Challenge</p>
+      <span class="ch-hero-chip">Static validation · no terminal</span>
+    </div>
+    <h1 id="ch-title" class="ch-title">Can you beat <span class="ch-title-accent">CmdProof</span>?</h1>
+    <p class="ch-hook">How well do you really know the terminal? <strong>10 commands. 60 seconds. No terminal.</strong></p>
+    <p class="ch-lede">Spot the broken command, the flag that doesn't exist and the fix that actually works. Every question is grounded in CmdProof's version-aware CLI specs — nothing is executed in your browser or on a server.</p>
+    <ul class="ch-facts" aria-label="Challenge facts">
+      <li><span class="ch-fact-k">10</span> questions</li>
+      <li><span class="ch-fact-k">60s</span> countdown</li>
+      <li><span class="ch-fact-k">3</span> question types</li>
+      <li><span class="ch-fact-k">0</span> sign-ups</li>
+    </ul>
+  </header>
+
+  <div class="ch-modebar">
+    <nav class="ch-routes" aria-label="Challenge modes">
+      <a class="ch-route is-current" href="{{ROOT}}/challenge/" aria-current="page">Timed run</a>
+      <a class="ch-route" href="{{ROOT}}/challenge/daily/">Daily challenge</a>
+      <a class="ch-route" href="{{ROOT}}/challenge/agent/">Bring your own agent</a>
+    </nav>
+    <button type="button" class="ch-btn ghost ch-mode-toggle" id="ch-mode-toggle" data-action="toggle-untimed" aria-pressed="false">Practice untimed — no timer</button>
+  </div>
+
+  <div id="ch-workspace" class="ch-workspace" aria-live="off">
+    <div class="ch-card ch-loading-card" role="status">
+      <span class="ch-spinner" aria-hidden="true"></span>
+      <div>
+        <strong>Loading the verified question bank…</strong>
+        <p class="ch-muted">A small local JSON file is fetched from this site. No account, no tracking, no external requests.</p>
+      </div>
+    </div>
+    <noscript>
+      <div class="ch-card ch-notice"><strong>JavaScript is required.</strong> The challenge loads its question bank and scores your answers locally in the browser. Nothing is sent anywhere.</div>
+    </noscript>
+  </div>
+
+  <section class="ch-about" aria-labelledby="ch-about-title">
+    <h2 id="ch-about-title" class="ch-h2">How this works</h2>
+    <div class="ch-about-grid">
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Three ways to be wrong</h3>
+        <ul class="ch-list">
+          <li><strong>Spot the broken command</strong> — three commands validate, one doesn't.</li>
+          <li><strong>Hallucinated flag</strong> — one of four flags does not exist for that tool version.</li>
+          <li><strong>Fix the command</strong> — only one correction passes CmdProof's validator.</li>
+        </ul>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Verified, not vibes</h3>
+        <p>Every option in the bank was checked with CmdProof's static validator against the versioned specs for pytest, git, Docker, kubectl, GitHub CLI, npm, uv, Python and pnpm. Correct answers link to their spec and reference documentation.</p>
+      </article>
+      <article class="ch-card ch-about-card">
+        <h3 class="ch-h3">Local by design</h3>
+        <p>Your answers live in page memory only. No cookies, no localStorage, no analytics, no account, no backend. The run set rotates deterministically from today's UTC date and always mixes the three question types.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch-next" aria-labelledby="ch-next-title">
+    <h2 id="ch-next-title" class="ch-h2">Keep going</h2>
+    <div class="ch-next-grid">
+      <a class="ch-next-card" href="{{ROOT}}/playground/">
+        <span class="ch-next-kicker">Try the real validator</span>
+        <strong>Playground</strong>
+        <span>Validate any command online — it never executes.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/report-card/">
+        <span class="ch-next-kicker">See what CmdProof catches</span>
+        <strong>Report card</strong>
+        <span>A quick tour of CmdProof findings and corrections.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/quickstart/">
+        <span class="ch-next-kicker">Install in seconds</span>
+        <strong>Quick start</strong>
+        <span><code>pip install cmdproof=={{VERSION}}</code> — then check commands before they run.</span>
+      </a>
+      <a class="ch-next-card" href="{{ROOT}}/challenge/agent/">
+        <span class="ch-next-kicker">Test your AI too</span>
+        <strong>Bring your own agent</strong>
+        <span>Take the same 10 questions, then compare answers locally.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="ch-footer">
+    <p>CmdProof validates commands statically and never executes them. <code>VALID</code> is not execution approval. No scores are uploaded; there is no global leaderboard.</p>
+    <nav class="ch-footer-links" aria-label="CmdProof links">
+      <a href="{{ROOT}}/playground/">Playground</a>
+      <a href="{{ROOT}}/report-card/">Report card</a>
+      <a href="{{ROOT}}/quickstart/">Quick start</a>
+      <a href="{{ROOT}}/supported-commands/">Supported commands</a>
+      <a href="{{ROOT}}/limitations/">Limitations</a>
+      <a href="{{ROOT}}/adding-a-spec/">Adding a spec</a>
+      <a href="{{ROOT}}/contributing/">Contributing</a>
+      <a href="https://pypi.org/project/cmdproof/" rel="noopener">PyPI</a>
+    </nav>
+  </footer>
+</section>

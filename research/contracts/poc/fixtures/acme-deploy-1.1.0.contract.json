@@ -1,0 +1,162 @@
+{
+  "contract_version": "cli-contract-poc-v0.1",
+  "status": "proof-of-concept",
+  "notice": "SYNTHETIC FIXTURE. acme-deploy is not a real CLI; this contract was authored for the CmdProof contracts POC and is not a proposed standard.",
+  "tool": {
+    "name": "acme-deploy",
+    "executable": "acme-deploy",
+    "aliases": [],
+    "description": "Synthetic deployment CLI fixture (not a real tool)",
+    "platforms": [
+      "cross-platform"
+    ],
+    "option_style": "posix",
+    "unknown_option_policy": "closed",
+    "unknown_subcommand_policy": "closed",
+    "plugin_capable": false
+  },
+  "release": {
+    "version": "1.1.0",
+    "version_range": ">=1.1.0,<2.0.0"
+  },
+  "scope": {
+    "kind": "full",
+    "path": []
+  },
+  "provenance": {
+    "source_type": "synthetic-fixture",
+    "references": [],
+    "verified_version": "acme-deploy 1.1.0 (synthetic)",
+    "verified_at": "2026-12-31",
+    "confidence": "synthetic",
+    "adapter_version": "0",
+    "notes": "Authored by hand for the CmdProof Mission 07 contracts POC. No real vendor, binary or documentation exists for acme-deploy.",
+    "limitations": [
+      "Synthetic fixture: acme-deploy is not a real CLI and must not be cited as a real contract or standard.",
+      "Only used to demonstrate contract version-to-version compatibility classification."
+    ]
+  },
+  "root": {
+    "name": "acme-deploy",
+    "description": "Synthetic deployment CLI fixture (not a real tool)",
+    "aliases": [],
+    "deprecated": false,
+    "options": [],
+    "positionals": [],
+    "subcommands": {
+      "deploy": {
+        "name": "deploy",
+        "description": "Deploy a release to an environment",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--dry-run",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Validate the deployment without changing anything"
+          },
+          {
+            "long": "--env",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "ENV",
+            "choices": [
+              "preview",
+              "production",
+              "staging"
+            ],
+            "description": "Target environment"
+          },
+          {
+            "long": "--force",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": true,
+            "deprecated_message": "Use --yes instead; --force will be removed in 2.0.0.",
+            "description": "Skip confirmation checks"
+          },
+          {
+            "long": "--replicas",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "COUNT",
+            "description": "Number of replicas"
+          },
+          {
+            "long": "--tag",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "TAG",
+            "description": "Release tag to deploy"
+          },
+          {
+            "long": "--yes",
+            "short": "-y",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Confirm deployment without prompting"
+          }
+        ],
+        "positionals": [],
+        "subcommands": {}
+      },
+      "revert": {
+        "name": "revert",
+        "description": "Revert to a previous release (replaces rollback)",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--to-revision",
+            "aliases": [],
+            "takes_value": true,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "value_name": "REVISION",
+            "description": "Revision to restore"
+          }
+        ],
+        "positionals": [],
+        "subcommands": {}
+      },
+      "status": {
+        "name": "status",
+        "description": "Show deployment status",
+        "aliases": [],
+        "deprecated": false,
+        "options": [
+          {
+            "long": "--json",
+            "aliases": [],
+            "takes_value": false,
+            "value_optional": false,
+            "repeatable": false,
+            "deprecated": false,
+            "description": "Print machine-readable JSON"
+          }
+        ],
+        "positionals": [],
+        "subcommands": {}
+      }
+    }
+  }
+}

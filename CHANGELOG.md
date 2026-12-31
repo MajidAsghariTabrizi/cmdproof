@@ -5,6 +5,39 @@ All notable changes to CmdProof are documented in this file. The format follows
 [Semantic Versioning](https://semver.org/) with 0.x releases treating the public
 output schema as versioned separately (`schema_version: "1"`).
 
+## [0.3.1] - 2027-01-01
+
+Correction API, in-memory scanning, and a refreshed presentation.
+
+### Added
+
+- `cmdproof.build_correction()` (also exported from `cmdproof.api`) returning a
+  typed `CorrectionPlan` (`correction_schema: "cmdproof-correction-v1"`):
+  deterministic single-token replacements for high-confidence suggestions,
+  static re-validation after each step, review-only options for medium/low
+  confidence or ambiguous suggestions, the preserved original command, and
+  `original_command_executed: false`. JSON Schema:
+  `schemas/correction-plan.schema.json`.
+- `cmdproof.scan_text(text, filename=..., policy=...)` (also in
+  `cmdproof.api`): scans in-memory Markdown, shell, YAML, Dockerfile or compose
+  text with the same extractors and validator as `cmdproof scan`, without
+  touching the filesystem. Used by the browser Report card via Pyodide.
+- Playground correction plan powered by the real `build_correction` engine in
+  the browser: explicit diff, confidence, specification version, review-only
+  options, copy button and re-validation.
+- `docs/PYTHON_API.md`: public Python API reference.
+
+### Fixed
+
+- `cmdproof explain` catalog examples now reproduce their finding codes (PR
+  #18 by @cdszz, with a parametrized test).
+- PyPI long description refreshed from the current README (PyPI install
+  commands and current status instead of the v0.3.0 tag-time text).
+
+### Changed
+
+- Current-facing docs, action examples and manifests reference v0.3.1.
+
 ## [0.3.0] - 2026-12-31
 
 Reliability, adoption-safe defaults and distribution.

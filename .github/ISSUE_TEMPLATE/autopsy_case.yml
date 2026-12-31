@@ -1,0 +1,99 @@
+name: Command autopsy case
+description: Submit a sanitized real command mistake or CmdProof false positive for the Command Autopsy library
+title: "[autopsy] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to the Command Autopsy library. Cases are published only after verification
+        against the current specifications and a public source or reproducible excerpt.
+
+        **Sanitized examples only. Do not paste private shell history, secrets, tokens, API keys, customer names,
+        internal hostnames or personal file paths.** Reduce the case to the smallest command that shows the
+        problem, and replace sensitive values with obvious placeholders.
+        Security issues must be reported privately (see SECURITY.md).
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kind of case
+      description: What should this case document?
+      options:
+        - A real command mistake in public docs or code
+        - An AI agent hallucinated or misused a command
+        - A sanitized mistake of my own
+        - A CmdProof false positive or wrong verdict
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Sanitized original command or excerpt
+      description: The smallest command or short excerpt that shows the problem. No secrets, private history or personal paths.
+      render: text
+      placeholder: |
+        $ git show HEAD --no-stat
+        fatal: unrecognized argument: --no-stat
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      description: The CLI and the version where you saw the behaviour (or the version you target).
+      placeholder: "docker 29.10.2"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected vs what happened
+      description: Describe the expected behaviour or correction and the actual error or output. Keep it factual and sanitized.
+      render: text
+      placeholder: |
+        Expected: the command should ...
+        Happened: ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source or reference
+      description: Link to public documentation, a public repository file at a pinned commit, or a public issue/PR. If there is no public source, explain how the example can be reproduced safely.
+      placeholder: "https://github.com/org/repo/blob/<commit>/path/to/file#L12"
+  - type: textarea
+    id: cmdproof
+    attributes:
+      label: CmdProof output (optional)
+      description: Paste `cmdproof check "<command>"` output or JSON if you have it.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream issue or PR (optional)
+      description: Public link if one exists. Please do not claim upstream accepted or merged anything unless that is publicly visible.
+      placeholder: "https://github.com/org/repo/issues/123"
+  - type: textarea
+    id: attribution
+    attributes:
+      label: Attribution (optional)
+      description: How should we credit the source or reporter? Use a public handle or name only if you consent to it being published.
+      render: text
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Sanitized example confirmation
+      description: Required before a case can be reviewed.
+      options:
+        - label: I removed secrets, tokens, credentials, customer names, internal hostnames and personal data. This example is sanitized and contains no private shell history.
+          required: true
+        - label: I understand that every case is verified before publication and that submission does not guarantee publication.
+          required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Optional context, related findings, or links. Do not include private data.
+      render: text

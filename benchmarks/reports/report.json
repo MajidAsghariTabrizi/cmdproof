@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T17:43:33+00:00",
-  "cmdproof_version": "0.3.0",
+  "generated_at": "2026-12-31T20:59:29+00:00",
+  "cmdproof_version": "0.3.1",
   "environment": {
     "python": "3.14.3",
     "platform": "Windows-11-10.0.22631-SP0",
@@ -58,40 +58,40 @@
     "in_process_warm": {
       "iterations_per_case": 15,
       "samples": 3705,
-      "mean_ms": 0.507,
-      "median_ms": 0.297,
-      "p95_ms": 1.577,
-      "max_ms": 8.464,
+      "mean_ms": 0.513,
+      "median_ms": 0.326,
+      "p95_ms": 1.49,
+      "max_ms": 28.894,
       "by_tool_mean_ms": {
-        "docker": 0.583,
-        "gh": 0.351,
-        "git": 0.491,
-        "kubectl": 0.43,
-        "npm": 0.646,
-        "pnpm": 0.576,
-        "pytest": 0.894,
-        "python": 0.442,
-        "python3": 0.332,
-        "shell": 0.011,
-        "unknown": 1.35,
-        "uv": 0.5,
-        "wrapper": 0.288
+        "docker": 0.593,
+        "gh": 0.379,
+        "git": 0.448,
+        "kubectl": 0.442,
+        "npm": 0.716,
+        "pnpm": 0.539,
+        "pytest": 0.806,
+        "python": 0.335,
+        "python3": 0.337,
+        "shell": 0.012,
+        "unknown": 1.639,
+        "uv": 0.532,
+        "wrapper": 0.297
       }
     },
     "cache": {
-      "cold_first_validation_mean_ms": 8.4,
-      "warm_second_validation_mean_ms": 0.556,
-      "speedup_x": 15.1,
+      "cold_first_validation_mean_ms": 9.683,
+      "warm_second_validation_mean_ms": 0.671,
+      "speedup_x": 14.4,
       "note": "Cold = fresh in-process SpecStore (first spec load + validation). Warm = same store, cached spec."
     },
     "cli_process_wall": {
       "runs": 5,
-      "mean_ms": 365.4,
-      "min_ms": 318.9
+      "mean_ms": 426.9,
+      "min_ms": 350.0
     },
     "scan": {
       "fixture": "benchmarks/fixtures/sample_repo",
-      "duration_ms": 27.77,
+      "duration_ms": 49.35,
       "files_scanned": 7,
       "counts": {
         "occurrences": 22,

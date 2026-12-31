@@ -44,7 +44,14 @@ async function boot(config) {
     "\n" +
     "def _cp_validate(cmd):\n" +
     "    result = _cp_cmdproof.validate_command(cmd)\n" +
-    "    return _cp_json.dumps(result.model_dump(mode='json'), ensure_ascii=False)\n"
+    "    return _cp_json.dumps(result.model_dump(mode='json'), ensure_ascii=False)\n" +
+    "\n" +
+    "def _cp_correct(cmd):\n" +
+    "    fn = getattr(_cp_cmdproof, 'build_correction', None)\n" +
+    "    if fn is None:\n" +
+    "        return ''\n" +
+    "    plan = fn(cmd)\n" +
+    "    return _cp_json.dumps(plan.model_dump(mode='json'), ensure_ascii=False)\n"
   );
   pyodide.globals.delete("__cp_wheel_url");
 
@@ -77,12 +84,18 @@ self.onmessage = function (event) {
     try {
       engine.globals.set("__cp_command", String(msg.command || ""));
       var json;
+      var correctionJson = "";
       try {
         json = engine.runPython("_cp_validate(__cp_command)");
+        try {
+          correctionJson = engine.runPython("_cp_correct(__cp_command)");
+        } catch (corrErr) {
+          correctionJson = "";
+        }
       } finally {
         engine.globals.delete("__cp_command");
       }
-      post({ type: "result", id: msg.id, json: String(json) });
+      post({ type: "result", id: msg.id, json: String(json), correctionJson: correctionJson ? String(correctionJson) : "" });
     } catch (err) {
       post({ type: "error", id: msg.id, stage: "validate", message: errText(err) });
     }

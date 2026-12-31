@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: .
           policy: block-invalid
@@ -51,7 +51,7 @@ The composite Action's default `policy` changed from `block-invalid` to `warn`
 unaffected. To keep failing jobs on `INVALID` commands, set it explicitly:
 
 ```yaml
-- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.1
   with:
     paths: .
     policy: block-invalid
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: .
           policy: block-invalid
@@ -117,7 +117,7 @@ What happens on a pull request:
 ### Report-only mode
 
 ```yaml
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: docs/
           policy: warn
@@ -142,7 +142,7 @@ controls which findings count toward blocking and GitHub reports:
 ### Uploading SARIF to GitHub code scanning
 
 ```yaml
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: .
           format: sarif

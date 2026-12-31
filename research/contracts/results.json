@@ -1,0 +1,435 @@
+{
+  "poc": {
+    "name": "CmdProof CLI contracts POC",
+    "contract_version": "cli-contract-poc-v0.1",
+    "status": "proof-of-concept",
+    "not_a_standard": true,
+    "notice": "Experimental POC artifact from CmdProof Mission 07. This is not a proposed standard and carries no compatibility promise."
+  },
+  "generated_at": "2026-12-31T21:02:39Z",
+  "tool_version": {
+    "cmdproof": "0.3.1"
+  },
+  "exports": [
+    {
+      "name": "uv-pip",
+      "tool": "uv",
+      "subtree": "pip",
+      "contract_version": "cli-contract-poc-v0.1",
+      "output_file": "research/contracts/poc/generated/uv-pip.contract.json",
+      "source_spec": "specs/uv/spec.json",
+      "source_spec_sha256": "sha256:975720ce3888be505062a6886e3f207a16afd76a92e2eeb92a732156058ffaa1",
+      "contract_sha256": "sha256:51b2b9ff2e3d8a19423bb6ef7c228fd2a2ab6253b65757a6fa9bac45a6d49357",
+      "release": {
+        "version": "0.14.0",
+        "version_range": ">=0.8,<1"
+      },
+      "scope": {
+        "kind": "subtree",
+        "path": [
+          "pip"
+        ]
+      },
+      "counts": {
+        "commands": 10,
+        "options": 269,
+        "positionals": 9,
+        "deprecated_options": 10,
+        "deprecated_commands": 0,
+        "choice_options": 32,
+        "evidence_refs": 15
+      },
+      "source_counts": {
+        "commands": 10,
+        "options": 269,
+        "deprecated_options": 10,
+        "choice_options": 32,
+        "evidence_refs": 15
+      },
+      "provenance": {
+        "source_type": "local-help-snapshot",
+        "references": [
+          "https://docs.astral.sh/uv/reference/cli/",
+          "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+        ],
+        "snapshot": "specs/uv/help/_root.txt",
+        "verified_version": "uv 0.14.0",
+        "verified_at": "2026-12-31",
+        "confidence": "high",
+        "adapter_version": "1",
+        "limitations_count": 5
+      },
+      "preservation": {
+        "references": true,
+        "verified_version": true,
+        "verified_at": true,
+        "snapshot": true,
+        "release_version": true,
+        "version_range": true,
+        "source_type": true,
+        "command_count": true,
+        "option_count": true,
+        "deprecated_flags": true,
+        "choices": true,
+        "evidence_refs": true
+      },
+      "all_preserved": true
+    },
+    {
+      "name": "pytest",
+      "tool": "pytest",
+      "subtree": null,
+      "contract_version": "cli-contract-poc-v0.1",
+      "output_file": "research/contracts/poc/generated/pytest.contract.json",
+      "source_spec": "specs/pytest/spec.json",
+      "source_spec_sha256": "sha256:3081a05edfac3baab0d8fde7ccc2b120c2f1c5523863f26293378b43978fb074",
+      "contract_sha256": "sha256:f0f15f23d9f90313508cb8b2d4a6de872c2e53124fe2df24011a474b8bee5e53",
+      "release": {
+        "version": "9.0.2",
+        "version_range": ">=8.0,<10"
+      },
+      "scope": {
+        "kind": "full",
+        "path": []
+      },
+      "counts": {
+        "commands": 1,
+        "options": 116,
+        "positionals": 1,
+        "deprecated_options": 0,
+        "deprecated_commands": 0,
+        "choice_options": 14,
+        "evidence_refs": 25
+      },
+      "source_counts": {
+        "commands": 1,
+        "options": 116,
+        "deprecated_options": 0,
+        "choice_options": 14,
+        "evidence_refs": 25
+      },
+      "provenance": {
+        "source_type": "local-help-snapshot",
+        "references": [
+          "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+          "https://pytest-xdist.readthedocs.io/en/stable/",
+          "https://pytest-cov.readthedocs.io/en/latest/config.html"
+        ],
+        "snapshot": "specs/pytest/help/_root.txt",
+        "verified_version": "pytest 9.0.2",
+        "verified_at": "2026-12-31",
+        "confidence": "high",
+        "adapter_version": "1",
+        "limitations_count": 5
+      },
+      "preservation": {
+        "references": true,
+        "verified_version": true,
+        "verified_at": true,
+        "snapshot": true,
+        "release_version": true,
+        "version_range": true,
+        "source_type": true,
+        "command_count": true,
+        "option_count": true,
+        "deprecated_flags": true,
+        "choices": true,
+        "evidence_refs": true
+      },
+      "all_preserved": true
+    }
+  ],
+  "compatibility": {
+    "fixtures": {
+      "from": "research/contracts/poc/fixtures/acme-deploy-1.0.0.contract.json",
+      "to": "research/contracts/poc/fixtures/acme-deploy-1.1.0.contract.json",
+      "synthetic": true
+    },
+    "output_file": "research/contracts/poc/generated/acme-deploy-1.0.0-to-1.1.0.compatibility.json",
+    "tool": "acme-deploy",
+    "contract_version": "cli-contract-poc-v0.1",
+    "from_version": "1.0.0",
+    "to_version": "1.1.0",
+    "backward_compatible": false,
+    "verdict": "breaking",
+    "summary": "3 breaking, 1 warning, 4 compatible change(s) from 1.0.0 to 1.1.0 for acme-deploy; verdict: breaking.",
+    "counts": {
+      "breaking": 3,
+      "warning": 1,
+      "compatible": 4,
+      "total": 8
+    },
+    "changes": [
+      {
+        "kind": "subcommand_removed",
+        "severity": "breaking",
+        "command": "acme-deploy rollback",
+        "subject": "rollback",
+        "detail": "subcommand 'acme-deploy rollback' removed; commands using it become invalid (nested options not enumerated)"
+      },
+      {
+        "kind": "subcommand_added",
+        "severity": "compatible",
+        "command": "acme-deploy revert",
+        "subject": "revert",
+        "detail": "subcommand 'acme-deploy revert' added; additive, old commands stay valid"
+      },
+      {
+        "kind": "option_removed",
+        "severity": "breaking",
+        "command": "acme-deploy deploy",
+        "subject": "--legacy-auth",
+        "detail": "option --legacy-auth removed from 'acme-deploy deploy'; commands using it become invalid"
+      },
+      {
+        "kind": "option_added",
+        "severity": "compatible",
+        "command": "acme-deploy deploy",
+        "subject": "--dry-run",
+        "detail": "option --dry-run added to 'acme-deploy deploy'; additive, old commands stay valid"
+      },
+      {
+        "kind": "option_added",
+        "severity": "compatible",
+        "command": "acme-deploy deploy",
+        "subject": "--yes",
+        "detail": "option --yes added to 'acme-deploy deploy'; additive, old commands stay valid"
+      },
+      {
+        "kind": "value_choice_removed",
+        "severity": "breaking",
+        "command": "acme-deploy deploy",
+        "subject": "--env=qa",
+        "detail": "choice 'qa' removed from --env (was ['production', 'qa', 'staging']; now ['preview', 'production', 'staging'])",
+        "before": "qa"
+      },
+      {
+        "kind": "value_choice_added",
+        "severity": "compatible",
+        "command": "acme-deploy deploy",
+        "subject": "--env=preview",
+        "detail": "choice 'preview' added to --env (was ['production', 'qa', 'staging']; now ['preview', 'production', 'staging'])",
+        "after": "preview"
+      },
+      {
+        "kind": "option_deprecated",
+        "severity": "warning",
+        "command": "acme-deploy deploy",
+        "subject": "--force",
+        "detail": "option --force on 'acme-deploy deploy' is deprecated: Use --yes instead; --force will be removed in 2.0.0.",
+        "after": "Use --yes instead; --force will be removed in 2.0.0."
+      }
+    ]
+  },
+  "bridge": {
+    "synthetic": {
+      "description": "Synthetic acme-deploy contracts transformed to native CommandSpec and validated by the real CmdProof engine.",
+      "fixtures": {
+        "1.0.0": "research/contracts/poc/fixtures/acme-deploy-1.0.0.contract.json",
+        "1.1.0": "research/contracts/poc/fixtures/acme-deploy-1.1.0.contract.json"
+      },
+      "probes": [
+        {
+          "command": "acme-deploy deploy --env production --tag v1.4.0 --dry-run",
+          "related_change": "option_added",
+          "diff_severity": "compatible",
+          "note": "Added flag only works in 1.1.0; an agent pinned to the 1.0.0 contract gets an unknown option.",
+          "results": {
+            "1.0.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --dry-run",
+              "status": "INVALID",
+              "findings": [
+                {
+                  "code": "UNKNOWN_OPTION",
+                  "severity": "error",
+                  "message": "unknown option '--dry-run' for 'acme-deploy deploy'",
+                  "suggestion": null
+                }
+              ]
+            },
+            "1.1.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --dry-run",
+              "status": "VALID",
+              "findings": []
+            }
+          }
+        },
+        {
+          "command": "acme-deploy deploy --env production --tag v1.4.0 --force",
+          "related_change": "option_deprecated",
+          "diff_severity": "warning",
+          "note": "Still accepted in 1.1.0, but flagged as deprecated with a replacement hint.",
+          "results": {
+            "1.0.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --force",
+              "status": "VALID",
+              "findings": []
+            },
+            "1.1.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --force",
+              "status": "VALID",
+              "findings": [
+                {
+                  "code": "DEPRECATED_OPTION",
+                  "severity": "warning",
+                  "message": "option '--force' is deprecated: Use --yes instead; --force will be removed in 2.0.0.",
+                  "suggestion": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "command": "acme-deploy deploy --env qa --tag v1.4.0",
+          "related_change": "value_choice_removed",
+          "diff_severity": "breaking",
+          "note": "Valid under 1.0.0 choices; rejected under 1.1.0 after the 'qa' choice was removed.",
+          "results": {
+            "1.0.0": {
+              "command": "acme-deploy deploy --env qa --tag v1.4.0",
+              "status": "VALID",
+              "findings": []
+            },
+            "1.1.0": {
+              "command": "acme-deploy deploy --env qa --tag v1.4.0",
+              "status": "INVALID",
+              "findings": [
+                {
+                  "code": "INVALID_OPTION_VALUE",
+                  "severity": "error",
+                  "message": "invalid value 'qa' for option '--env'; expected one of: preview, production, staging",
+                  "suggestion": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "command": "acme-deploy deploy --env production --tag v1.4.0 --legacy-auth",
+          "related_change": "option_removed",
+          "diff_severity": "breaking",
+          "note": "Valid under 1.0.0; unknown option under 1.1.0.",
+          "results": {
+            "1.0.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --legacy-auth",
+              "status": "VALID",
+              "findings": []
+            },
+            "1.1.0": {
+              "command": "acme-deploy deploy --env production --tag v1.4.0 --legacy-auth",
+              "status": "INVALID",
+              "findings": [
+                {
+                  "code": "UNKNOWN_OPTION",
+                  "severity": "error",
+                  "message": "unknown option '--legacy-auth' for 'acme-deploy deploy'",
+                  "suggestion": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "command": "acme-deploy rollback --to-revision 3",
+          "related_change": "subcommand_removed",
+          "diff_severity": "breaking",
+          "note": "Valid under 1.0.0; unknown subcommand under 1.1.0 (renamed to revert).",
+          "results": {
+            "1.0.0": {
+              "command": "acme-deploy rollback --to-revision 3",
+              "status": "VALID",
+              "findings": []
+            },
+            "1.1.0": {
+              "command": "acme-deploy rollback --to-revision 3",
+              "status": "INVALID",
+              "findings": [
+                {
+                  "code": "UNKNOWN_SUBCOMMAND",
+                  "severity": "error",
+                  "message": "unknown subcommand 'rollback' for 'acme-deploy'",
+                  "suggestion": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "exported_round_trip": {
+      "description": "Exported POC contracts transformed back to native CommandSpec; uv-pip contract then used to validate commands with the CmdProof engine.",
+      "native_spec_valid": {
+        "uv-pip": {
+          "native_spec_valid": true,
+          "name": "uv",
+          "executable": "uv",
+          "version_tested": "0.14.0",
+          "version_range": ">=0.8,<1",
+          "source_type": "local-help-snapshot",
+          "root_subcommands": [
+            "pip"
+          ]
+        },
+        "pytest": {
+          "native_spec_valid": true,
+          "name": "pytest",
+          "executable": "pytest",
+          "version_tested": "9.0.2",
+          "version_range": ">=8.0,<10",
+          "source_type": "local-help-snapshot",
+          "root_subcommands": []
+        }
+      },
+      "uv_pip_probes": [
+        {
+          "command": "uv pip install --index-url https://example.com/simple requests",
+          "status": "VALID",
+          "findings": [
+            {
+              "code": "DEPRECATED_OPTION",
+              "severity": "warning",
+              "message": "option '--index-url' is deprecated: (Deprecated: use `--default-index` instead)",
+              "suggestion": null
+            }
+          ]
+        },
+        {
+          "command": "uv pip install --resolution bogus requests",
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "INVALID_OPTION_VALUE",
+              "severity": "error",
+              "message": "invalid value 'bogus' for option '--resolution'; expected one of: highest, lowest, lowest-direct",
+              "suggestion": null
+            }
+          ]
+        },
+        {
+          "command": "uv pip install --python-platform windows requests",
+          "status": "VALID",
+          "findings": []
+        },
+        {
+          "command": "uv pip bogus",
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_SUBCOMMAND",
+              "severity": "error",
+              "message": "unknown subcommand 'bogus' for 'uv pip'",
+              "suggestion": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "cli-contract-poc-v0.1 is a local proof-of-concept artifact, not a proposed standard; it has no external adoption and should not be presented as one.",
+    "The contract describes syntax-level CLI surface (commands, options, choices, deprecations, version range) and provenance only; it does not describe runtime semantics, side effects, permissions or security.",
+    "The exporter omits parser-mechanics flags (negatable, accepts_bool_literal, terminates_parsing, value_may_start_with_dash, pass_through_rest) and does not export global options outside a selected subtree.",
+    "Compatibility rules are heuristic and directional (new contract vs old contract); they do not prove runtime compatibility or cover default-value/behavioural changes.",
+    "The synthetic acme-deploy fixtures are invented for this POC and are not a real CLI; the bridge's validation of synthetic contracts maps provenance to a synthetic note only for local testing."
+  ]
+}

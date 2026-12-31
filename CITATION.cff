@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use CmdProof in research or technical writing, please cite it as below."
 type: software
 title: "CmdProof: A type checker for terminal commands"
-version: 0.3.0
-date-released: 2026-12-31
+version: 0.3.1
+date-released: 2027-01-01
 license: MIT
 repository-artifact: https://github.com/MajidAsghariTabrizi/cmdproof
 repository-code: https://github.com/MajidAsghariTabrizi/cmdproof

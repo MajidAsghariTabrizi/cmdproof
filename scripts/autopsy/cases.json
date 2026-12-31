@@ -1,0 +1,774 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-12-31T20:52:22Z",
+  "index": {
+    "eyebrow": "Verified command library",
+    "title": "Command autopsy",
+    "lead": "Real command mistakes, verified corrections, upstream status, and CmdProof's own false positives — each backed by a public source, a recorded evidence trail, and the verdict of the current CmdProof specifications.",
+    "intro_paragraphs": [
+      "Every case here starts as a real command found in public documentation or reported in a public issue. We show the original line, explain why it fails (or why it was never wrong), give a correction verified against the CLI's own rules, and record what CmdProof said in v0.2.0 versus what it says today.",
+      "This is not a scoreboard against maintainers. Most of these errors are tiny typos, version drift, or plausible-looking flags written by people and agents under time pressure. Every upstream link is provided for attribution and context; a suggested correction here is not an upstream endorsement or a claim that a pull request was accepted."
+    ],
+    "honest_framing": [
+      "CmdProof is not infallible. The v0.2.0 baseline produced 118 false alerts across the 30-repository real-world study, and an independent evaluator manually confirmed that all 22 INVALID holdout occurrences on the 36-repository holdout were false alerts (0 genuine defects).",
+      "v0.3.0 reduced holdout INVALID findings to 0 and resolved 113 of 118 historical false alerts with repository plugin context (104 of 118 in default strict mode). Five known residual false alerts remain: the third-party git-imerge external subcommands, npm hook ls (removed in npm 11) and a bare docker inspect help-only example. Project-local binaries and scripts are also outside a global static spec and now return UNVERIFIED instead of a false INVALID.",
+      "We publish the false positives on the same footing as the real mistakes: what CmdProof got wrong, what changed, and what still is not verified. Read the full numbers on the reliability dashboard."
+    ],
+    "false_positive_heading": "CmdProof's own false positives",
+    "false_positive_intro": [
+      "These cases record commands where CmdProof was the thing that was wrong. Some are fully resolved in v0.3.0, some changed from a false INVALID to an honest UNVERIFIED abstention, and at least one is still a known strict-mode false alert. We keep them in the library because a validator that hides its own errors is not trustworthy.",
+      "For each case, the v0.2.0 verdict comes only from recorded study evidence; the v0.3.0 verdict comes from an actual local run on the current specifications. When no v0.2.0 result was ever recorded, the table says NOT_RECORDED instead of guessing."
+    ],
+    "contribution": {
+      "heading": "Submit a command that fooled you",
+      "paragraphs": [
+        "Found a command in docs, a README, a tutorial, an agent transcript or your own shell that looked right and failed — or a valid command CmdProof wrongly rejected? Send it as a sanitized example using the Command Autopsy issue form.",
+        "Sanitized examples only: never paste private shell history, secrets, tokens, API keys, customer names, internal hostnames or personal file paths. Reduce the case to the smallest command that shows the problem and include a public source URL or public documentation reference whenever one exists."
+      ],
+      "rules": [
+        "Use the minimal command, not a full script or terminal session.",
+        "Remove secrets, credentials, private hostnames, usernames and customer data before submitting.",
+        "Link a public source (upstream docs, a public issue or a public repository file) when available; otherwise paste only the sanitized public excerpt.",
+        "Include the tool version, what you expected, what happened, and CmdProof's output if you have it.",
+        "CmdProof's own wrong verdicts are welcome too — use the autopsy form for a public example or the false-positive form for a pure tool bug."
+      ],
+      "issue_url": "https://github.com/MajidAsghariTabrizi/cmdproof/issues/new?template=autopsy_case.yml",
+      "issue_label": "Submit a command that fooled you (GitHub issue form)",
+      "false_positive_url": "https://github.com/MajidAsghariTabrizi/cmdproof/issues/new?template=false_positive.yml",
+      "false_positive_label": "Report a CmdProof false positive"
+    },
+    "attribution": "CmdProof is an independent open-source project (MIT) and is not affiliated with or endorsed by Docker, Anthropic, Headlamp, Kubernetes, pnpm, Git, tldr-pages or Activepieces. Project names and trademarks belong to their respective owners. Upstream excerpts are short, sanitized command lines quoted for technical commentary; upstream issue and pull-request links are included so readers can check current status themselves. Upstream statuses were refreshed read-only with the GitHub CLI at the timestamps shown on each case and can change after that time."
+  },
+  "cases": [
+    {
+      "slug": "docker-plugins-set-typo",
+      "title": "docker plugins set: a one-letter plural typo in Docker's plugin docs",
+      "category": "real_mistake",
+      "tool": "docker",
+      "tool_version": "29.10.2 (spec); docs pinned at docker/cli 0fd4807",
+      "upstream": {
+        "repository": "docker/cli",
+        "ref": "#7670",
+        "url": "https://github.com/docker/cli/pull/7670",
+        "status": "OPEN",
+        "checked_at": "2026-12-31T20:51:55Z",
+        "note": "Docs-only PR opened 2026-12-31T15:38:34Z by CmdProof maintainer MajidAsghariTabrizi; state OPEN, mergeable, DCO SUCCESS, review required, unchanged since creation (updatedAt 2026-12-31T15:38:35Z). No upstream issue was filed; this PR is the proposed correction and is not merged."
+      },
+      "summary": "Docker's plugin_set.md used `docker plugins set` in five places. The real command group is singular `docker plugin set`. CmdProof 0.2.0 flagged the three executable console lines INVALID with a high-confidence `plugin` suggestion, and the docs were submitted as docker/cli#7670.",
+      "source_urls": [
+        "https://github.com/docker/cli/blob/0fd480722286da80ac4d4210f56102c5b9100efe/docs/reference/commandline/plugin_set.md#L97",
+        "https://github.com/docker/cli/pull/7670"
+      ],
+      "attribution": "Upstream documentation: docker/cli at commit 0fd480722286da80ac4d4210f56102c5b9100efe, docs/reference/commandline/plugin_set.md lines 97, 105, 117, 126 and 137. Found by CmdProof's Mission 03 30-repository documentation scan (RW-045, RW-046, RW-047) and submitted as docs-only PR docker/cli#7670 by MajidAsghariTabrizi. CmdProof is independent and not affiliated with or endorsed by Docker.",
+      "original_excerpt": "$ docker plugins set myplugin mymount.source=/bar\n$ docker plugins set myplugin mydevice.path=/dev/bar\n$ docker plugins set myplugin myargs=\"foo bar baz\"",
+      "original_command": "docker plugins set myplugin mymount.source=/bar",
+      "why_it_happened": "The page's surrounding examples use the correct `docker plugin ...` family (and line 82 already says `docker plugin set`), but five occurrences were written as the plural `docker plugins set`. Docker's Cobra command tree registers the group as `plugin` with no `plugins` alias, so copying the example fails with an unknown command before any plugin option is read. CmdProof's scanner extracted the three fenced console lines as commands; the other two occurrences are inside `> [!NOTE]` blockquotes, which the scanner does not extract, and were fixed in the same patch after a manual text search.",
+      "syntax_explanation": "`docker plugin` is Docker's plugin management command; `set` is a subcommand of `plugin`. `docker plugins` is not a command in Docker CLI 29.10.2. CmdProof compares the token against the Docker 29.10.2 spec and finds no subcommand or alias named `plugins`, then suggests the closest real subcommand `plugin` at high confidence.",
+      "verified_correction": "docker plugin set myplugin mymount.source=/bar",
+      "correction_checks": [
+        {
+          "command": "docker plugin set myplugin mymount.source=/bar",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Upstream source at pinned commit (plugin_set.md#L97)",
+          "url": "https://github.com/docker/cli/blob/0fd480722286da80ac4d4210f56102c5b9100efe/docs/reference/commandline/plugin_set.md#L97",
+          "note": "Five occurrences of `docker plugins set` (lines 97, 105, 117, 126, 137). `cli/command/plugin/cmd.go` at the same commit defines the group as `plugin` with no aliases."
+        },
+        {
+          "label": "docker/cli#7670 (proposed docs correction)",
+          "url": "https://github.com/docker/cli/pull/7670",
+          "note": "Replaces all five occurrences with `docker plugin set`. One file changed. OPEN at 2026-12-31T20:51:55Z; mergeable, DCO passing, review required."
+        },
+        {
+          "label": "CmdProof article: Two broken Docker CLI examples",
+          "url": "https://majidasgharitabrizi.github.io/cmdproof/articles/05-two-broken-docker-cli-examples/",
+          "note": "Public write-up with the v0.2.0 check output and the scanner's three INVALID occurrences."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": "research/real-world/results.json (verification_ledger RW-045/046/047); .handoff/growth/mission-03/EVIDENCE/docker-case-study/check-output.txt; .handoff/growth/mission-03/EVIDENCE/docker-case-study/scan-original.json."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "INVALID",
+          "codes": [
+            "UNKNOWN_SUBCOMMAND"
+          ],
+          "note": "CmdProof 0.2.0 returned INVALID for all three fenced console lines with UNKNOWN_SUBCOMMAND `plugins` and suggested `plugin` (confidence high). Recorded in the Mission 03 study as genuine documentation defects (RW-045 to RW-047).",
+          "evidence_path": "research/real-world/results.json (verification_ledger, RW-045); .handoff/growth/mission-03/EVIDENCE/docker-case-study/check-output.txt; .handoff/growth/mission-03/REAL_WORLD_FINDINGS.csv"
+        },
+        "v0_3_0": {
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_SUBCOMMAND",
+              "message": "unknown subcommand 'plugins' for 'docker'",
+              "token": "plugins",
+              "suggestion": "plugin",
+              "confidence": "high",
+              "suggestion_confidence": "high"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "docker plugins set myplugin mymount.source=/bar"
+        }
+      },
+      "local_verification": {
+        "command": "docker plugins set myplugin mymount.source=/bar",
+        "status": "INVALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in docker spec 29.10.2)",
+        "findings": [
+          {
+            "code": "UNKNOWN_SUBCOMMAND",
+            "message": "unknown subcommand 'plugins' for 'docker'",
+            "token": "plugins",
+            "suggestion": "plugin",
+            "confidence": "high",
+            "suggestion_confidence": "high"
+          }
+        ]
+      },
+      "playground_preset": {
+        "id": "docker-plugin",
+        "command": "docker plugins set myplugin mymount.source=/bar"
+      },
+      "lesson": "A plural in a command group name is a contract error, not a style choice. `docker plugins set` fails before Docker ever looks at the plugin options, and only validating the example as a command catches it reliably.",
+      "share_path": "/autopsy/docker-plugins-set-typo/"
+    },
+    {
+      "slug": "docker-image-missing-rm",
+      "title": "docker image --platform …: a missing subcommand that CmdProof v0.2.0 only surfaced as UNVERIFIED",
+      "category": "real_mistake",
+      "tool": "docker",
+      "tool_version": "29.10.2 (spec); docs pinned at docker/cli 0fd4807",
+      "upstream": {
+        "repository": "docker/cli",
+        "ref": "#7671",
+        "url": "https://github.com/docker/cli/pull/7671",
+        "status": "OPEN",
+        "checked_at": "2026-12-31T20:51:55Z",
+        "note": "Docs-only PR opened 2026-12-31T15:38:47Z by CmdProof maintainer MajidAsghariTabrizi; adds the missing `rm` subcommand to image_rm.md line 157. OPEN, mergeable, DCO SUCCESS, review required at check time (updatedAt 2026-12-31T15:38:48Z). No upstream issue was filed; the PR is the proposed correction and is not merged."
+      },
+      "summary": "Docker's image_rm.md example removed two platform variants of alpine but omitted the `rm` subcommand. In v0.2.0 CmdProof returned UNVERIFIED, not INVALID; the defect was confirmed by human review of unverified commands and submitted as docker/cli#7671. In v0.3.0 the same line is INVALID with two UNKNOWN_OPTION findings.",
+      "source_urls": [
+        "https://github.com/docker/cli/blob/0fd480722286da80ac4d4210f56102c5b9100efe/docs/reference/commandline/image_rm.md#L157",
+        "https://github.com/docker/cli/pull/7671"
+      ],
+      "attribution": "Upstream documentation: docker/cli at commit 0fd480722286da80ac4d4210f56102c5b9100efe, docs/reference/commandline/image_rm.md line 157. Recorded as RW-044 in CmdProof's Mission 03 study; found by manual review of UNVERIFIED output, confirmed against Docker CLI source, and submitted as docs-only PR docker/cli#7671 by MajidAsghariTabrizi. CmdProof is independent and not affiliated with or endorsed by Docker.",
+      "original_excerpt": "$ docker image --platform=linux/amd64,linux/ppc64le --force alpine\nDeleted: sha256:1c4eef651f65e2f7daee7ee785882ac164b02b78fb74503052a26dc061c90474",
+      "original_command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine",
+      "why_it_happened": "The example removes the linux/amd64 and linux/ppc64le variants of alpine, but omits the `rm` subcommand. `docker image` is a management-command group: without a subcommand Docker prints help and deletes nothing. `--platform` and `--force` belong to `docker image rm` (aliases `docker image remove` and `docker rmi`), and the surrounding examples in the same file already use `docker image rm --platform ...`.",
+      "syntax_explanation": "`docker image` is a command group whose options are validated per subcommand. `--platform` and `--force` are options of `docker image rm`, not of the group; with no subcommand, `alpine` is not a modelled subcommand either. CmdProof 0.2.0 used an open unknown-option policy for option-less groups and returned three UNVERIFIED_COMMAND warnings, so it did not prove the defect. CmdProof 0.3.0 tightened option-less groups and now reports two UNKNOWN_OPTION errors (`--platform`, `--force`) plus one UNVERIFIED_COMMAND for `alpine`. The corrected command is VALID.",
+      "verified_correction": "docker image rm --platform=linux/amd64,linux/ppc64le --force alpine",
+      "correction_checks": [
+        {
+          "command": "docker image rm --platform=linux/amd64,linux/ppc64le --force alpine",
+          "status": "VALID"
+        },
+        {
+          "command": "docker image rm --platform=linux/amd64 alpine",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Upstream source at pinned commit (image_rm.md#L157)",
+          "url": "https://github.com/docker/cli/blob/0fd480722286da80ac4d4210f56102c5b9100efe/docs/reference/commandline/image_rm.md#L157",
+          "note": "The example line and its surrounding `docker image rm` examples at the same commit."
+        },
+        {
+          "label": "docker/cli#7671 (proposed docs correction)",
+          "url": "https://github.com/docker/cli/pull/7671",
+          "note": "Adds `rm` after `image` on line 157. One file changed. OPEN at 2026-12-31T20:51:55Z; mergeable, DCO passing, review required."
+        },
+        {
+          "label": "CmdProof article: Two broken Docker CLI examples",
+          "url": "https://majidasgharitabrizi.github.io/cmdproof/articles/05-two-broken-docker-cli-examples/",
+          "note": "Explains the v0.2.0 UNVERIFIED output, the manual review, and the regression pin for the original and corrected forms."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": "research/real-world/results.json (verification_ledger RW-044); .handoff/growth/mission-03/EVIDENCE/docker-case-study/check-output.txt; .handoff/growth/mission-03/EVIDENCE/docker-case-study/scan-original.json; .handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv (RW-044)."
+        },
+        {
+          "label": "Recorded v0.3.0 rescan evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv row RW-044 records the change from UNVERIFIED to INVALID UNKNOWN_OPTION;UNVERIFIED_COMMAND, and tests/unit/test_mission04_regressions.py pins the behaviour."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "UNVERIFIED",
+          "codes": [
+            "UNVERIFIED_COMMAND"
+          ],
+          "note": "CmdProof 0.2.0 returned UNVERIFIED with three UNVERIFIED_COMMAND findings, not INVALID. The line surfaced among the UNVERIFIED results for image_rm.md and was confirmed as a genuine defect by manual review against Docker CLI source. Detection was partial, not automatic.",
+          "evidence_path": "research/real-world/results.json (verification_ledger, RW-044); .handoff/growth/mission-03/EVIDENCE/docker-case-study/check-output.txt; .handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv (RW-044)"
+        },
+        "v0_3_0": {
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_OPTION",
+              "message": "unknown option '--platform' for 'docker image'",
+              "token": "--platform",
+              "suggestion": null,
+              "confidence": "high"
+            },
+            {
+              "code": "UNKNOWN_OPTION",
+              "message": "unknown option '--force' for 'docker image'",
+              "token": "--force",
+              "suggestion": null,
+              "confidence": "high"
+            },
+            {
+              "code": "UNVERIFIED_COMMAND",
+              "message": "'alpine' is not a modelled subcommand of 'docker image' (it may be a plugin, alias or external subcommand); CmdProof cannot verify it or its arguments",
+              "token": "alpine",
+              "suggestion": null,
+              "confidence": "medium"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine"
+        }
+      },
+      "local_verification": {
+        "command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine",
+        "status": "INVALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in docker spec 29.10.2)",
+        "findings": [
+          {
+            "code": "UNKNOWN_OPTION",
+            "message": "unknown option '--platform' for 'docker image'",
+            "token": "--platform",
+            "suggestion": null,
+            "confidence": "high"
+          },
+          {
+            "code": "UNKNOWN_OPTION",
+            "message": "unknown option '--force' for 'docker image'",
+            "token": "--force",
+            "suggestion": null,
+            "confidence": "high"
+          },
+          {
+            "code": "UNVERIFIED_COMMAND",
+            "message": "'alpine' is not a modelled subcommand of 'docker image' (it may be a plugin, alias or external subcommand); CmdProof cannot verify it or its arguments",
+            "token": "alpine",
+            "suggestion": null,
+            "confidence": "medium"
+          }
+        ]
+      },
+      "playground_preset": {
+        "id": "autopsy-docker-image-platform",
+        "command": "docker image --platform=linux/amd64,linux/ppc64le --force alpine"
+      },
+      "lesson": "UNVERIFIED is not a clean bill of health. In v0.2.0 CmdProof abstained on this broken line and only human review of the abstentions found the missing subcommand; v0.3.0 now reports it as INVALID. The existing playground preset docker-mistake shows the shorter variant, and docker-fixed shows the corrected form.",
+      "share_path": "/autopsy/docker-image-missing-rm/"
+    },
+    {
+      "slug": "git-show-no-stat",
+      "title": "git show HEAD --no-stat: a flag git never had, emitted repeatedly by an AI agent",
+      "category": "real_mistake",
+      "tool": "git",
+      "tool_version": "2.49.0 (spec)",
+      "upstream": {
+        "repository": "anthropics/claude-code",
+        "ref": "#13071",
+        "url": "https://github.com/anthropics/claude-code/issues/13071",
+        "status": "OPEN",
+        "checked_at": "2026-12-31T20:51:55Z",
+        "note": "Issue opened 2025-12-04T14:34:38Z by @eepp; open at check time with 15 comments and labels bug, has repro, platform:linux, area:tools, area:model, area:bash; updated 2026-11-20T16:18:09Z. No fix is confirmed by this check."
+      },
+      "summary": "Claude Code reportedly kept running `git show HEAD --no-stat`. Git has no `--no-stat` option and exits 128. CmdProof reports INVALID UNKNOWN_OPTION for `--no-stat` and suggests the valid `--numstat`; `--stat` and `--numstat` controls are VALID.",
+      "source_urls": [
+        "https://github.com/anthropics/claude-code/issues/13071"
+      ],
+      "attribution": "Public issue anthropics/claude-code#13071 by @eepp (2025-12-04), quoted here in a short sanitized excerpt for technical commentary. Reproduced as problem signal S01 in CmdProof Mission 05. Claude Code and Anthropic are not affiliated with CmdProof; no endorsement is implied.",
+      "original_excerpt": "? Bash(git show HEAD --no-stat)\n?  Error: Exit code 128\nfatal: unrecognized argument: --no-stat",
+      "original_command": "git show HEAD --no-stat",
+      "why_it_happened": "The reporter observed Claude Code 2.0.58 attempting `git show HEAD --no-stat`; git raises exit code 128 with `fatal: unrecognized argument: --no-stat`. The issue says the failed calls waste context, and later comments report the same behaviour across multiple Claude Code versions; one commenter notes a CLAUDE.md rule forbidding `--no-stat` did not stop the model from trying it. The flag looks plausible because git has many `--no-*` negations, but `git show` never defined one for `--stat`.",
+      "syntax_explanation": "`git show` accepts `--stat` (show a diffstat) and `--numstat` (machine-readable line counts), and `--no-patch`/`-s` to suppress diff output. There is no `--no-stat` option in git 2.49.0. CmdProof validates the token against git show's option table, returns INVALID with UNKNOWN_OPTION `--no-stat`, and suggests `--numstat` at medium suggestion confidence. `git show --stat HEAD` and `git show HEAD --numstat` are VALID.",
+      "verified_correction": "Use `git show --stat HEAD` for a diffstat, `git show HEAD --numstat` for line counts, or `git show --no-patch HEAD` to suppress diff output. `--no-stat` does not exist.",
+      "correction_checks": [
+        {
+          "command": "git show --stat HEAD",
+          "status": "VALID"
+        },
+        {
+          "command": "git show HEAD --numstat",
+          "status": "VALID"
+        },
+        {
+          "command": "git show --no-patch HEAD",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Upstream issue anthropics/claude-code#13071",
+          "url": "https://github.com/anthropics/claude-code/issues/13071",
+          "note": "OPEN at 2026-12-31T20:51:55Z; created 2025-12-04T14:34:38Z; 15 comments; updated 2026-11-20T16:18:09Z. Reporter: @eepp, Claude Code 2.0.58."
+        },
+        {
+          "label": "CmdProof Mission 05 reproduction (S01)",
+          "note": "Recorded v0.3.0 checks in .handoff/growth/mission-05/evidence/problems/repro_01_claude_code_git_no_stat.json: `git show HEAD --no-stat` INVALID UNKNOWN_OPTION (suggestion `--numstat`, medium); `git show --stat HEAD` and `git show HEAD --numstat` VALID."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "NOT_RECORDED",
+          "note": "No v0.2.0 run is recorded for this exact command. The problem signal was reproduced with CmdProof 0.3.0 in Mission 05; rather than guess a historical result we mark it NOT_RECORDED.",
+          "evidence_path": null
+        },
+        "v0_3_0": {
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_OPTION",
+              "message": "unknown option '--no-stat' for 'git show'",
+              "token": "--no-stat",
+              "suggestion": "--numstat",
+              "confidence": "high",
+              "suggestion_confidence": "medium"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "git show HEAD --no-stat"
+        }
+      },
+      "local_verification": {
+        "command": "git show HEAD --no-stat",
+        "status": "INVALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in git spec 2.49.0)",
+        "findings": [
+          {
+            "code": "UNKNOWN_OPTION",
+            "message": "unknown option '--no-stat' for 'git show'",
+            "token": "--no-stat",
+            "suggestion": "--numstat",
+            "confidence": "high",
+            "suggestion_confidence": "medium"
+          }
+        ]
+      },
+      "playground_preset": {
+        "id": "autopsy-git-show-no-stat",
+        "command": "git show HEAD --no-stat"
+      },
+      "lesson": "Negation-shaped flags are a common agent hallucination: `--no-stat` reads as valid git because git has many `--no-*` options, yet `git show` rejects it. Validate the flag against the actual subcommand's option list instead of trusting how it sounds.",
+      "share_path": "/autopsy/git-show-no-stat/"
+    },
+    {
+      "slug": "kubectl-patch-raw",
+      "title": "kubectl patch --raw: a tool wrapper used a flag only create/replace/delete accept",
+      "category": "real_mistake",
+      "tool": "kubectl",
+      "tool_version": "1.38.0 (spec)",
+      "upstream": {
+        "repository": "headlamp-k8s/plugins",
+        "ref": "#1629",
+        "url": "https://github.com/headlamp-k8s/plugins/issues/1629",
+        "status": "OPEN",
+        "checked_at": "2026-12-31T20:51:55Z",
+        "note": "Issue opened 2026-12-03T16:38:32Z by @anuraggdubey; open at check time with 0 comments and no labels; updatedAt 2026-12-03T16:38:32Z. No fix is confirmed by this check."
+      },
+      "summary": "Headlamp's ai-cli built `kubectl patch --raw <url> -f -` for PATCH requests. `kubectl patch` has no `--raw` flag, so every PATCH failed, while create, replace and delete do accept `--raw`. CmdProof catches `--raw` as UNKNOWN_OPTION on `kubectl patch` with no suggestion and accepts the valid alternatives.",
+      "source_urls": [
+        "https://github.com/headlamp-k8s/plugins/issues/1629"
+      ],
+      "attribution": "Public issue headlamp-k8s/plugins#1629 by @anuraggdubey (2026-12-03), quoted in a short sanitized excerpt for technical commentary. Reproduced as problem signal S02 in CmdProof Mission 05. Headlamp, Kubernetes and their maintainers are not affiliated with CmdProof; no endorsement is implied.",
+      "original_excerpt": "kubectl patch --raw /api/v1/namespaces/default/pods/x -f -\n\n# Reported result on kubectl v1.36.1:\nerror: unknown flag: --raw",
+      "original_command": "kubectl patch --raw /api/v1/namespaces/default/pods/x -f -",
+      "why_it_happened": "Headlamp's ai-cli turns a PATCH request into `kubectl patch --raw <url> -f -` in `buildKubectlArgs` (`ai-assistant/packages/ai-cli/src/kubectl.ts`). The issue explains that the unit test only asserts the generated argv array, so it never ran kubectl and did not compare the generated flags with kubectl's real option surface. `--raw` is accepted by `kubectl create`, `replace` and `delete`, but not by `kubectl patch`; with `--allow-mutations`, every PATCH fails and the error is returned to the model.",
+      "syntax_explanation": "`kubectl patch` edits a named resource using a patch payload (`-p`/`--patch` and `--type`), not a raw URL. Raw-URI access lives on `kubectl create --raw`, `kubectl replace --raw` and `kubectl delete --raw`; `kubectl patch` has no `--raw` option in kubectl 1.38. CmdProof returns INVALID UNKNOWN_OPTION for `--raw` on `kubectl patch` with no suggestion. `kubectl patch deployment web -p '{\"spec\":{\"replicas\":2}}' --type=merge`, `kubectl replace --raw ...` and `kubectl create --raw ...` are VALID.",
+      "verified_correction": "Use a normal patch, for example `kubectl patch deployment web -p '{\"spec\":{\"replicas\":2}}' --type=merge`, or use `kubectl replace --raw <url> -f -` for a raw PUT. `--raw` is not accepted by `kubectl patch`.",
+      "correction_checks": [
+        {
+          "command": "kubectl patch deployment web -p '{\"spec\":{\"replicas\":2}}' --type=merge",
+          "status": "VALID"
+        },
+        {
+          "command": "kubectl replace --raw /api/v1/namespaces/default/pods/x -f -",
+          "status": "VALID"
+        },
+        {
+          "command": "kubectl create --raw /api/v1/namespaces/default/pods -f -",
+          "status": "VALID"
+        },
+        {
+          "command": "kubectl delete --raw /api/v1/namespaces/default/pods/x",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Upstream issue headlamp-k8s/plugins#1629",
+          "url": "https://github.com/headlamp-k8s/plugins/issues/1629",
+          "note": "OPEN at 2026-12-31T20:51:55Z; created 2026-12-03T16:38:32Z; 0 comments. Reporter: @anuraggdubey; reports kubectl v1.36.1 rejecting `--raw`."
+        },
+        {
+          "label": "CmdProof Mission 05 reproduction (S02)",
+          "note": "Recorded v0.3.0 checks in .handoff/growth/mission-05/evidence/problems/repro_02_headlamp_kubectl_patch_raw.json: `kubectl patch --raw ...` INVALID UNKNOWN_OPTION (no suggestion); `kubectl create/replace/delete --raw ...` and a merge patch VALID."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "NOT_RECORDED",
+          "note": "No v0.2.0 run is recorded for this exact command. The problem signal was reproduced with CmdProof 0.3.0 in Mission 05; the historical result is marked NOT_RECORDED rather than guessed.",
+          "evidence_path": null
+        },
+        "v0_3_0": {
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_OPTION",
+              "message": "unknown option '--raw' for 'kubectl patch'",
+              "token": "--raw",
+              "suggestion": null,
+              "confidence": "high"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "kubectl patch --raw /api/v1/namespaces/default/pods/x -f -"
+        }
+      },
+      "local_verification": {
+        "command": "kubectl patch --raw /api/v1/namespaces/default/pods/x -f -",
+        "status": "INVALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in kubectl spec 1.38.0)",
+        "findings": [
+          {
+            "code": "UNKNOWN_OPTION",
+            "message": "unknown option '--raw' for 'kubectl patch'",
+            "token": "--raw",
+            "suggestion": null,
+            "confidence": "high"
+          }
+        ]
+      },
+      "playground_preset": {
+        "id": "autopsy-kubectl-patch-raw",
+        "command": "kubectl patch --raw /api/v1/namespaces/default/pods/x -f -"
+      },
+      "lesson": "A unit test that asserts an argv array cannot tell you whether the CLI accepts those flags. `--raw` exists one subcommand over; validate the exact subcommand's option surface and add a command-level check to the test.",
+      "share_path": "/autopsy/kubectl-patch-raw/"
+    },
+    {
+      "slug": "pnpm-prod-false-positive",
+      "title": "pnpm install --prod=false: CmdProof v0.2.0 rejected a valid boolean literal",
+      "category": "cmdproof_false_positive",
+      "tool": "pnpm",
+      "tool_version": "12.19.0 (spec); docs pinned at pnpm/pnpm daa59eb",
+      "upstream": null,
+      "summary": "pnpm documents `--prod=false` as an explicit boolean form of `--prod`. CmdProof 0.2.0 returned INVALID_OPTION_VALUE, one of 22 false alerts manually confirmed in the independent holdout. CmdProof 0.3.0 returns VALID.",
+      "source_urls": [
+        "https://github.com/pnpm/pnpm/blob/daa59eba9b606e14fb7f330d730c38e9eed23fad/pnpm/docs/pnpm-cli.md#L34"
+      ],
+      "attribution": "Found in CmdProof's pre-registered independent holdout (M04-001) scanning pnpm/pnpm's docs at commit daa59eba9b606e14fb7f330d730c38e9eed23fad. The documented command is valid pnpm syntax; the wrong verdict was CmdProof's, not an upstream defect.",
+      "original_excerpt": "# pnpm/docs/pnpm-cli.md:34\npnpm install --prod=false      # the same, since v12.4.0",
+      "original_command": "pnpm install --prod=false",
+      "why_it_happened": "pnpm documents `pnpm install --prod=false` and `pnpm install --prod=true` as the explicit boolean forms of `--prod` / `--no-prod`. CmdProof 0.2.0's pnpm spec treated `--prod` as an option that does not accept a value, so the validator raised INVALID_OPTION_VALUE on the `=false` literal. The independent holdout evaluator manually reviewed all 22 INVALID occurrences on the v0.2.0 baseline and confirmed zero genuine defects; M04-001 was one of those 22 false alerts.",
+      "syntax_explanation": "Many boolean CLI options accept an explicit `--flag=true|false` literal; the value attaches to the option rather than becoming a positional argument. CmdProof 0.3.0 parses boolean `=value` literals for this option, so `pnpm install --prod=false` and `pnpm install --prod=true` are both VALID. The whole scanned line in pnpm's docs also carries an inline `# the same, since v12.4.0` comment, but the validated command is the command portion shown above.",
+      "verified_correction": "No correction is needed for the pnpm documentation; the command is valid. The fix was in CmdProof's boolean-option parsing. Users on CmdProof 0.2.0 should upgrade to 0.3.0 or later.",
+      "correction_checks": [
+        {
+          "command": "pnpm install --prod=false",
+          "status": "VALID"
+        },
+        {
+          "command": "pnpm install --prod=true",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "pnpm docs at pinned commit (pnpm-cli.md#L34)",
+          "url": "https://github.com/pnpm/pnpm/blob/daa59eba9b606e14fb7f330d730c38e9eed23fad/pnpm/docs/pnpm-cli.md#L34",
+          "note": "The same block documents `pnpm install --no-prod`, `pnpm install --prod=false  # the same, since v12.4.0`, and `pnpm install --prod=true  # the same as --prod`."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-001: INVALID with code INVALID_OPTION_VALUE, classification SPEC_GAP, verified_defect no. .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json ledger_revalidation.rows[0] replays the same INVALID result on the frozen baseline."
+        },
+        {
+          "label": "Recorded v0.3.0 rescan evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-001 status_after_fix VALID; .handoff/growth/mission-04/holdout/scan_results_v0.3.0.json ledger_revalidation.rows[0] shows status_now VALID, codes_now []."
+        },
+        {
+          "label": "Reliability dashboard",
+          "url": "https://majidasgharitabrizi.github.io/cmdproof/reliability/",
+          "note": "Version-to-version false-alert and holdout results, including the 22/22 reviewed holdout INVALID false alerts on v0.2.0 and zero INVALID on v0.3.0."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "INVALID",
+          "codes": [
+            "INVALID_OPTION_VALUE"
+          ],
+          "note": "Recorded on the immutable v0.2.0 baseline in the independent holdout ledger: M04-001 was INVALID with code INVALID_OPTION_VALUE and was manually classified as a false alert (SPEC_GAP, verified_defect no).",
+          "evidence_path": ".handoff/growth/mission-04/holdout_ledger.csv (M04-001); .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json (ledger_revalidation.rows[0])"
+        },
+        "v0_3_0": {
+          "status": "VALID",
+          "findings": [],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "pnpm install --prod=false"
+        }
+      },
+      "local_verification": {
+        "command": "pnpm install --prod=false",
+        "status": "VALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in pnpm spec 12.19.0)",
+        "findings": []
+      },
+      "playground_preset": {
+        "id": "autopsy-pnpm-prod-false-positive",
+        "command": "pnpm install --prod=false"
+      },
+      "lesson": "A false INVALID on valid syntax is worse than an abstention: it teaches users to ignore the tool. The independent holdout caught it, and the fix generalized to boolean `=value` literals rather than special-casing one command.",
+      "share_path": "/autopsy/pnpm-prod-false-positive/"
+    },
+    {
+      "slug": "git-remote-set-url-arity",
+      "title": "git remote set-url --push upstream DISABLE: CmdProof v0.2.0 required one argument too many",
+      "category": "cmdproof_false_positive",
+      "tool": "git",
+      "tool_version": "2.49.0 (spec)",
+      "upstream": null,
+      "summary": "The activepieces docs show a valid two-operand `git remote set-url --push upstream DISABLE` command. CmdProof 0.2.0's git spec declared the new-URL positional as requiring two values and returned INVALID MISSING_REQUIRED_ARGUMENT. CmdProof 0.3.0 returns VALID.",
+      "source_urls": [
+        "https://github.com/activepieces/activepieces/blob/d5a483092dd1402ba0061dbeea5e8d753b325a86/docs/build-pieces/misc/private-fork.mdx#L61",
+        "https://git-scm.com/docs/git-remote#Documentation/git-remote.txt-remoteset-url"
+      ],
+      "attribution": "Found in CmdProof's pre-registered independent holdout (M04-016) scanning activepieces/activepieces docs at commit d5a483092dd1402ba0061dbeea5e8d753b325a86. The command is valid git syntax; the wrong verdict was CmdProof's, not an upstream documentation defect.",
+      "original_excerpt": "# activepieces/activepieces docs/build-pieces/misc/private-fork.mdx:61\n```bash\ngit remote add upstream git@github.com:activepieces/activepieces.git\ngit remote set-url --push upstream DISABLE\n```",
+      "original_command": "git remote set-url --push upstream DISABLE",
+      "why_it_happened": "The command sets the push URL for the `upstream` remote to the literal string `DISABLE`, a documentation convention for disabling pushes. Git's synopsis is `git remote set-url [--push] <name> <newurl> [<oldurl>]`: one new URL is required and the old URL is optional. CmdProof 0.2.0's git spec wrongly defined the `newurl` positional with min_count=2 and max_count=2, requiring an extra argument, so it returned INVALID MISSING_REQUIRED_ARGUMENT for a valid command with only a remote name and one URL.",
+      "syntax_explanation": "`--push` selects the push URL, `upstream` is the remote name, and `DISABLE` is the new URL; no old URL is needed when there is only one push URL to replace. CmdProof 0.3.0's git spec gives `newurl` min_count=1 and max_count=1 with an optional `oldurl`, so the same command is VALID. This was one of the 22/22 holdout INVALID occurrences manually confirmed as false alerts on the v0.2.0 baseline.",
+      "verified_correction": "No correction is needed for the command; the git syntax is valid. The fix was in CmdProof's git spec positional arity. Users on CmdProof 0.2.0 should upgrade to 0.3.0 or later.",
+      "correction_checks": [
+        {
+          "command": "git remote set-url --push upstream DISABLE",
+          "status": "VALID"
+        },
+        {
+          "command": "git remote set-url upstream DISABLE",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Upstream docs at pinned commit (private-fork.mdx#L61)",
+          "url": "https://github.com/activepieces/activepieces/blob/d5a483092dd1402ba0061dbeea5e8d753b325a86/docs/build-pieces/misc/private-fork.mdx#L61",
+          "note": "A fenced bash block shows `git remote add upstream ...` followed by `git remote set-url --push upstream DISABLE`."
+        },
+        {
+          "label": "git remote set-url documentation",
+          "url": "https://git-scm.com/docs/git-remote#Documentation/git-remote.txt-remoteset-url",
+          "note": "Synopsis: `git remote set-url [--push] <name> <newurl> [<oldurl>]`; the old URL is optional."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-016: INVALID with code MISSING_REQUIRED_ARGUMENT, classification SPEC_GAP, verified_defect no. .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json ledger_revalidation.rows[15] replays INVALID MISSING_REQUIRED_ARGUMENT."
+        },
+        {
+          "label": "Recorded v0.3.0 rescan evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-016 status_after_fix VALID; .handoff/growth/mission-04/holdout/scan_results_v0.3.0.json ledger_revalidation.rows[15] shows status_now VALID, codes_now []."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "INVALID",
+          "codes": [
+            "MISSING_REQUIRED_ARGUMENT"
+          ],
+          "note": "Recorded on the immutable v0.2.0 baseline in the independent holdout ledger: M04-016 was INVALID with code MISSING_REQUIRED_ARGUMENT and was manually classified as a false alert (SPEC_GAP, verified_defect no).",
+          "evidence_path": ".handoff/growth/mission-04/holdout_ledger.csv (M04-016); .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json (ledger_revalidation.rows[15])"
+        },
+        "v0_3_0": {
+          "status": "VALID",
+          "findings": [],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "git remote set-url --push upstream DISABLE"
+        }
+      },
+      "local_verification": {
+        "command": "git remote set-url --push upstream DISABLE",
+        "status": "VALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in git spec 2.49.0)",
+        "findings": []
+      },
+      "lesson": "Spec arity errors produce confident INVALID verdicts on valid commands. Curated examples missed this; the independent holdout plus manual review caught it and turned it into a spec fix.",
+      "share_path": "/autopsy/git-remote-set-url-arity/"
+    },
+    {
+      "slug": "pnpm-jest-shorthand",
+      "title": "pnpm jest: INVALID in v0.2.0, UNVERIFIED in v0.3.0 — still not verified",
+      "category": "cmdproof_false_positive",
+      "tool": "pnpm",
+      "tool_version": "12.19.0 (spec); docs pinned at pnpm/pnpm daa59eb",
+      "upstream": null,
+      "summary": "`pnpm jest` is documented shorthand for running a project-installed jest binary. CmdProof 0.2.0 returned INVALID UNKNOWN_SUBCOMMAND; v0.3.0 now abstains with UNVERIFIED UNVERIFIED_COMMAND. The false INVALID is gone, but the command remains outside what a global static spec can verify.",
+      "source_urls": [
+        "https://github.com/pnpm/pnpm/blob/daa59eba9b606e14fb7f330d730c38e9eed23fad/pnpm/docs/cli/exec.md#L18"
+      ],
+      "attribution": "Found in CmdProof's pre-registered independent holdout (M04-004) scanning pnpm/pnpm's docs at commit daa59eba9b606e14fb7f330d730c38e9eed23fad. The command is valid in project context; the initial INVALID verdict was CmdProof's error, and the remaining UNVERIFIED status is an honest scope limit.",
+      "original_excerpt": "# pnpm/docs/cli/exec.md (the `exec` part is optional)\npnpm jest",
+      "original_command": "pnpm jest",
+      "why_it_happened": "pnpm's exec documentation explains that `pnpm exec jest` can be shortened to `pnpm jest` when the command does not conflict with a built-in pnpm command. `jest` is a third-party dependency installed in the project, not a built-in pnpm subcommand, and no global spec can enumerate every binary a project might install. CmdProof 0.2.0 reported INVALID UNKNOWN_SUBCOMMAND for `jest`; the holdout review classified it OUT_OF_SCOPE (false alert). CmdProof 0.3.0 changed unknown pnpm subcommands to UNVERIFIED UNVERIFIED_COMMAND, so it no longer blocks the command but still cannot verify it.",
+      "syntax_explanation": "When the first positional after a package manager is not a built-in subcommand, pnpm can dispatch to a locally installed package binary or a package.json script. Without project context CmdProof 0.3.0 cannot know whether `jest` is installed, so it emits a warning-level UNVERIFIED_COMMAND with suggestion `test` (medium confidence). The explicit form `pnpm exec jest` is VALID because `exec` is a modelled subcommand.",
+      "verified_correction": "No upstream correction is needed; `pnpm jest` is valid in a project that has jest installed. For a form CmdProof can verify as VALID, use `pnpm exec jest`. Treat UNVERIFIED for a project-local binary as an abstention, not an error.",
+      "correction_checks": [
+        {
+          "command": "pnpm exec jest",
+          "status": "VALID"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "pnpm docs at pinned commit (cli/exec.md)",
+          "url": "https://github.com/pnpm/pnpm/blob/daa59eba9b606e14fb7f330d730c38e9eed23fad/pnpm/docs/cli/exec.md#L18",
+          "note": "Documents that the `exec` part is optional when the command does not conflict with a built-in pnpm command, with the example `pnpm jest`."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-004: INVALID with code UNKNOWN_SUBCOMMAND, classification OUT_OF_SCOPE, verified_defect no (project-defined binary or script). .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json ledger_revalidation.rows[3] replays INVALID UNKNOWN_SUBCOMMAND."
+        },
+        {
+          "label": "Recorded v0.3.0 rescan evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/holdout_ledger.csv row M04-004 status_after_fix UNVERIFIED UNVERIFIED_COMMAND; .handoff/growth/mission-04/holdout/scan_results_v0.3.0.json ledger_revalidation.rows[3] shows status_now UNVERIFIED, codes_now [UNVERIFIED_COMMAND]."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "INVALID",
+          "codes": [
+            "UNKNOWN_SUBCOMMAND"
+          ],
+          "note": "Recorded on the immutable v0.2.0 baseline in the independent holdout ledger: M04-004 was INVALID with code UNKNOWN_SUBCOMMAND and was manually classified as a false alert (OUT_OF_SCOPE, verified_defect no).",
+          "evidence_path": ".handoff/growth/mission-04/holdout_ledger.csv (M04-004); .handoff/growth/mission-04/holdout/scan_results_v0.2.0.json (ledger_revalidation.rows[3])"
+        },
+        "v0_3_0": {
+          "status": "UNVERIFIED",
+          "findings": [
+            {
+              "code": "UNVERIFIED_COMMAND",
+              "message": "'jest' is not a modelled subcommand of 'pnpm' (it may be a plugin, alias or external subcommand); CmdProof cannot verify it or its arguments",
+              "token": "jest",
+              "suggestion": "test",
+              "confidence": "medium",
+              "suggestion_confidence": "medium"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "pnpm jest"
+        }
+      },
+      "local_verification": {
+        "command": "pnpm jest",
+        "status": "UNVERIFIED",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in pnpm spec 12.19.0)",
+        "findings": [
+          {
+            "code": "UNVERIFIED_COMMAND",
+            "message": "'jest' is not a modelled subcommand of 'pnpm' (it may be a plugin, alias or external subcommand); CmdProof cannot verify it or its arguments",
+            "token": "jest",
+            "suggestion": "test",
+            "confidence": "medium",
+            "suggestion_confidence": "medium"
+          }
+        ]
+      },
+      "lesson": "Project-defined binaries and scripts are outside a global spec. Turning a false INVALID into an honest UNVERIFIED is progress, but the tool should say plainly that it still cannot check the command — and show the explicit `pnpm exec jest` form that it can verify.",
+      "share_path": "/autopsy/pnpm-jest-shorthand/"
+    },
+    {
+      "slug": "git-imerge-external-subcommand",
+      "title": "git imerge diagram: a third-party git subcommand CmdProof v0.3.0 still calls INVALID",
+      "category": "cmdproof_false_positive",
+      "tool": "git",
+      "tool_version": "2.49.0 (spec)",
+      "upstream": null,
+      "summary": "`git imerge` is a third-party Git extension, not a typo. CmdProof 0.2.0 called it INVALID UNKNOWN_SUBCOMMAND, and v0.3.0 still calls it INVALID in default strict mode, suggesting `merge` at high confidence. It is one of the five known residual false alerts listed on the reliability dashboard.",
+      "source_urls": [
+        "https://github.com/tldr-pages/tldr/blob/da6387bb381128e914f2ac09100e2bc46d1a6970/pages/common/git-imerge.md#L17"
+      ],
+      "attribution": "Found in CmdProof's Mission 03 30-repository study (RW-100) scanning tldr-pages/tldr at commit da6387bb381128e914f2ac09100e2bc46d1a6970. The tldr page explicitly describes the external git-imerge tool; the INVALID verdict is a known CmdProof limitation, not an upstream documentation defect.",
+      "original_excerpt": "# tldr-pages/tldr pages/common/git-imerge.md:17\n- Show ASCII diagram of in-progress merge or rebase:\n\n`git imerge diagram`",
+      "original_command": "git imerge diagram",
+      "why_it_happened": "`git imerge` is a third-party Git extension (git-imerge) that adds an external subcommand; the tldr page identifies that external tool. CmdProof validates only git's built-in command surface, so `imerge` looks like a misspelled built-in subcommand. On v0.2.0 it returned INVALID UNKNOWN_SUBCOMMAND. The Mission 03 review classified it OUT_OF_SCOPE (verified_defect no) and did not treat it as an upstream documentation defect. CmdProof 0.3.0 still returns INVALID UNKNOWN_SUBCOMMAND in standalone check and is listed among the known residual false alerts in default strict mode.",
+      "syntax_explanation": "Git dispatches unknown subcommands to `git-<name>` executables on PATH, so `git imerge` works when git-imerge is installed. A static validator that cannot see installed tools cannot distinguish a missing typo from an external subcommand. CmdProof v0.3.0 applies a suggestion-confidence threshold (>80% similarity) for some suggestions, but `imerge` is similar enough to `merge` that it still suggests `merge` at high confidence and keeps the strict INVALID verdict. This remains a documented trade-off rather than a fixed case.",
+      "verified_correction": "No correction is needed for the tldr page; `git imerge diagram` is valid when the third-party git-imerge extension is installed. There is no documented workaround that makes CmdProof v0.3.0 validate an external git subcommand as VALID in default strict mode; this page records the limitation rather than hiding it.",
+      "evidence": [
+        {
+          "label": "tldr page at pinned commit (git-imerge.md#L17)",
+          "url": "https://github.com/tldr-pages/tldr/blob/da6387bb381128e914f2ac09100e2bc46d1a6970/pages/common/git-imerge.md#L17",
+          "note": "Page text identifies git-imerge as an external tool and lists `git imerge diagram` as its example."
+        },
+        {
+          "label": "Recorded v0.2.0 evidence (local, private research workspace)",
+          "note": "research/real-world/results.json verification_ledger RW-100: c_proof_status_before INVALID, c_proof_codes UNKNOWN_SUBCOMMAND, classification OUT_OF_SCOPE, verified_defect no. .handoff/growth/mission-03/REAL_WORLD_FINDINGS.csv row RW-100."
+        },
+        {
+          "label": "Recorded v0.3.0 regression evidence (local, private research workspace)",
+          "note": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv row RW-100 records INVALID UNKNOWN_SUBCOMMAND -> INVALID UNKNOWN_SUBCOMMAND, resolved_false_alert no, root_cause_fix 'external git subcommands remain strict trade-off'."
+        },
+        {
+          "label": "Reliability dashboard: residual known false alerts",
+          "url": "https://majidasgharitabrizi.github.io/cmdproof/reliability/",
+          "note": "research/reliability/v0.3.0.json lists 5 residual known false alerts, including 'git imerge diagram / continue / finish (3): third-party git-imerge external subcommand, close typo-like suggestion'."
+        }
+      ],
+      "detection": {
+        "v0_2_0": {
+          "status": "INVALID",
+          "codes": [
+            "UNKNOWN_SUBCOMMAND"
+          ],
+          "note": "Recorded in the Mission 03 30-repository study: `git imerge diagram` was INVALID with code UNKNOWN_SUBCOMMAND and was manually classified as OUT_OF_SCOPE (not an upstream documentation defect).",
+          "evidence_path": "research/real-world/results.json (verification_ledger RW-100); .handoff/growth/mission-03/REAL_WORLD_FINDINGS.csv (RW-100)"
+        },
+        "v0_3_0": {
+          "status": "INVALID",
+          "findings": [
+            {
+              "code": "UNKNOWN_SUBCOMMAND",
+              "message": "unknown subcommand 'imerge' for 'git'",
+              "token": "imerge",
+              "suggestion": "merge",
+              "confidence": "high",
+              "suggestion_confidence": "high"
+            }
+          ],
+          "checked_at": "2026-12-31T20:47:23Z",
+          "command": "git imerge diagram"
+        }
+      },
+      "local_verification": {
+        "command": "git imerge diagram",
+        "status": "INVALID",
+        "source": "actual .venv cmdproof check run at 2026-12-31T20:47:23Z (cmdproof 0.3.0, built-in git spec 2.49.0)",
+        "findings": [
+          {
+            "code": "UNKNOWN_SUBCOMMAND",
+            "message": "unknown subcommand 'imerge' for 'git'",
+            "token": "imerge",
+            "suggestion": "merge",
+            "confidence": "high",
+            "suggestion_confidence": "high"
+          }
+        ]
+      },
+      "lesson": "External subcommands, project-local binaries and commands removed by newer tool versions are the boundary of a global static spec. Publishing the residual false alerts is part of the product: an abstention or documented limitation is more trustworthy than a confident wrong INVALID suggestion.",
+      "share_path": "/autopsy/git-imerge-external-subcommand/"
+    }
+  ]
+}

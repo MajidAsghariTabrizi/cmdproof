@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import importlib.util
 import json
 import posixpath
 import re
@@ -49,6 +50,36 @@ PLAYGROUND_TOC = (
     "</ul></details>"
 )
 
+# Mission 07 app pages: challenge (3 routes), report card, autopsy, knowledge.
+CHALLENGE_SRC_DIR = ROOT / "scripts" / "challenge"
+CHALLENGE_PAGES = {
+    "challenge": (
+        "scripts/challenge/index.html",
+        "Challenge",
+        "How well do you really know the terminal? 10 commands, 60 seconds, no terminal — plus a daily challenge and a Bring Your Own Agent comparison",
+    ),
+    "challenge/daily": (
+        "scripts/challenge/daily.html",
+        "Daily challenge",
+        "CmdProof daily terminal knowledge challenge — deterministic from the UTC date, no account needed",
+    ),
+    "challenge/agent": (
+        "scripts/challenge/agent.html",
+        "Bring your own agent",
+        "Compare your terminal command knowledge with any AI agent through a machine-readable challenge prompt and structured answer import",
+    ),
+}
+REPORT_CARD_SRC_DIR = ROOT / "scripts" / "report-card"
+AUTOPSY_SRC_DIR = ROOT / "scripts" / "autopsy"
+KNOWLEDGE_SRC_DIR = ROOT / "scripts" / "knowledge"
+APP_ASSET_DIRS = {
+    "challenge": CHALLENGE_SRC_DIR,
+    "report-card": REPORT_CARD_SRC_DIR,
+    "autopsy": AUTOPSY_SRC_DIR,
+    "knowledge": KNOWLEDGE_SRC_DIR,
+}
+APP_ASSET_SUFFIXES = {".css", ".js", ".json", ".svg", ".png", ".ico", ".txt", ".webmanifest"}
+
 NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
     (
         "Getting started",
@@ -56,6 +87,12 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
             ("index", "Home", "CmdProof — a type checker for terminal commands"),
             ("quickstart", "Quick start", "Install CmdProof and validate your first command"),
             ("playground", "Playground", "Try CmdProof in your browser — no install, commands stay local"),
+            ("challenge", "Challenge", "How well do you really know the terminal? 10 commands, 60 seconds, no terminal"),
+            ("challenge/daily", "Daily challenge", "A deterministic daily terminal knowledge challenge — no account, no backend"),
+            ("challenge/agent", "Bring your own agent", "Compare your terminal knowledge with any AI agent using a machine-readable challenge prompt"),
+            ("report-card", "Report card", "How reliable are the commands in your README? Private browser-side validation"),
+            ("autopsy", "Command autopsy", "Real command mistakes, verified corrections and CmdProof's own false positives"),
+            ("knowledge", "Knowledge base", "How verified command knowledge is derived from the specs and verified examples"),
             ("examples", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
             ("faq", "FAQ", "Frequently asked questions about CmdProof"),
         ],
@@ -94,6 +131,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
         "Reference",
         [
             ("cli-reference", "CLI reference", "Every CmdProof command, option and exit code"),
+            ("python-api", "Python API", "validate_command, build_correction, scan_text and the stable public Python API"),
             ("configuration", "Configuration", "Policies, severity thresholds, exclusions, changed-line filtering and GitHub reporting"),
             ("supported-commands", "Supported commands", "The nine built-in version-aware CLI specifications"),
             ("comparison", "Comparison", "How CmdProof relates to ShellCheck, tldr, explainshell and other tools"),
@@ -101,6 +139,9 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
             ("reliability", "Reliability dashboard", "Version-to-version reliability metrics from curated benchmarks, historical regression and independent holdout evaluation"),
             ("research", "Research", "How often do AI coding agents generate invalid CLI commands?"),
             ("research/real-world", "Real-world CLI docs study", "State of CLI Command Reliability in Open Source: 30 pinned repositories scanned with CmdProof 0.2.0"),
+            ("research/intelligence", "Terminal Intelligence Index", "An independent evaluation harness and methodology for CLI syntax knowledge and version awareness"),
+            ("research/intelligence/methodology", "Intelligence methodology", "Datasets, leakage controls, metrics and participant protocol for the Terminal Intelligence Index"),
+            ("research/contracts", "Machine-readable CLI contracts", "What exists, what is missing, and a small export and compatibility-diff proof of concept"),
             ("limitations", "Limitations", "What CmdProof does not do"),
             ("architecture", "Architecture", "How the parser, specs, validator and outputs fit together"),
             ("security", "Security", "Security policy and threat model summary"),
@@ -134,6 +175,12 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "index": ("site-src/index.md", None, None),
     "quickstart": ("QUICKSTART.md", "Quick start", "Install CmdProof and validate your first command"),
     "playground": ("scripts/playground/content.html", "Playground", "Try CmdProof in your browser — no install, commands stay local"),
+    "challenge": CHALLENGE_PAGES["challenge"],
+    "challenge/daily": CHALLENGE_PAGES["challenge/daily"],
+    "challenge/agent": CHALLENGE_PAGES["challenge/agent"],
+    "report-card": ("scripts/report-card/content.html", "Report card", "How reliable are the commands in your README? Private, browser-side validation with real CmdProof results and downloadable reports"),
+    "autopsy": ("scripts/autopsy/cases.json", "Command autopsy", "Curated real command mistakes, independently verified corrections, upstream status and CmdProof's own false positives"),
+    "knowledge": ("scripts/knowledge/render.py", "Knowledge base", "How verified command knowledge is derived from the specs, what is curated and verified, and what remains a limitation"),
     "examples": ("site-src/examples.md", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
     "faq": ("docs/FAQ.md", "FAQ", "Frequently asked questions about CmdProof"),
     "github-actions": ("docs/GITHUB_ACTIONS.md", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in PR comments"),
@@ -157,6 +204,7 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "validate-git-commands": ("docs/guides/validate-git-commands.md", "Validate git commands without running them", "Catch misspelled git subcommands and options without executing them"),
     "validate-pytest-commands": ("docs/guides/validate-pytest-commands.md", "Validate pytest commands without running your test suite", "Check pytest invocations before starting your test suite"),
     "cli-reference": ("site-src/cli-reference.md", "CLI reference", "Every CmdProof command, option and exit code"),
+    "python-api": ("docs/PYTHON_API.md", "Python API", "validate_command, build_correction, scan_text and the stable public Python API"),
     "configuration": ("site-src/configuration.md", "Configuration", "Policies, severity thresholds, exclusions, changed-line filtering and GitHub reporting"),
     "supported-commands": ("docs/COMMAND_SPECIFICATIONS.md", "Supported commands", "The nine built-in version-aware CLI specifications and provenance rules"),
     "comparison": ("docs/COMPARISON.md", "Comparison with adjacent tools", "A factual comparison of CmdProof with ShellCheck, tldr, explainshell, shell linters and agent guardrails"),
@@ -165,6 +213,9 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "research": ("research/report.md", "Command reliability research", "How often do AI coding agents generate invalid CLI commands? A reproducible research project"),
     "research/real-world": ("research/real-world/report.md", "State of CLI Command Reliability in Open Source", "A pinned-snapshot field study of documentation commands in 30 open-source repositories with CmdProof 0.2.0"),
     "research/real-world/methodology": ("research/real-world/methodology.md", "Real-world CLI docs study — methodology", "Sampling, classifier rules, verification protocol and threats to validity for the 30-repository field study"),
+    "research/intelligence": ("research/intelligence/report.md", "Terminal Intelligence Index", "An independent evaluation harness and methodology for how accurately AI systems understand CLI syntax and version-dependent behavior"),
+    "research/intelligence/methodology": ("research/intelligence/methodology.md", "Terminal Intelligence Index — methodology", "Datasets, leakage controls, metrics and participant protocol for the Terminal Intelligence Index"),
+    "research/contracts": ("research/contracts/report.md", "Machine-readable CLI contracts", "A landscape review and small proof of concept for machine-readable contracts between CLI producers and AI consumers"),
     "limitations": ("site-src/limitations.md", "Limitations", "What CmdProof does not do: sandboxing, compound shell syntax, coverage and integration caveats"),
     "architecture": ("ARCHITECTURE.md", "Architecture", "How the parser, specification registry, validator and outputs fit together"),
     "security": ("SECURITY.md", "Security", "Security policy, supported versions and vulnerability reporting"),
@@ -462,10 +513,14 @@ PAGE_TEMPLATE = """<!doctype html>
 
 def build_nav(current_slug: str) -> str:
     parts: list[str] = []
+    exact_nav = any(slug == current_slug for _, items in NAV for slug, _, _ in items)
     for group, items in NAV:
         parts.append('<div class="group"><p class="group-title">' + html.escape(group) + "</p><ul>")
         for slug, title, _ in items:
-            current = ' aria-current="page"' if slug == current_slug else ""
+            is_current = slug == current_slug or (
+                not exact_nav and current_slug.startswith(slug + "/") and slug in ("autopsy", "challenge")
+            )
+            current = ' aria-current="page"' if is_current else ""
             parts.append(f'<li><a href="{rel_link(current_slug, slug)}"{current}>{html.escape(title)}</a></li>')
         parts.append("</ul></div>")
     return "\n".join(parts)
@@ -529,6 +584,11 @@ def inject_home_playground_cta(body: str) -> str:
     marker = '<p class="hero-actions">'
     if marker not in body:
         print("warning: home hero-actions block not found; playground CTA not injected", file=sys.stderr)
+        return body
+    end = body.find("</p>", body.find(marker))
+    block = body[body.find(marker):end] if end > 0 else ""
+    if 'href="playground/"' in block or "href=\"playground/\"" in block:
+        # The home page authors its hero explicitly (Mission 07); keep it as-is.
         return body
     href = rel_link("index", PLAYGROUND_SLUG)
     cta = f'{marker}\n<a class="btn primary" href="{href}">Try the live playground — no install</a>'
@@ -696,6 +756,71 @@ private research workspace.</p>
     return body, toc
 
 
+def render_app_html(template: str, slug: str, wheel_ok: bool) -> str:
+    """Render an app-page HTML fragment with the standard placeholders."""
+    root = asset_prefix(slug).rstrip("/") or "."
+    replacements = {
+        "{{ROOT}}": root,
+        "{{VERSION}}": read_package_version(),
+        "{{PYODIDE_VERSION}}": PLAYGROUND_PYODIDE_VERSION,
+        "{{PYODIDE_BASE}}": PLAYGROUND_PYODIDE_BASE,
+        "{{WHEEL_URL}}": f"{root}/assets/playground/{playground_wheel_name()}",
+        "{{WHEEL_AVAILABLE}}": "true" if wheel_ok else "false",
+    }
+    rendered = template
+    for key, value in replacements.items():
+        rendered = rendered.replace(key, value)
+    if "{{" in rendered:
+        raise RuntimeError(f"Unreplaced placeholder in {slug} content")
+    return rendered
+
+
+def bundle_app_assets(out_dir: Path) -> list[str]:
+    """Copy static assets for the Mission 07 app pages into assets/<app>/."""
+    copied: list[str] = []
+    for app, src_dir in APP_ASSET_DIRS.items():
+        if not src_dir.is_dir():
+            continue
+        dest_dir = out_dir / "assets" / app
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        for src in sorted(src_dir.rglob("*")):
+            if not src.is_file():
+                continue
+            if src.suffix.lower() not in APP_ASSET_SUFFIXES:
+                continue
+            rel = src.relative_to(src_dir)
+            target = dest_dir / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target)
+            copied.append(f"assets/{app}/{rel.as_posix()}")
+    return copied
+
+
+def _load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load module {name} from {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_dynamic_pages() -> dict[str, dict]:
+    """Pages rendered by helper modules (autopsy cases, knowledge base)."""
+    pages: dict[str, dict] = {}
+    autopsy_render = AUTOPSY_SRC_DIR / "render.py"
+    if autopsy_render.is_file():
+        module = _load_module("cmdproof_site_autopsy", autopsy_render)
+        for page in module.get_pages():
+            pages[page["slug"]] = page
+    knowledge_render = KNOWLEDGE_SRC_DIR / "render.py"
+    if knowledge_render.is_file():
+        module = _load_module("cmdproof_site_knowledge", knowledge_render)
+        page = module.render_knowledge_page()
+        pages[page["slug"]] = page
+    return pages
+
+
 def bundle_playground_assets(asset_dir: Path, wheel: Path | None, require_wheel: bool) -> tuple[bool, bool]:
     """Copy playground CSS/JS/worker and (when available) the cmdproof wheel. Returns (assets_ok, wheel_ok)."""
     for name in PLAYGROUND_STATIC_FILES:
@@ -762,6 +887,7 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
         assets_ok.add(f"assets/playground/{name}")
     if pg_wheel_ok:
         assets_ok.add(f"assets/playground/{playground_wheel_name()}")
+    assets_ok.update(bundle_app_assets(out_dir))
     rel_data_dir = out_dir / "reliability" / "data"
     rel_data_dir.mkdir(parents=True, exist_ok=True)
     for rel_file in sorted(RELIABILITY_DIR.glob("*.json")):
@@ -772,14 +898,31 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
     search_index: list[dict] = []
     built_pages: list[str] = []
     missing_sources: list[str] = []
-    for slug, (src_rel, title_override, desc_override) in PAGE_SOURCES.items():
-        src = ROOT / src_rel
-        if not src.is_file():
+    dynamic_pages = load_dynamic_pages()
+    page_plan: list[tuple[str, tuple[str | None, str | None, str | None]]] = list(PAGE_SOURCES.items())
+    for dyn_slug in dynamic_pages:
+        if dyn_slug not in PAGE_SOURCES:
+            page_plan.append((dyn_slug, (None, None, None)))
+    for slug, (src_rel, title_override, desc_override) in page_plan:
+        src = ROOT / src_rel if src_rel else None
+        if src_rel is not None and (src is None or not src.is_file()):
             missing_sources.append(src_rel)
             continue
-        if slug == PLAYGROUND_SLUG:
+        if slug in dynamic_pages:
+            page = dynamic_pages[slug]
+            title = title_override or page.get("title") or NAV_TITLES.get(slug) or slug
+            description = desc_override or page.get("description") or f"CmdProof documentation: {title}"
+            body = page["body_html"]
+            toc = page.get("toc", "")
+        elif slug == PLAYGROUND_SLUG:
             body = render_playground_html(src.read_text(encoding="utf-8"), wheel_ok=pg_wheel_ok)
             toc = PLAYGROUND_TOC
+        elif slug in CHALLENGE_PAGES:
+            body = render_app_html(src.read_text(encoding="utf-8"), slug, wheel_ok=pg_wheel_ok)
+            toc = ""
+        elif slug == "report-card":
+            body = render_app_html(src.read_text(encoding="utf-8"), slug, wheel_ok=pg_wheel_ok)
+            toc = ""
         elif slug == RELIABILITY_SLUG:
             body, toc = render_reliability_html()
         else:
@@ -793,8 +936,9 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
             toc = rewrite_html_links(toc, src_rel, slug)
             if toc:
                 toc = '<details class="toc"><summary>On this page</summary>' + toc + "</details>"
-        title = title_override or NAV_TITLES.get(slug) or slug
-        description = desc_override or f"CmdProof documentation: {title}"
+        if slug not in dynamic_pages:
+            title = title_override or NAV_TITLES.get(slug) or slug
+            description = desc_override or f"CmdProof documentation: {title}"
         canonical = SITE_BASE + ("" if slug == "index" else slug + "/")
         root_prefix = asset_prefix(slug).rstrip("/") or "."
         if slug == "index":
@@ -805,6 +949,22 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
                 f'<link rel="stylesheet" href="{root_prefix}/assets/playground/playground.css">\n'
                 f'<script defer src="{root_prefix}/assets/playground/playground.js"></script>'
             )
+        elif slug in CHALLENGE_PAGES:
+            extra_head = (
+                f'<link rel="stylesheet" href="{root_prefix}/assets/challenge/challenge.css">\n'
+                f'<script defer src="{root_prefix}/assets/challenge/challenge.js"></script>'
+            )
+        elif slug == "report-card":
+            extra_head = (
+                f'<link rel="stylesheet" href="{root_prefix}/assets/report-card/report-card.css">\n'
+                f'<script defer src="{root_prefix}/assets/report-card/report-card.js"></script>'
+            )
+        elif slug == "autopsy" or slug.startswith("autopsy/"):
+            if (AUTOPSY_SRC_DIR / "autopsy.css").is_file():
+                extra_head = f'<link rel="stylesheet" href="{root_prefix}/assets/autopsy/autopsy.css">'
+        elif slug == "knowledge":
+            if (KNOWLEDGE_SRC_DIR / "knowledge.css").is_file():
+                extra_head = f'<link rel="stylesheet" href="{root_prefix}/assets/knowledge/knowledge.css">'
         nav = build_nav(slug)
         page_html = PAGE_TEMPLATE.format(
             root=root_prefix,
@@ -866,7 +1026,7 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
             href = html.unescape(m.group(1))
             if href.startswith(("http://", "https://", "mailto:", "data:", "#", "//")):
                 continue
-            path = unquote(href.split("#", 1)[0])
+            path = unquote(href.split("#", 1)[0].split("?", 1)[0])
             if not path:
                 continue
             candidate = (pf.parent / path).resolve()

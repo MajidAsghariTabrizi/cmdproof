@@ -1,0 +1,793 @@
+{
+  "schema_version": "cmdproof-challenge-bank-v1",
+  "title": "Can you beat CmdProof? — verified question bank",
+  "description": "24 original terminal-knowledge questions whose options and answers were verified statically with CmdProof against the versioned specs in specs/<tool>/spec.json. No command in this bank is executed by the challenge.",
+  "tool": "CmdProof",
+  "question_count": 24,
+  "questions": [
+    {
+      "id": "q01",
+      "type": "spot_broken",
+      "tool": "pytest",
+      "tool_version": "9.0.2",
+      "prompt": "Which of these pytest commands is broken?",
+      "options": [
+        {"id": "A", "text": "pytest -q"},
+        {"id": "B", "text": "pytest --verbsoe"},
+        {"id": "C", "text": "pytest -x"},
+        {"id": "D", "text": "pytest --maxfail=1"}
+      ],
+      "answer": "B",
+      "explanation": "--verbsoe is a misspelling of --verbose. CmdProof reports an unknown option for pytest 9.0.2 and suggests --verbose. The other three commands use valid pytest options: -q (quiet), -x (stop on the first failure) and --maxfail=1.",
+      "evidence": {
+        "spec_path": "specs/pytest/spec.json",
+        "reference": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+        "verified_version": "9.0.2",
+        "note": "Validated with CmdProof validate_command against specs/pytest/spec.json (pytest 9.0.2); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "pytest -q", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pytest --verbsoe", "expected_status": "INVALID", "role": "correct"},
+          {"command": "pytest -x", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pytest --maxfail=1", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q02",
+      "type": "hallucinated_flag",
+      "tool": "pytest",
+      "tool_version": "9.0.2",
+      "prompt": "Which flag does NOT exist for pytest 9.0.2?",
+      "options": [
+        {"id": "A", "text": "--fail-fast"},
+        {"id": "B", "text": "-x"},
+        {"id": "C", "text": "--maxfail=1"},
+        {"id": "D", "text": "--last-failed"}
+      ],
+      "answer": "A",
+      "explanation": "pytest stops on the first failure with -x (or --exitfirst). There is no --fail-fast option in pytest 9.0.2 or the bundled xdist and cov options in the spec. --maxfail=N limits the number of failures, and --last-failed reruns failures from the previous run.",
+      "evidence": {
+        "spec_path": "specs/pytest/spec.json",
+        "reference": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+        "verified_version": "9.0.2",
+        "note": "Probe commands in verification.commands show the three real flags VALID and the hallucinated flag INVALID against specs/pytest/spec.json."
+      },
+      "verification": {
+        "commands": [
+          {"command": "pytest --fail-fast", "expected_status": "INVALID", "role": "correct"},
+          {"command": "pytest -x", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pytest --maxfail=1", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pytest --last-failed", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q03",
+      "type": "fix_invalid",
+      "tool": "pytest",
+      "tool_version": "9.0.2",
+      "prompt": "CmdProof reports that --maxfail requires a value. Which correction makes the command valid?",
+      "base_command": "pytest --maxfail",
+      "options": [
+        {"id": "A", "text": "pytest --maxfail=1"},
+        {"id": "B", "text": "pytest --maxfail"},
+        {"id": "C", "text": "pytest --max-fail=1"},
+        {"id": "D", "text": "pytest --maxfail=1 --fail-fast"}
+      ],
+      "answer": "A",
+      "explanation": "--maxfail takes a count, so pytest --maxfail=1 is valid. The unchanged command and the --max-fail spelling are invalid, and --fail-fast is not a pytest option, so the only valid correction is A.",
+      "evidence": {
+        "spec_path": "specs/pytest/spec.json",
+        "reference": "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+        "verified_version": "9.0.2",
+        "note": "Base command is verified INVALID (missing value) and option A VALID against specs/pytest/spec.json; B-D are INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "pytest --maxfail", "expected_status": "INVALID", "role": "control"},
+          {"command": "pytest --maxfail=1", "expected_status": "VALID", "role": "correct"},
+          {"command": "pytest --maxfail", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "pytest --max-fail=1", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "pytest --maxfail=1 --fail-fast", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["missing-value", "fix"]
+    },
+    {
+      "id": "q04",
+      "type": "spot_broken",
+      "tool": "git",
+      "tool_version": "2.49.0",
+      "prompt": "Which of these git commands is broken?",
+      "options": [
+        {"id": "A", "text": "git status --porcelian"},
+        {"id": "B", "text": "git status -s"},
+        {"id": "C", "text": "git log --oneline -n 5"},
+        {"id": "D", "text": "git diff --staged"}
+      ],
+      "answer": "A",
+      "explanation": "--porcelian is a misspelling of --porcelain. CmdProof reports an unknown option for git status. git status -s, git log --oneline -n 5 and git diff --staged are all valid git 2.49.0 commands.",
+      "evidence": {
+        "spec_path": "specs/git/spec.json",
+        "reference": "https://git-scm.com/docs/git-status",
+        "verified_version": "2.49.0",
+        "note": "Validated with CmdProof validate_command against specs/git/spec.json (git 2.49.0); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "git status --porcelian", "expected_status": "INVALID", "role": "correct"},
+          {"command": "git status -s", "expected_status": "VALID", "role": "distractor"},
+          {"command": "git log --oneline -n 5", "expected_status": "VALID", "role": "distractor"},
+          {"command": "git diff --staged", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q05",
+      "type": "hallucinated_flag",
+      "tool": "git",
+      "tool_version": "2.49.0",
+      "prompt": "Which flag does NOT exist for git log in git 2.49.0?",
+      "options": [
+        {"id": "A", "text": "--oneline"},
+        {"id": "B", "text": "--author=octocat"},
+        {"id": "C", "text": "--json"},
+        {"id": "D", "text": "--max-count=5"}
+      ],
+      "answer": "C",
+      "explanation": "git log has no --json flag; it formats commits with --format or --pretty (the GitHub CLI has --json on commands such as gh pr list). --oneline, --author=<pattern> and --max-count=<n> are valid git log options.",
+      "evidence": {
+        "spec_path": "specs/git/spec.json",
+        "reference": "https://git-scm.com/docs/git-log",
+        "verified_version": "2.49.0",
+        "note": "Probe commands in verification.commands show --oneline, --author, --max-count VALID and --json INVALID against specs/git/spec.json (git 2.49.0)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "git log --oneline", "expected_status": "VALID", "role": "distractor"},
+          {"command": "git log --author=octocat", "expected_status": "VALID", "role": "distractor"},
+          {"command": "git log --json", "expected_status": "INVALID", "role": "correct"},
+          {"command": "git log --max-count=5", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q06",
+      "type": "fix_invalid",
+      "tool": "git",
+      "tool_version": "2.49.0",
+      "prompt": "CmdProof reports that -m requires a value. Which correction makes the command valid?",
+      "base_command": "git commit -m",
+      "options": [
+        {"id": "A", "text": "git commit --message"},
+        {"id": "B", "text": "git commit -m \"fix parser\""},
+        {"id": "C", "text": "git commit --message-text \"fix parser\""},
+        {"id": "D", "text": "git commit -m"}
+      ],
+      "answer": "B",
+      "explanation": "-m and its long form --message take the commit message as a value, so git commit -m \"fix parser\" is valid. Both --message and -m are missing their value, and --message-text is not a git commit option (the spec lists --message as the long form).",
+      "evidence": {
+        "spec_path": "specs/git/spec.json",
+        "reference": "https://git-scm.com/docs/git-commit",
+        "verified_version": "2.49.0",
+        "note": "Base command verified INVALID (missing value) and option B VALID against specs/git/spec.json; A, C and D are INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "git commit -m", "expected_status": "INVALID", "role": "control"},
+          {"command": "git commit --message", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "git commit -m \"fix parser\"", "expected_status": "VALID", "role": "correct"},
+          {"command": "git commit --message-text \"fix parser\"", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "git commit -m", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["missing-value", "fix"]
+    },
+    {
+      "id": "q07",
+      "type": "spot_broken",
+      "tool": "docker",
+      "tool_version": "29.10.2",
+      "prompt": "Which of these Docker commands is broken?",
+      "options": [
+        {"id": "A", "text": "docker ps -a"},
+        {"id": "B", "text": "docker run --rm -it ubuntu bash"},
+        {"id": "C", "text": "docker ps --formt json"},
+        {"id": "D", "text": "docker logs --tail 100 web"}
+      ],
+      "answer": "C",
+      "explanation": "--formt is a misspelling of --format; docker ps --format json is valid. docker ps -a, docker run --rm -it ubuntu bash and docker logs --tail 100 web are valid Docker 29.10.2 commands.",
+      "evidence": {
+        "spec_path": "specs/docker/spec.json",
+        "reference": "https://docs.docker.com/reference/cli/docker/container/ls/",
+        "verified_version": "29.10.2",
+        "note": "Validated with CmdProof validate_command against specs/docker/spec.json (Docker 29.10.2); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "docker ps -a", "expected_status": "VALID", "role": "distractor"},
+          {"command": "docker run --rm -it ubuntu bash", "expected_status": "VALID", "role": "distractor"},
+          {"command": "docker ps --formt json", "expected_status": "INVALID", "role": "correct"},
+          {"command": "docker logs --tail 100 web", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q08",
+      "type": "hallucinated_flag",
+      "tool": "docker",
+      "tool_version": "29.10.2",
+      "prompt": "Which flag does NOT exist for docker ps in Docker 29.10.2?",
+      "options": [
+        {"id": "A", "text": "--format"},
+        {"id": "B", "text": "-a"},
+        {"id": "C", "text": "-q"},
+        {"id": "D", "text": "--json"}
+      ],
+      "answer": "D",
+      "explanation": "docker ps has no --json boolean flag; JSON output is requested through --format json (or a Go template). -a/--all, -q/--quiet and --format are valid docker ps options.",
+      "evidence": {
+        "spec_path": "specs/docker/spec.json",
+        "reference": "https://docs.docker.com/reference/cli/docker/container/ls/",
+        "verified_version": "29.10.2",
+        "note": "Probe commands in verification.commands show -a, -q and --format json VALID and --json INVALID against specs/docker/spec.json (Docker 29.10.2)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "docker ps --format json", "expected_status": "VALID", "role": "distractor"},
+          {"command": "docker ps -a", "expected_status": "VALID", "role": "distractor"},
+          {"command": "docker ps -q", "expected_status": "VALID", "role": "distractor"},
+          {"command": "docker ps --json", "expected_status": "INVALID", "role": "correct"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q09",
+      "type": "fix_invalid",
+      "tool": "docker",
+      "tool_version": "29.10.2",
+      "prompt": "CmdProof reports that --no-cache is unknown for docker run. Which correction makes the command valid?",
+      "base_command": "docker run --no-cache nginx",
+      "options": [
+        {"id": "A", "text": "docker run --rm nginx"},
+        {"id": "B", "text": "docker run --no-cache nginx"},
+        {"id": "C", "text": "docker run --no-cach nginx"},
+        {"id": "D", "text": "docker run --no-cache=true nginx"}
+      ],
+      "answer": "A",
+      "explanation": "--no-cache is a docker build flag, not a docker run flag; removing it gives the valid docker run --rm nginx. The other options keep the unknown flag (or a misspelling of it), so CmdProof still reports an unknown option.",
+      "evidence": {
+        "spec_path": "specs/docker/spec.json",
+        "reference": "https://docs.docker.com/reference/cli/docker/container/run/",
+        "verified_version": "29.10.2",
+        "note": "Base command verified INVALID (--no-cache is not in docker run); option A VALID and B-D INVALID against specs/docker/spec.json. docker build --no-cache is a valid build flag in the same spec."
+      },
+      "verification": {
+        "commands": [
+          {"command": "docker run --no-cache nginx", "expected_status": "INVALID", "role": "control"},
+          {"command": "docker run --rm nginx", "expected_status": "VALID", "role": "correct"},
+          {"command": "docker run --no-cache nginx", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "docker run --no-cach nginx", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "docker run --no-cache=true nginx", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["wrong-subcommand-flag", "fix"]
+    },
+    {
+      "id": "q10",
+      "type": "spot_broken",
+      "tool": "kubectl",
+      "tool_version": "1.38.0",
+      "prompt": "Which of these kubectl commands is broken?",
+      "options": [
+        {"id": "A", "text": "kubectl get pods -o wide"},
+        {"id": "B", "text": "kubectl get pods -A"},
+        {"id": "C", "text": "kubectl get pods --all-namespace"},
+        {"id": "D", "text": "kubectl logs --tail=100 web"}
+      ],
+      "answer": "C",
+      "explanation": "The full flag is --all-namespaces (short form -A); --all-namespace is an unknown option for kubectl get. kubectl get pods -o wide, kubectl get pods -A and kubectl logs --tail=100 web are valid kubectl 1.38.0 commands.",
+      "evidence": {
+        "spec_path": "specs/kubectl/spec.json",
+        "reference": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/",
+        "verified_version": "1.38.0",
+        "note": "Validated with CmdProof validate_command against specs/kubectl/spec.json (kubectl 1.38.0); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "kubectl get pods -o wide", "expected_status": "VALID", "role": "distractor"},
+          {"command": "kubectl get pods -A", "expected_status": "VALID", "role": "distractor"},
+          {"command": "kubectl get pods --all-namespace", "expected_status": "INVALID", "role": "correct"},
+          {"command": "kubectl logs --tail=100 web", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q11",
+      "type": "hallucinated_flag",
+      "tool": "kubectl",
+      "tool_version": "1.38.0",
+      "prompt": "Which flag does NOT exist for kubectl logs in kubectl 1.38.0?",
+      "options": [
+        {"id": "A", "text": "--follow-all"},
+        {"id": "B", "text": "--tail=100"},
+        {"id": "C", "text": "--since=1h"},
+        {"id": "D", "text": "-f"}
+      ],
+      "answer": "A",
+      "explanation": "Following a pod's log stream uses -f / --follow; there is no --follow-all flag (--all-containers and -l/--selector handle multiple containers or pods). --tail=<n>, --since=<duration> and -f are valid kubectl logs options.",
+      "evidence": {
+        "spec_path": "specs/kubectl/spec.json",
+        "reference": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+        "verified_version": "1.38.0",
+        "note": "Probe commands in verification.commands show --tail, --since and -f VALID and --follow-all INVALID against specs/kubectl/spec.json (kubectl 1.38.0)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "kubectl logs --follow-all web", "expected_status": "INVALID", "role": "correct"},
+          {"command": "kubectl logs --tail=100 web", "expected_status": "VALID", "role": "distractor"},
+          {"command": "kubectl logs --since=1h web", "expected_status": "VALID", "role": "distractor"},
+          {"command": "kubectl logs -f web", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q12",
+      "type": "fix_invalid",
+      "tool": "kubectl",
+      "tool_version": "1.38.0",
+      "prompt": "CmdProof reports that -n requires a value. Which correction makes the command valid?",
+      "base_command": "kubectl get pods -n",
+      "options": [
+        {"id": "A", "text": "kubectl get pods --namespace"},
+        {"id": "B", "text": "kubectl get pods -n kube-system"},
+        {"id": "C", "text": "kubectl get pods --namespaces kube-system"},
+        {"id": "D", "text": "kubectl get pods -n"}
+      ],
+      "answer": "B",
+      "explanation": "-n (and its long form --namespace) requires a namespace value, so kubectl get pods -n kube-system is valid. --namespace and -n without a value are incomplete, and --namespaces is not a valid flag.",
+      "evidence": {
+        "spec_path": "specs/kubectl/spec.json",
+        "reference": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/",
+        "verified_version": "1.38.0",
+        "note": "Base command verified INVALID (missing value) and option B VALID against specs/kubectl/spec.json; A, C and D are INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "kubectl get pods -n", "expected_status": "INVALID", "role": "control"},
+          {"command": "kubectl get pods --namespace", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "kubectl get pods -n kube-system", "expected_status": "VALID", "role": "correct"},
+          {"command": "kubectl get pods --namespaces kube-system", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "kubectl get pods -n", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["missing-value", "fix"]
+    },
+    {
+      "id": "q13",
+      "type": "spot_broken",
+      "tool": "gh",
+      "tool_version": "2.96.0",
+      "prompt": "Which of these GitHub CLI commands is broken?",
+      "options": [
+        {"id": "A", "text": "gh pr list --state open"},
+        {"id": "B", "text": "gh pr list --stae open"},
+        {"id": "C", "text": "gh pr view 123 --web"},
+        {"id": "D", "text": "gh pr create --fill"}
+      ],
+      "answer": "B",
+      "explanation": "--stae is a misspelling of --state; CmdProof reports an unknown option for gh pr list and suggests --state. gh pr list --state open, gh pr view 123 --web and gh pr create --fill are valid gh 2.96.0 commands.",
+      "evidence": {
+        "spec_path": "specs/gh/spec.json",
+        "reference": "https://cli.github.com/manual/gh_pr_list",
+        "verified_version": "2.96.0",
+        "note": "Validated with CmdProof validate_command against specs/gh/spec.json (gh 2.96.0); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "gh pr list --state open", "expected_status": "VALID", "role": "distractor"},
+          {"command": "gh pr list --stae open", "expected_status": "INVALID", "role": "correct"},
+          {"command": "gh pr view 123 --web", "expected_status": "VALID", "role": "distractor"},
+          {"command": "gh pr create --fill", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q14",
+      "type": "hallucinated_flag",
+      "tool": "gh",
+      "tool_version": "2.96.0",
+      "prompt": "Which flag does NOT exist for gh pr create in gh 2.96.0?",
+      "options": [
+        {"id": "A", "text": "--draft"},
+        {"id": "B", "text": "--title"},
+        {"id": "C", "text": "--fail-fast"},
+        {"id": "D", "text": "--fill"}
+      ],
+      "answer": "C",
+      "explanation": "--fail-fast belongs to gh pr checks, not gh pr create. gh pr create does support --draft, --title, --body, --fill and related options.",
+      "evidence": {
+        "spec_path": "specs/gh/spec.json",
+        "reference": "https://cli.github.com/manual/gh_pr_create",
+        "verified_version": "2.96.0",
+        "note": "Probe commands in verification.commands show --draft, --title and --fill VALID and --fail-fast INVALID against specs/gh/spec.json (gh 2.96.0). --fail-fast is listed for gh pr checks in the same spec."
+      },
+      "verification": {
+        "commands": [
+          {"command": "gh pr create --draft", "expected_status": "VALID", "role": "distractor"},
+          {"command": "gh pr create --title \"Fix typo\"", "expected_status": "VALID", "role": "distractor"},
+          {"command": "gh pr create --fail-fast", "expected_status": "INVALID", "role": "correct"},
+          {"command": "gh pr create --fill", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q15",
+      "type": "fix_invalid",
+      "tool": "gh",
+      "tool_version": "2.96.0",
+      "prompt": "CmdProof reports that --body requires a value. Which correction makes the command valid?",
+      "base_command": "gh pr create --title \"Fix typo\" --body",
+      "options": [
+        {"id": "A", "text": "gh pr create --title \"Fix typo\" --body"},
+        {"id": "B", "text": "gh pr create --title \"Fix typo\" --body-file"},
+        {"id": "C", "text": "gh pr create --title \"Fix typo\" --body \"Fixes the typo\""},
+        {"id": "D", "text": "gh pr create --title \"Fix typo\" --body-text \"Fixes the typo\""}
+      ],
+      "answer": "C",
+      "explanation": "--body takes the pull request description as a string, so --body \"Fixes the typo\" completes the command. The unchanged command and --body-file are missing values, and --body-text is not a gh pr create flag (the file variant is --body-file).",
+      "evidence": {
+        "spec_path": "specs/gh/spec.json",
+        "reference": "https://cli.github.com/manual/gh_pr_create",
+        "verified_version": "2.96.0",
+        "note": "Base command verified INVALID (missing value) and option C VALID against specs/gh/spec.json; A, B and D are INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "gh pr create --title \"Fix typo\" --body", "expected_status": "INVALID", "role": "control"},
+          {"command": "gh pr create --title \"Fix typo\" --body", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "gh pr create --title \"Fix typo\" --body-file", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "gh pr create --title \"Fix typo\" --body \"Fixes the typo\"", "expected_status": "VALID", "role": "correct"},
+          {"command": "gh pr create --title \"Fix typo\" --body-text \"Fixes the typo\"", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["missing-value", "fix"]
+    },
+    {
+      "id": "q16",
+      "type": "hallucinated_flag",
+      "tool": "npm",
+      "tool_version": "11.21.3",
+      "prompt": "Which flag does NOT exist for npm install in npm 11.21.3?",
+      "options": [
+        {"id": "A", "text": "--save-dev"},
+        {"id": "B", "text": "--save-dv"},
+        {"id": "C", "text": "--save-exact"},
+        {"id": "D", "text": "--omit=dev"}
+      ],
+      "answer": "B",
+      "explanation": "--save-dv is a misspelling of --save-dev (-D). npm 11.21.3 accepts --save-dev, --save-exact and --omit=dev for npm install, and CmdProof rejects --save-dv as an unknown option.",
+      "evidence": {
+        "spec_path": "specs/npm/spec.json",
+        "reference": "https://docs.npmjs.com/cli/v11/commands/npm-install",
+        "verified_version": "11.21.3",
+        "note": "Probe commands in verification.commands show --save-dev, --save-exact and --omit=dev VALID and --save-dv INVALID against specs/npm/spec.json (npm 11.21.3)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "npm install --save-dev eslint", "expected_status": "VALID", "role": "distractor"},
+          {"command": "npm install --save-dv eslint", "expected_status": "INVALID", "role": "correct"},
+          {"command": "npm install --save-exact react", "expected_status": "VALID", "role": "distractor"},
+          {"command": "npm install --omit=dev", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q17",
+      "type": "spot_broken",
+      "tool": "npm",
+      "tool_version": "11.21.3",
+      "prompt": "Which of these npm commands is broken?",
+      "options": [
+        {"id": "A", "text": "npm install --save-dev eslint"},
+        {"id": "B", "text": "npm ci --omit=dev"},
+        {"id": "C", "text": "npm install --save-pro eslint"},
+        {"id": "D", "text": "npm run build"}
+      ],
+      "answer": "C",
+      "explanation": "--save-pro is not an npm option; the real flag is --save-prod (-P, the default). npm install --save-dev eslint, npm ci --omit=dev and npm run build are valid npm 11.21.3 commands.",
+      "evidence": {
+        "spec_path": "specs/npm/spec.json",
+        "reference": "https://docs.npmjs.com/cli/v11/commands/npm-install",
+        "verified_version": "11.21.3",
+        "note": "Validated with CmdProof validate_command against specs/npm/spec.json (npm 11.21.3); all four options checked in verification.commands."
+      },
+      "verification": {
+        "commands": [
+          {"command": "npm install --save-dev eslint", "expected_status": "VALID", "role": "distractor"},
+          {"command": "npm ci --omit=dev", "expected_status": "VALID", "role": "distractor"},
+          {"command": "npm install --save-pro eslint", "expected_status": "INVALID", "role": "correct"},
+          {"command": "npm run build", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q18",
+      "type": "hallucinated_flag",
+      "tool": "uv",
+      "tool_version": "0.14.0",
+      "prompt": "Which flag does NOT exist for uv add in uv 0.14.0?",
+      "options": [
+        {"id": "A", "text": "--dev"},
+        {"id": "B", "text": "--group"},
+        {"id": "C", "text": "--optional"},
+        {"id": "D", "text": "--save-dev"}
+      ],
+      "answer": "D",
+      "explanation": "uv adds development dependencies with --dev (or --group dev), not npm's --save-dev. --dev, --group and --optional are valid uv add flags in uv 0.14.0.",
+      "evidence": {
+        "spec_path": "specs/uv/spec.json",
+        "reference": "https://docs.astral.sh/uv/reference/cli/#uv-add",
+        "verified_version": "0.14.0",
+        "note": "Probe commands in verification.commands show --dev, --group and --optional VALID and --save-dev INVALID against specs/uv/spec.json (uv 0.14.0)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "uv add --dev pytest", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv add --group dev pytest", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv add --optional docs mkdocs", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv add --save-dev pytest", "expected_status": "INVALID", "role": "correct"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q19",
+      "type": "fix_invalid",
+      "tool": "uv",
+      "tool_version": "0.14.0",
+      "prompt": "CmdProof reports that --frozen-lockfile is unknown for uv sync. Which correction makes the command valid?",
+      "base_command": "uv sync --frozen-lockfile",
+      "options": [
+        {"id": "A", "text": "uv sync --frozen"},
+        {"id": "B", "text": "uv sync --frozen-lockfile"},
+        {"id": "C", "text": "uv sync --frozen-lock"},
+        {"id": "D", "text": "uv sync --locked-file"}
+      ],
+      "answer": "A",
+      "explanation": "--frozen-lockfile is a pnpm flag, not a uv flag. uv sync uses --frozen (or --locked) to require the existing lockfile, so uv sync --frozen is the valid correction; the other options still contain unknown options.",
+      "evidence": {
+        "spec_path": "specs/uv/spec.json",
+        "reference": "https://docs.astral.sh/uv/reference/cli/#uv-sync",
+        "verified_version": "0.14.0",
+        "note": "Base command verified INVALID and option A VALID against specs/uv/spec.json (uv 0.14.0); B-D are INVALID. --locked is also VALID in the same spec."
+      },
+      "verification": {
+        "commands": [
+          {"command": "uv sync --frozen-lockfile", "expected_status": "INVALID", "role": "control"},
+          {"command": "uv sync --frozen", "expected_status": "VALID", "role": "correct"},
+          {"command": "uv sync --frozen-lockfile", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "uv sync --frozen-lock", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "uv sync --locked-file", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["wrong-tool-flag", "fix"]
+    },
+    {
+      "id": "q20",
+      "type": "spot_broken",
+      "tool": "uv",
+      "tool_version": "0.14.0",
+      "prompt": "Which of these uv commands is broken?",
+      "options": [
+        {"id": "A", "text": "uv run pytest"},
+        {"id": "B", "text": "uv add --dev pytest"},
+        {"id": "C", "text": "uv pip install -r requirements.txt"},
+        {"id": "D", "text": "uv run --with-rich python script.py"}
+      ],
+      "answer": "D",
+      "explanation": "--with-rich is parsed as an unknown single option; the valid spelling is --with rich (two tokens). uv run pytest, uv add --dev pytest and uv pip install -r requirements.txt are valid uv 0.14.0 commands.",
+      "evidence": {
+        "spec_path": "specs/uv/spec.json",
+        "reference": "https://docs.astral.sh/uv/reference/cli/#uv-run",
+        "verified_version": "0.14.0",
+        "note": "Validated with CmdProof validate_command against specs/uv/spec.json (uv 0.14.0); option D INVALID and A-C VALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "uv run pytest", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv add --dev pytest", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv pip install -r requirements.txt", "expected_status": "VALID", "role": "distractor"},
+          {"command": "uv run --with-rich python script.py", "expected_status": "INVALID", "role": "correct"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["option-spelling", "options"]
+    },
+    {
+      "id": "q21",
+      "type": "hallucinated_flag",
+      "tool": "python",
+      "tool_version": "3.14.3",
+      "prompt": "Which flag does NOT exist for the python 3.14.3 interpreter?",
+      "options": [
+        {"id": "A", "text": "-B"},
+        {"id": "B", "text": "--no-bytecode"},
+        {"id": "C", "text": "-u"},
+        {"id": "D", "text": "-X"}
+      ],
+      "answer": "B",
+      "explanation": "Python disables writing .pyc files with the short flag -B; there is no --no-bytecode long flag. -u (unbuffered), -X (implementation-specific option) and -B are valid python 3.14.3 flags.",
+      "evidence": {
+        "spec_path": "specs/python/spec.json",
+        "reference": "https://docs.python.org/3/using/cmdline.html",
+        "verified_version": "3.14.3",
+        "note": "Probe commands in verification.commands show -B, -u and -X VALID and --no-bytecode INVALID against specs/python/spec.json (python 3.14.3)."
+      },
+      "verification": {
+        "commands": [
+          {"command": "python -B script.py", "expected_status": "VALID", "role": "distractor"},
+          {"command": "python --no-bytecode script.py", "expected_status": "INVALID", "role": "correct"},
+          {"command": "python -u script.py", "expected_status": "VALID", "role": "distractor"},
+          {"command": "python -X dev script.py", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["flags", "hallucination"]
+    },
+    {
+      "id": "q22",
+      "type": "fix_invalid",
+      "tool": "python",
+      "tool_version": "3.14.3",
+      "prompt": "CmdProof reports that --unbuffered is unknown for python. Which correction makes the command valid?",
+      "base_command": "python --unbuffered script.py",
+      "options": [
+        {"id": "A", "text": "python --unbuffered script.py"},
+        {"id": "B", "text": "python --no-buffer script.py"},
+        {"id": "C", "text": "python -u script.py"},
+        {"id": "D", "text": "python -U script.py"}
+      ],
+      "answer": "C",
+      "explanation": "Unbuffered mode is the short flag -u; python has no --unbuffered or --no-buffer long flags, and -U is not accepted by Python 3. So python -u script.py is the valid correction.",
+      "evidence": {
+        "spec_path": "specs/python/spec.json",
+        "reference": "https://docs.python.org/3/using/cmdline.html",
+        "verified_version": "3.14.3",
+        "note": "Base command verified INVALID and option C VALID against specs/python/spec.json (python 3.14.3); A, B and D are INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "python --unbuffered script.py", "expected_status": "INVALID", "role": "control"},
+          {"command": "python --unbuffered script.py", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "python --no-buffer script.py", "expected_status": "INVALID", "role": "distractor"},
+          {"command": "python -u script.py", "expected_status": "VALID", "role": "correct"},
+          {"command": "python -U script.py", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["flag-spelling", "fix"]
+    },
+    {
+      "id": "q23",
+      "type": "spot_broken",
+      "tool": "pnpm",
+      "tool_version": "12.19.0",
+      "prompt": "Which of these pnpm commands is broken?",
+      "options": [
+        {"id": "A", "text": "pnpm add vitest --save-dv"},
+        {"id": "B", "text": "pnpm install --frozen-lockfile"},
+        {"id": "C", "text": "pnpm add -D vitest"},
+        {"id": "D", "text": "pnpm dlx create-vite"}
+      ],
+      "answer": "A",
+      "explanation": "--save-dv is a misspelling of --save-dev (-D). pnpm 12.19.0 accepts pnpm add -D vitest, pnpm install --frozen-lockfile and pnpm dlx create-vite.",
+      "evidence": {
+        "spec_path": "specs/pnpm/spec.json",
+        "reference": "https://pnpm.io/cli/add",
+        "verified_version": "12.19.0",
+        "note": "Validated with CmdProof validate_command against specs/pnpm/spec.json (pnpm 12.19.0); option A INVALID and B-D VALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "pnpm add vitest --save-dv", "expected_status": "INVALID", "role": "correct"},
+          {"command": "pnpm install --frozen-lockfile", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pnpm add -D vitest", "expected_status": "VALID", "role": "distractor"},
+          {"command": "pnpm dlx create-vite", "expected_status": "VALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "easy",
+      "tags": ["typo", "options"]
+    },
+    {
+      "id": "q24",
+      "type": "fix_invalid",
+      "tool": "pnpm",
+      "tool_version": "12.19.0",
+      "prompt": "CmdProof reports that --frozen-lockfil is unknown for pnpm install. Which correction makes the command valid?",
+      "base_command": "pnpm install --frozen-lockfil",
+      "options": [
+        {"id": "A", "text": "pnpm install --frozen-lockfile"},
+        {"id": "B", "text": "pnpm install --frozen"},
+        {"id": "C", "text": "pnpm install --lockfile-frozen"},
+        {"id": "D", "text": "pnpm install --frozen-lockfil"}
+      ],
+      "answer": "A",
+      "explanation": "The pnpm flag is spelled --frozen-lockfile. pnpm 12.19.0 has no --frozen or --lockfile-frozen option in the verified spec (CmdProof reports those as UNVERIFIED, not VALID), and the original typo stays INVALID, so A is the only verified-valid correction.",
+      "evidence": {
+        "spec_path": "specs/pnpm/spec.json",
+        "reference": "https://pnpm.io/cli/install",
+        "verified_version": "12.19.0",
+        "note": "Base command verified INVALID; option A VALID; options B and C UNVERIFIED (unknown options outside the verified spec, not approved); option D INVALID."
+      },
+      "verification": {
+        "commands": [
+          {"command": "pnpm install --frozen-lockfil", "expected_status": "INVALID", "role": "control"},
+          {"command": "pnpm install --frozen-lockfile", "expected_status": "VALID", "role": "correct"},
+          {"command": "pnpm install --frozen", "expected_status": "UNVERIFIED", "role": "distractor"},
+          {"command": "pnpm install --lockfile-frozen", "expected_status": "UNVERIFIED", "role": "distractor"},
+          {"command": "pnpm install --frozen-lockfil", "expected_status": "INVALID", "role": "distractor"}
+        ]
+      },
+      "verification_status": "verified",
+      "difficulty": "medium",
+      "tags": ["typo", "fix"]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+/* Scoped styles for the Command Autopsy pages (/autopsy/ and /autopsy/<case>/). */
+.autopsy{--autopsy-green:#3fb950;--autopsy-red:#f85149;--autopsy-amber:#d29922;--autopsy-blue:#58a6ff}
+.autopsy a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.autopsy-hero{margin:0 0 1.6em}
+.autopsy-eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.autopsy-hero h1{font-size:2.1rem;line-height:1.15;margin:.15em 0 .45em;letter-spacing:-.02em}
+.autopsy-lead{font-size:1.08rem;line-height:1.6;color:#c9d4df;max-width:76ch;margin:.2em 0 1em}
+.autopsy-breadcrumb{font-size:13.5px;margin:0 0 1.1em}
+.autopsy-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.55;border:1px solid var(--border);background:var(--panel);color:var(--text);text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+a.autopsy-badge:hover{text-decoration:none;border-color:var(--accent)}
+.autopsy-badge-valid{color:#7ee787;border-color:#2ea043;background:rgba(46,160,67,.16)}
+.autopsy-badge-invalid{color:#ffa198;border-color:#f85149;background:rgba(248,81,73,.16)}
+.autopsy-badge-unverified{color:#e3b341;border-color:#9e6a03;background:rgba(210,153,34,.18)}
+.autopsy-badge-open{color:#79c0ff;border-color:#1f6feb;background:rgba(56,139,253,.16)}
+.autopsy-badge-neutral{color:#c9d1d9;border-color:#484f58;background:#21262d}
+.autopsy-badge-real{color:#79c0ff;border-color:#1f6feb;background:rgba(56,139,253,.14)}
+.autopsy-badge-fp{color:#d2a8ff;border-color:#8957e5;background:rgba(137,87,229,.18)}
+.autopsy-badge-tool{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-weight:500;color:var(--muted)}
+.autopsy-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1.4em 0;padding:0}
+.autopsy-stats div{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.autopsy-stats dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0;font-weight:700}
+.autopsy-stats dd{margin:2px 0 0;font-size:1.7rem;font-weight:700;color:var(--text);line-height:1.2}
+.autopsy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:1.2em 0}
+.autopsy-card{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.autopsy-card-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+.autopsy-card h3{margin:.1em 0 .2em;font-size:1.08rem;line-height:1.35}
+.autopsy-card h3 a{color:var(--text)}
+.autopsy-card h3 a:hover{color:var(--accent);text-decoration:underline}
+.autopsy-card p{margin:.2em 0;color:#c9d4df;font-size:14.5px}
+.autopsy-card-meta{display:grid;gap:4px;margin:6px 0 0;font-size:13px}
+.autopsy-card-meta div{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.autopsy-card-meta dt{color:var(--muted);font-weight:600;min-width:96px}
+.autopsy-card-meta dd{margin:0}
+.autopsy-card-more{margin-top:auto;padding-top:6px}
+.autopsy-more{font-weight:600}
+.autopsy-muted{color:var(--muted);font-size:13.5px}
+.autopsy-count{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted);vertical-align:middle}
+.autopsy-meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:1.1em 0;font-size:14px}
+.autopsy-meta dt{color:var(--muted);font-weight:600}
+.autopsy-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.autopsy-caption{color:var(--muted);font-size:13px;margin:.2em 0 .4em}
+.autopsy-callout{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px;margin:1em 0}
+.autopsy-callout-warn{border-left-color:var(--autopsy-amber);background:rgba(210,153,34,.09)}
+.autopsy-list,.autopsy-checks,.autopsy-evidence,.autopsy-try-list{padding-left:1.25em;margin:.8em 0}
+.autopsy-list li,.autopsy-checks li,.autopsy-evidence li,.autopsy-try-list li{margin:.4em 0}
+.autopsy-checks,.autopsy-try-list{list-style:none;padding-left:0}
+.autopsy-try-list li{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.autopsy-evidence li{margin:.7em 0}
+.autopsy-evidence-note{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.autopsy-attribution{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px}
+.autopsy-table-wrap{overflow-x:auto;margin:1em 0;border:1px solid var(--border);border-radius:10px}
+.autopsy table{display:table;width:100%;border-collapse:collapse;margin:0;font-size:14px}
+.autopsy-table-wrap table{border:0}
+.autopsy-table-wrap table th,.autopsy-table-wrap table td{border-left:0;border-right:0}
+.autopsy-table-wrap table tr:last-child th,.autopsy-table-wrap table tr:last-child td{border-bottom:0}
+.autopsy-findings{min-width:640px}
+.autopsy-detection{min-width:700px}
+.autopsy-glance{min-width:900px}
+.autopsy th[scope="row"]{background:transparent;font-weight:600}
+.autopsy pre{max-width:100%}
+@media (max-width:900px){
+  .autopsy-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .autopsy-hero h1{font-size:1.7rem}
+  .autopsy-meta{grid-template-columns:1fr;gap:2px 0}
+  .autopsy-meta dt{margin-top:8px}
+  .autopsy-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .autopsy *{scroll-behavior:auto}
+}

@@ -99,7 +99,7 @@ Action (annotations, job summary and optional PR comment):
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.1
   with:
     paths: docs
     policy: block-invalid

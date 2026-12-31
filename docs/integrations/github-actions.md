@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: .
           policy: block-invalid
@@ -41,7 +41,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+  - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
     with:
       paths: .
       policy: block-invalid

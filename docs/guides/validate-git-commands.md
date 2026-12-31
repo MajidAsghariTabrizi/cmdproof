@@ -98,7 +98,7 @@ execution; correct `INVALID` results and revalidate; treat `UNVERIFIED` and
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.1
   with:
     paths: docs
     policy: block-invalid

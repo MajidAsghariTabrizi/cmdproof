@@ -274,7 +274,7 @@ and `McpToolset.get_tools()` returned all five CmdProof tools.
 Root `action.yml` (composite):
 
 ```yaml
-- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.1
   with:
     paths: |
       README.md
@@ -302,7 +302,7 @@ exclusions (`exclude`), and `severity-threshold` (`info`/`warning`/`error`). See
 ```yaml
 repos:
   - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: cmdproof-scan
 ```

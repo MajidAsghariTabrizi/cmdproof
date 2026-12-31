@@ -223,7 +223,155 @@
     return li;
   }
 
-  function renderResult(result) {
+
+  function badgeFor(status) {
+    var st = String(status || "UNKNOWN");
+    return el("span", "pg-badge " + st.toLowerCase(), st);
+  }
+
+  function addCopyButton(pre, text, label) {
+    var btn = el("button", "copy-btn", "Copy");
+    btn.type = "button";
+    btn.setAttribute("data-label", "Copy");
+    btn.setAttribute("aria-label", label || "Copy text");
+    btn.addEventListener("click", function () { copyText(text, btn); });
+    pre.appendChild(btn);
+  }
+
+  function optionReason(option) {
+    return option.reason || "";
+  }
+
+  function renderCorrection(correction, result) {
+    if (!correction) return null;
+    var options = Array.isArray(correction.options) ? correction.options : [];
+    var steps = Array.isArray(correction.steps) ? correction.steps : [];
+    if (!correction.changed && !options.length) return null;
+
+    var section = el("section", "pg-correction");
+    section.setAttribute("aria-label", "Correction plan");
+    section.appendChild(el("h3", "pg-correction-title", "Correction plan"));
+
+    if (!correction.changed) {
+      section.appendChild(el("p", "pg-status-note",
+        "No automatic correction was applied: CmdProof only auto-applies high-confidence single-token suggestions. Review the suggestion" +
+        (options.length === 1 ? "" : "s") + " below and revalidate explicitly — nothing is executed."));
+    } else {
+      var meta = el("div", "pg-correction-meta");
+      meta.appendChild(document.createTextNode("Revalidated result: "));
+      meta.appendChild(badgeFor(correction.corrected_status));
+      if (correction.confidence) meta.appendChild(document.createTextNode(" · overall confidence: " + correction.confidence));
+      var spec = correction.spec || result.spec;
+      if (spec && spec.name) {
+        meta.appendChild(document.createTextNode(" · spec: " + spec.name + " " + (spec.version_tested || "?") + (spec.version_range ? " (" + spec.version_range + ")" : "")));
+      }
+      section.appendChild(meta);
+
+      if (steps.length) {
+        var changes = el("ul", "pg-correction-steps");
+        steps.forEach(function (step) {
+          var li = el("li");
+          var change = el("div", "pg-diff");
+          change.appendChild(document.createTextNode("Change: "));
+          change.appendChild(el("del", "pg-diff-del", step.token));
+          change.appendChild(document.createTextNode(" → "));
+          change.appendChild(el("ins", "pg-diff-ins", step.replacement));
+          change.appendChild(document.createTextNode(" (confidence: " + (step.confidence || "unknown") + ")"));
+          li.appendChild(change);
+          if (step.reason) li.appendChild(el("p", "pg-correction-reason", "Why: " + step.reason + "."));
+          if (step.evidence_reference) li.appendChild(el("p", "pg-evidence", "Evidence: " + step.evidence_reference));
+          li.appendChild(el("p", "pg-correction-step-status", "After this step: " + step.validation_status + " (" + step.remaining_issue_count + " error-level finding(s) remaining)"));
+          changes.appendChild(li);
+        });
+        section.appendChild(changes);
+      }
+
+      var originalWrap = el("div", "pg-correction-block");
+      originalWrap.appendChild(el("p", "pg-correction-label", "Original command (preserved)"));
+      var originalPre = el("pre", "pg-correction-original");
+      originalPre.appendChild(el("code", null, correction.original_command || result.original_command || ""));
+      originalWrap.appendChild(originalPre);
+      section.appendChild(originalWrap);
+
+      var correctedWrap = el("div", "pg-correction-block");
+      correctedWrap.appendChild(el("p", "pg-correction-label", "Corrected command — revalidated statically, never executed"));
+      var correctedPre = el("pre", "pg-correction-corrected");
+      correctedPre.appendChild(el("code", null, correction.corrected_command || ""));
+      addCopyButton(correctedPre, correction.corrected_command || "", "Copy corrected command");
+      correctedWrap.appendChild(correctedPre);
+      section.appendChild(correctedWrap);
+
+      var actions = el("div", "pg-correction-actions");
+      var apply = el("button", "pg-apply pg-btn-primary", "Apply corrected command & revalidate");
+      apply.type = "button";
+      apply.addEventListener("click", function () {
+        focusResultAfterRender = true;
+        input.value = correction.corrected_command || "";
+        validate(input.value);
+      });
+      actions.appendChild(apply);
+      section.appendChild(actions);
+
+      if (correction.requires_review || (correction.remaining_findings || 0) > 0) {
+        section.appendChild(el("p", "pg-hint",
+          "This correction does not resolve everything: " + (correction.remaining_findings || 0) +
+          " error-level finding(s) remain. Review the findings below before using the command."));
+      }
+    }
+
+    if (!correction.changed && options.length) {
+      var optList = el("ul", "pg-correction-options");
+      options.forEach(function (option) {
+        var li = el("li");
+        var head = el("div", "pg-diff");
+        head.appendChild(el("span", "pg-code", option.finding_code || "FINDING"));
+        head.appendChild(document.createTextNode(" "));
+        head.appendChild(el("code", null, option.token || ""));
+        if (option.replacement) {
+          head.appendChild(document.createTextNode(" → "));
+          head.appendChild(el("code", null, option.replacement));
+        }
+        if (option.confidence) head.appendChild(document.createTextNode(" (confidence: " + option.confidence + ", needs review)"));
+        li.appendChild(head);
+        if (option.reason) li.appendChild(el("p", "pg-correction-reason", option.reason));
+        if (option.preview_command) {
+          var previewPre = el("pre", "pg-correction-preview");
+          previewPre.appendChild(el("code", null, option.preview_command));
+          li.appendChild(previewPre);
+          var optActions = el("div", "pg-correction-actions");
+          var usePreview = el("button", "pg-apply", "Use preview & revalidate");
+          usePreview.type = "button";
+          usePreview.addEventListener("click", (function (cmd) {
+            return function () {
+              focusResultAfterRender = true;
+              input.value = cmd;
+              validate(cmd);
+            };
+          })(option.preview_command));
+          optActions.appendChild(usePreview);
+          var copyPreview = el("button", "pg-mini-btn", "Copy preview");
+          copyPreview.type = "button";
+          copyPreview.addEventListener("click", (function (cmd) { return function () { copyText(cmd, copyPreview); }; })(option.preview_command));
+          optActions.appendChild(copyPreview);
+          li.appendChild(optActions);
+        }
+        optList.appendChild(li);
+      });
+      section.appendChild(optList);
+    }
+
+    var rawCorr = JSON.stringify(correction, null, 2);
+    var details = el("details", "pg-correction-raw");
+    details.appendChild(el("summary", null, "Correction plan JSON (cmdproof.build_correction)"));
+    var pre = el("pre");
+    pre.appendChild(el("code", null, rawCorr));
+    addCopyButton(pre, rawCorr, "Copy correction plan JSON");
+    details.appendChild(pre);
+    section.appendChild(details);
+    return section;
+  }
+
+  function renderResult(result, correction) {
     clear(resultEl);
     setBusy(false);
     var status = String(result.status || "UNKNOWN");
@@ -260,6 +408,9 @@
     addMeta(meta, "Command executed?",
       result.original_command_executed === false ? "No — static validation only (original_command_executed: false)" : String(result.original_command_executed));
     card.appendChild(meta);
+
+    var correctionPanel = renderCorrection(correction, result);
+    if (correctionPanel) card.appendChild(correctionPanel);
 
     var findings = Array.isArray(result.findings) ? result.findings : [];
     if (findings.length) {
@@ -318,7 +469,11 @@
         if (msg.id !== activeRequest) return;
         button.textContent = "Validate";
         try {
-          renderResult(JSON.parse(msg.json));
+          var correction = null;
+          if (msg.correctionJson) {
+            try { correction = JSON.parse(msg.correctionJson); } catch (corrParseErr) { correction = null; }
+          }
+          renderResult(JSON.parse(msg.json), correction);
         } catch (e) {
           renderError("The browser engine returned an unexpected response.", String(e && e.message || e), false, null);
         }

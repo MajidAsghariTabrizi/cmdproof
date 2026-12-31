@@ -11,8 +11,8 @@ Web Worker. It never executes the submitted command.
 |---|---|
 | `content.html` | Main content fragment. `build_site.py` inserts it into the standard docs page template and replaces `{{...}}` placeholders at build time. |
 | `playground.css` | Page-scoped styles (`pg-*` classes), loaded only on `/playground/`. |
-| `playground.js` | Main-thread controller: presets, lazy worker startup, result rendering, "Apply correction", JSON copy. |
-| `worker.js` | Module Web Worker: loads pinned Pyodide from CDN, preloads `pydantic`, `packaging`, `micropip` from Pyodide's package index, installs the same-origin CmdProof wheel with `deps=False`, and runs `cmdproof.validate_command(cmd).model_dump(mode="json")`. |
+| `playground.js` | Main-thread controller: presets, lazy worker startup, result rendering, correction plan (diff, confidence, review-only options, copy, revalidate), "Apply corrected command", raw JSON copy. |
+| `worker.js` | Module Web Worker: loads pinned Pyodide from CDN, preloads `pydantic`, `packaging`, `micropip` from Pyodide's package index, installs the same-origin CmdProof wheel with `deps=False`, and runs `cmdproof.validate_command(cmd)` plus `cmdproof.build_correction(cmd)` (when the wheel provides it) with `model_dump(mode="json")`. |
 
 Built output:
 
@@ -25,7 +25,7 @@ Built output:
 ```bash
 # With a wheel (what the docs workflow does):
 python scripts/build_site.py --out site \
-  --playground-wheel dist/cmdproof-0.3.0-py3-none-any.whl \
+  --playground-wheel dist/cmdproof-0.3.1-py3-none-any.whl \
   --require-playground-wheel
 
 # Without a wheel (local docs work): prints a warning, bundles no wheel, and the
@@ -70,8 +70,16 @@ curl -fsSL -o "dist/cmdproof-${VERSION}-py3-none-any.whl" \
 
 - Three guided journeys in `content.html`: validate an AI-generated CLI command,
   catch a broken documentation command, and understand a real Docker mistake.
-  Every preset is validated against the v0.3.0 specs (static `cmdproof check`).
-- CTAs: copy install command (`@v0.3.0`), report-only GitHub Action snippet
+  Every preset is validated statically with `cmdproof check` against the built-in
+  specs.
+- Correction plan (Mission 07): for INVALID commands, `build_correction` returns
+  a `CorrectionPlan`. The page shows the original command, `del`/`ins` diff of
+  each applied high-confidence token change, confidence, specification version,
+  the revalidated corrected command with a copy button and "Apply corrected
+  command & revalidate". Medium/low-confidence or ambiguous suggestions are
+  listed as review-only options (never applied automatically) with a preview
+  and an explicit "Use preview & revalidate" button.
+- CTAs: copy install command, report-only GitHub Action snippet
   (`policy: warn`), MCP config, reliability dashboard and research links,
   "Report a false positive" (`false_positive.yml`), "Request a new CLI
   specification" (`spec_request.yml`) and the contributor spec guide
@@ -80,7 +88,9 @@ curl -fsSL -o "dist/cmdproof-${VERSION}-py3-none-any.whl" \
   `#try=<preset-id>`), where `preset-id` is one of the fixed `data-preset-id`
   values in `content.html` (`ai-typo`, `ai-flag`, `ai-subcommand`, `valid`,
   `docker-plugin`, `kubectl-valid`, `docker-mistake`, `docker-fixed`,
-  `docker-compose-bad`, `unknown`, `unsupported`). Only these fixed IDs are read
+  `docker-compose-bad`, `autopsy-docker-image-platform`, `autopsy-git-show-no-stat`,
+  `autopsy-kubectl-patch-raw`, `autopsy-pnpm-prod-false-positive`, `unknown`,
+  `unsupported`). Only these fixed IDs are read
   from the URL; user-entered command text is never read from or written to it.
 
 ## Privacy guarantees enforced by the page

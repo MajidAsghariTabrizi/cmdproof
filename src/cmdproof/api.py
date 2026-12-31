@@ -5,11 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Sequence
 
+from cmdproof.corrections import CorrectionPlan, build_correction
 from cmdproof.evidence import explain_finding_code
 from cmdproof.models import Explanation, Finding, FindingCode, ScanResult, SupportedCommand, ValidationResult
 from cmdproof.registry import SpecStore, get_default_store
 from cmdproof.scanner import scan_paths as _scan_paths
 from cmdproof.scanner import scan_script_file
+from cmdproof.scanner import scan_text as _scan_text
 from cmdproof.validator import validate_argv_vector, validate_command_text
 
 
@@ -109,6 +111,33 @@ def scan_script(
     )
 
 
+def scan_text(
+    text: str,
+    *,
+    filename: str = "README.md",
+    policy: str = "warn",
+    target_version: str | None = None,
+    include_builtins: bool = False,
+    severity_threshold: str = "info",
+    store: SpecStore | None = None,
+    extension_context: bool | None = None,
+) -> ScanResult:
+    """Scan in-memory documentation or script text without touching the disk.
+
+    ``filename`` selects the extractor by extension (``README.md``, ``ci.yml``,
+    ``setup.sh`` ...). Nothing is executed; the text is only read as data.
+    """
+    return _scan_text(
+        text,
+        filename=filename,
+        policy=policy,
+        target_version=target_version,
+        include_builtins=include_builtins,
+        severity_threshold=severity_threshold,
+        store=store,
+        extension_context=extension_context,
+    )
+
 def list_supported_commands(store: SpecStore | None = None) -> list[SupportedCommand]:
     """List executables covered by a verified specification."""
     return (store or get_default_store()).list_supported()
@@ -137,10 +166,13 @@ def explain_finding(
 
 
 __all__ = [
+    "CorrectionPlan",
+    "build_correction",
     "explain_finding",
     "list_supported_commands",
     "scan_paths",
     "scan_script",
+    "scan_text",
     "validate_argv",
     "validate_command",
 ]

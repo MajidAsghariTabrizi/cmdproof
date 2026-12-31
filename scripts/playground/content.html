@@ -1,5 +1,5 @@
 <h1 id="pg-title">CmdProof Playground</h1>
-<p class="pg-lead">Type a simple CLI command and see what CmdProof says — <strong>VALID</strong>, <strong>INVALID</strong>, <strong>UNVERIFIED</strong> or <strong>UNSUPPORTED</strong> — with findings, evidence and suggested corrections. Runs the real CmdProof {{VERSION}} engine in your browser; nothing is installed and nothing is sent to a server.</p>
+<p class="pg-lead">Type a simple CLI command and see what CmdProof says — <strong>VALID</strong>, <strong>INVALID</strong>, <strong>UNVERIFIED</strong> or <strong>UNSUPPORTED</strong> — with findings, evidence, a correction plan (original command, diff, confidence, re-validation) and a copy button. Runs the real CmdProof {{VERSION}} engine in your browser; nothing is installed and nothing is sent to a server.</p>
 
 <p class="pg-privacy" role="note"><strong>Private by design:</strong> commands stay in your browser; nothing is sent to a server. No accounts, cookies, local storage or analytics.</p>
 
@@ -52,6 +52,17 @@
     </fieldset>
 
     <fieldset class="pg-presets">
+      <legend>Real cases from the Command Autopsy</legend>
+      <div class="pg-chips">
+        <button type="button" class="pg-chip" data-preset-id="autopsy-docker-image-platform" data-preset="docker image --platform=linux/amd64,linux/ppc64le --force alpine">docker image --platform=… --force alpine</button>
+        <button type="button" class="pg-chip" data-preset-id="autopsy-git-show-no-stat" data-preset="git show HEAD --no-stat">git show HEAD --no-stat</button>
+        <button type="button" class="pg-chip" data-preset-id="autopsy-kubectl-patch-raw" data-preset="kubectl patch --raw /api/v1/namespaces/default/pods/x -f -">kubectl patch --raw …</button>
+        <button type="button" class="pg-chip" data-preset-id="autopsy-pnpm-prod-false-positive" data-preset="pnpm install --prod=false">pnpm install --prod=false (fixed false positive)</button>
+      </div>
+      <p class="pg-hint"><a href="{{ROOT}}/autopsy/">Command Autopsy</a> documents each real case, the verified correction, upstream status and where CmdProof itself was wrong. Medium-confidence suggestions appear as review-only options — they are never applied automatically.</p>
+    </fieldset>
+
+    <fieldset class="pg-presets">
       <legend>Other states</legend>
       <div class="pg-chips">
         <button type="button" class="pg-chip" data-preset-id="unknown" data-preset="mytool --fast">mytool --fast (unknown CLI → UNVERIFIED)</button>
@@ -81,7 +92,7 @@
 
     <article class="pg-action">
       <h3>Add the GitHub Action (report-only first)</h3>
-      <p>Scan pull requests for invalid CLI commands and turn findings into inline annotations and a job summary. The v0.3.0 default is <code>warn</code> (report-only); opt into blocking with <code>policy: block-invalid</code> after reviewing the <a href="{{ROOT}}/adoption/">adoption guide</a>.</p>
+      <p>Scan pull requests for invalid CLI commands and turn findings into inline annotations and a job summary. The default policy is <code>warn</code> (report-only); opt into blocking with <code>policy: block-invalid</code> after reviewing the <a href="{{ROOT}}/adoption/">adoption guide</a>.</p>
       <pre><code>name: CmdProof
 on: pull_request
 permissions:
@@ -134,7 +145,8 @@ jobs:
     <li><strong>Real engine, not a reimplementation.</strong> On first validation this page downloads the pinned Pyodide {{PYODIDE_VERSION}} runtime (CPython compiled to WebAssembly) from jsDelivr and installs the same <code>cmdproof-{{VERSION}}-py3-none-any.whl</code> release wheel the docs site is built from.</li>
     <li><strong>Lazy-loaded.</strong> Nothing is downloaded from the CDN until you press <strong>Validate</strong> or choose a preset. First load is about 10 MB (Pyodide runtime, Python packages and the wheel) and can take 20–60 seconds on a slow connection; later validations are fast.</li>
     <li><strong>Your command stays local.</strong> The command text is never placed in a URL, cookie, <code>localStorage</code>, <code>sessionStorage</code> or network request, and this page has no analytics or telemetry. Fixed preset links use only a preset ID in the URL — never your text.</li>
-    <li><strong>It never executes what you type.</strong> The browser engine only calls the static validator; it never spawns a shell, runs a subprocess or contacts any CLI. <code>original_command_executed</code> is always false.</li>
+    <li><strong>It never executes what you type.</strong> The browser engine only calls the static validator and correction planner; it never spawns a shell, runs a subprocess or contacts any CLI. <code>original_command_executed</code> is always false.</li>
+    <li><strong>Correction plan:</strong> for INVALID commands the engine derives a plan with <code>cmdproof.build_correction</code>. Only high-confidence single-token suggestions are proposed as an applied correction, and the corrected command is re-validated statically. Medium/low-confidence suggestions are shown as review options and are never applied automatically; the original command is preserved and the diff is explicit.</li>
     <li><strong>Limitations.</strong> Simple POSIX commands only: pipelines, <code>&amp;&amp;</code>/<code>||</code> lists, redirections, substitutions and expansions return <code>UNSUPPORTED</code>. <code>VALID</code> means the command matches the verified specification — it is not execution approval. <code>UNVERIFIED</code> means CmdProof does not have a verified rule and refuses to guess. See <a href="{{ROOT}}/limitations/">Limitations</a>.</li>
   </ul>
 </section>

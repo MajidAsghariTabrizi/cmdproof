@@ -2,9 +2,9 @@
 
 # CmdProof
 
-### A type checker for terminal commands.
+### Command intelligence for developers and AI agents.
 
-**Catch invalid CLI commands before your AI agent runs them.**
+**Catch invalid CLI commands before they become failed tool calls, broken documentation or wasted retries.**
 
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-CmdProof-blue?logo=github)](https://github.com/marketplace/actions/cmdproof)
 [![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
@@ -19,10 +19,12 @@
 CmdProof validates a proposed CLI command — flags, subcommands, option values and
 version compatibility — against evidence-backed command specifications. It
 returns `VALID`, `INVALID`, `UNVERIFIED` or `UNSUPPORTED` with findings, evidence
-and suggested corrections. **It never executes the command it validates and
-never approves execution.**
+and a correction plan. **It never executes the command it validates and never
+approves execution.**
 
-[**Try CmdProof in your browser**](https://majidasgharitabrizi.github.io/cmdproof/playground/) · [Reliability results](https://majidasgharitabrizi.github.io/cmdproof/reliability/) · [Quick start](#installation) · [Docs site](https://majidasgharitabrizi.github.io/cmdproof/) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
+**Try it now — no install:** [Playground](https://majidasgharitabrizi.github.io/cmdproof/playground/) · [Challenge your AI](https://majidasgharitabrizi.github.io/cmdproof/challenge/) · [Scan your README](https://majidasgharitabrizi.github.io/cmdproof/report-card/) · [Command autopsy](https://majidasgharitabrizi.github.io/cmdproof/autopsy/)
+
+[Reliability results](https://majidasgharitabrizi.github.io/cmdproof/reliability/) · [Terminal Intelligence Index](https://majidasgharitabrizi.github.io/cmdproof/research/intelligence/) · [Quick start](#installation) · [Docs site](https://majidasgharitabrizi.github.io/cmdproof/) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
 
 ![CmdProof terminal demo — real captured CLI output](https://raw.githubusercontent.com/MajidAsghariTabrizi/cmdproof/main/docs/assets/demo.gif)
 
@@ -40,7 +42,7 @@ cmdproof check "pytest --verbsoe"
 
 ```console
 $ cmdproof check "pytest --verbsoe"
-CmdProof 0.3.0
+CmdProof 0.3.1
 
 INVALID COMMAND
 
@@ -69,7 +71,7 @@ The corrected command validates cleanly:
 
 ```console
 $ cmdproof check "pytest --verbose"
-CmdProof 0.3.0
+CmdProof 0.3.1
 
 VALID COMMAND
 
@@ -115,7 +117,7 @@ pip install "cmdproof[mcp]"
 Or from a downloaded release wheel:
 
 ```bash
-pip install "cmdproof-0.3.0-py3-none-any.whl[mcp]"
+pip install "cmdproof-0.3.1-py3-none-any.whl[mcp]"
 ```
 
 Verify the install:
@@ -131,13 +133,13 @@ extra is kept as a backwards-compatible alias. The only other runtime
 dependencies are `pydantic` and `packaging`. No API keys, no LLM, no telemetry,
 no network calls during validation.
 
-> **PyPI status:** `cmdproof` 0.3.0 is published on PyPI
+> **PyPI status:** `cmdproof` 0.3.1 is published on PyPI
 > (https://pypi.org/project/cmdproof/); the install commands above were verified
 > from a clean environment. You can also install the pinned release from GitHub:
-> `uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0"`.
+> `uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.1"`.
 
 > **Official MCP Registry:** listed as `io.github.MajidAsghariTabrizi/cmdproof`
-> (version 0.3.0; transport `stdio`, args `mcp serve`).
+> (version 0.3.1; transport `stdio`, args `mcp serve`).
 
 ## GitHub Actions
 
@@ -157,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
         with:
           paths: .
           policy: warn
@@ -175,7 +177,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+  - uses: MajidAsghariTabrizi/cmdproof@v0.3.1
     with:
       paths: .
       policy: warn
@@ -313,7 +315,7 @@ their integration pages and in [`integrations/`](https://github.com/MajidAsghari
 ```yaml
 repos:
   - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: cmdproof-scan
 ```
@@ -417,7 +419,7 @@ Also see [docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blo
 [comparison with adjacent tools](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md).
 
 **Case study — Docker CLI documentation:** [Two broken Docker CLI examples — and which one CmdProof actually caught](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/articles/05-two-broken-docker-cli-examples.md).
-CmdProof 0.3.0 flagged `docker plugins set` as `INVALID` (suggestion `plugin`); a second missing `rm` subcommand was surfaced as `UNVERIFIED` and confirmed by manual source review. Both were submitted as docs-only fixes
+CmdProof 0.3.1 flagged `docker plugins set` as `INVALID` (suggestion `plugin`); a second missing `rm` subcommand was surfaced as `UNVERIFIED` and confirmed by manual source review. Both were submitted as docs-only fixes
 ([docker/cli#7670](https://github.com/docker/cli/pull/7670), [#7671](https://github.com/docker/cli/pull/7671)); both were open and unmerged at the time of writing, and Docker has not endorsed CmdProof.
 
 ## Limitations
@@ -456,7 +458,7 @@ CmdProof is deliberately conservative and small. Know what it does **not** do:
   token is read-only.
 - **Benchmark accuracy is corpus-specific** (247 curated cases on one machine),
   not a guarantee on natural agent traffic.
-- **PyPI only (no npm package):** `cmdproof` 0.3.0 is published on PyPI;
+- **PyPI only (no npm package):** `cmdproof` 0.3.1 is published on PyPI;
   there is no npm package. GitHub Releases also carry the wheel and sdist.
 
 Full security details: [SECURITY.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/SECURITY.md),

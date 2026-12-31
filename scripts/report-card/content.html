@@ -1,0 +1,197 @@
+<div class="rc-page">
+
+  <section class="rc-hero" aria-labelledby="rc-title">
+    <div class="rc-hero-copy">
+      <p class="rc-eyebrow"><span class="rc-dot" aria-hidden="true"></span> Private by design · no install · never executes</p>
+      <h1 id="rc-title">How reliable are the commands in your README?</h1>
+      <p class="rc-lead">Turn a README, docs folder, script or CI file into a <strong>Command Reliability Report Card</strong>. CmdProof extracts the commands it can find and checks each one against its version-aware CLI specifications — <strong>entirely in this browser tab</strong>. Nothing is uploaded, nothing is installed, and the commands are never run.</p>
+      <ul class="rc-hero-points">
+        <li><strong>Real engine, locally.</strong> The same CmdProof {{VERSION}} Python package runs in WebAssembly through Pyodide, lazily loaded only when you press the button.</li>
+        <li><strong>Your text stays here.</strong> No server upload, accounts, cookies, storage or analytics; your commands never go into the URL.</li>
+        <li><strong>Honest numbers.</strong> Every count comes from real validation output, with explicit denominators, skipped categories and limitations — never a fake score or certification.</li>
+      </ul>
+      <p class="rc-hero-links">
+        <a class="rc-btn rc-btn-primary rc-btn-lg" href="#run-check">Check my commands</a>
+        <a class="rc-btn rc-btn-ghost" href="{{ROOT}}/playground/">Try the command playground</a>
+      </p>
+    </div>
+    <aside class="rc-specimen" aria-hidden="true">
+      <div class="rc-specimen-card">
+        <div class="rc-specimen-head">
+          <span class="rc-specimen-kicker">CmdProof · Report Card</span>
+          <span class="rc-specimen-stamp">Blank specimen</span>
+        </div>
+        <p class="rc-specimen-title">Command reliability</p>
+        <div class="rc-specimen-score">
+          <span class="rc-specimen-pct">—%</span>
+          <span class="rc-specimen-cap">of discovered commands validated</span>
+        </div>
+        <div class="rc-specimen-bar"><span></span><span></span><span></span><span></span></div>
+        <ul class="rc-specimen-rows">
+          <li><span class="rc-specimen-dot valid"></span>Valid <b>—</b></li>
+          <li><span class="rc-specimen-dot invalid"></span>Invalid <b>—</b></li>
+          <li><span class="rc-specimen-dot unverified"></span>Unverified <b>—</b></li>
+          <li><span class="rc-specimen-dot skipped"></span>Skipped <b>—</b></li>
+        </ul>
+        <p class="rc-specimen-foot">Filled in only by real validation · never executed</p>
+      </div>
+    </aside>
+  </section>
+
+  <p class="rc-privacy" role="note"><strong>Privacy by design:</strong> reading files, extracting commands, validating and generating every download happens in your browser. Nothing you paste or select is sent to a server, logged, or stored — there are no accounts, cookies, local storage, session storage or analytics, and your command text is never placed in a URL. The only network requests are the ones needed to run the browser engine when you ask for it: the pinned Pyodide runtime from jsDelivr and the CmdProof wheel and worker script from this site.</p>
+
+  <section id="report-card-app" class="rc-app" aria-labelledby="rc-run-title"
+    data-root="{{ROOT}}"
+    data-wheel-url="{{WHEEL_URL}}"
+    data-wheel-available="{{WHEEL_AVAILABLE}}"
+    data-worker-url="{{ROOT}}/assets/report-card/worker.js"
+    data-pyodide-base="{{PYODIDE_BASE}}"
+    data-pyodide-version="{{PYODIDE_VERSION}}"
+    data-wheel-version="{{VERSION}}"
+    data-action-ref="MajidAsghariTabrizi/cmdproof@v{{VERSION}}">
+
+    <div class="rc-section-head">
+      <h2 id="rc-run-title">Run the check</h2>
+      <p class="rc-sub">Bring in commands one of three ways. Browser validation uses the real CmdProof {{VERSION}} engine on your device; JSON import renders an existing <code>cmdproof scan --format json</code> result without re-running it.</p>
+    </div>
+
+    <div id="rc-engine-banner" class="rc-banner" role="status" hidden></div>
+
+    <div class="rc-workbench">
+      <div class="rc-tabs" role="tablist" aria-label="Input source">
+        <button type="button" class="rc-tab" id="rc-tab-paste" role="tab" aria-selected="true" aria-controls="rc-panel-paste" tabindex="0"><span class="rc-tab-num" aria-hidden="true">1</span> Paste text</button>
+        <button type="button" class="rc-tab" id="rc-tab-files" role="tab" aria-selected="false" aria-controls="rc-panel-files" tabindex="-1"><span class="rc-tab-num" aria-hidden="true">2</span> Local files</button>
+        <button type="button" class="rc-tab" id="rc-tab-json" role="tab" aria-selected="false" aria-controls="rc-panel-json" tabindex="-1"><span class="rc-tab-num" aria-hidden="true">3</span> Import scan JSON</button>
+      </div>
+
+      <div id="rc-panel-paste" class="rc-panel" role="tabpanel" aria-labelledby="rc-tab-paste" tabindex="0">
+        <div class="rc-field-row">
+          <div class="rc-field rc-field-filename">
+            <label for="rc-paste-filename">Filename <span class="rc-label-note">(picks the extractor)</span></label>
+            <input id="rc-paste-filename" type="text" value="README.md" list="rc-filename-options" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="rc-paste-filename-hint">
+            <datalist id="rc-filename-options">
+              <option value="README.md"></option>
+              <option value="docs/guide.md"></option>
+              <option value="scripts/setup.sh"></option>
+              <option value="Dockerfile"></option>
+              <option value="Makefile"></option>
+              <option value=".github/workflows/ci.yml"></option>
+              <option value="compose.yaml"></option>
+            </datalist>
+          </div>
+          <p id="rc-paste-filename-hint" class="rc-hint rc-field-hint">Supported: Markdown (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>), shell (<code>.sh</code>, <code>.bash</code>, <code>.zsh</code>, <code>.ksh</code>), <code>Dockerfile</code>, <code>Makefile</code>, GitHub Actions workflows (<code>.github/workflows/*.yml</code>), GitLab CI and Compose YAML.</p>
+        </div>
+        <label for="rc-paste-text" class="rc-label">Documentation or script text</label>
+        <textarea id="rc-paste-text" class="rc-textarea" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste Markdown with fenced bash/sh/console blocks, a shell script, a Dockerfile, or CI YAML…" aria-describedby="rc-paste-hint"></textarea>
+        <p id="rc-example-note" class="rc-example-note" hidden><strong>Synthetic example loaded.</strong> This is a made-up demo README for “Acme Widgets” — not a real repository and not real statistics. Any results come from the real CmdProof engine running on this text in your browser.</p>
+        <p id="rc-paste-hint" class="rc-hint">In Markdown, commands are extracted from fenced <code>bash</code>, <code>sh</code>, <code>shell</code>, <code>zsh</code>, <code>console</code> and <code>terminal</code> blocks. Text stays in this tab and is never saved.</p>
+      </div>
+
+      <div id="rc-panel-files" class="rc-panel" role="tabpanel" aria-labelledby="rc-tab-files" tabindex="0" hidden>
+        <div class="rc-pickers">
+          <div class="rc-picker">
+            <label for="rc-file-input" class="rc-label">Select files</label>
+            <input id="rc-file-input" class="rc-file" type="file" multiple accept=".md,.markdown,.mdx,.sh,.bash,.zsh,.ksh,.yml,.yaml,.mk,.txt,Dockerfile,Makefile,GNUmakefile">
+            <p class="rc-hint">Up to 8 files, 150 KB each. Read locally in your browser — never uploaded. Plain file selection keeps only the file name, so use the folder picker for files such as <code>.github/workflows/ci.yml</code> that need their path.</p>
+          </div>
+          <div class="rc-picker">
+            <label for="rc-folder-input" class="rc-label">…or select a folder</label>
+            <input id="rc-folder-input" class="rc-file" type="file" multiple webkitdirectory aria-describedby="rc-folder-hint">
+            <p id="rc-folder-hint" class="rc-hint">Relative paths are preserved (the picked folder name is stripped, so <code>.github/workflows/ci.yml</code> is recognised). Supported, non-binary files inside are added up to the same 8-file / 150 KB limits; everything else is skipped with a reason shown below.</p>
+          </div>
+        </div>
+        <p id="rc-file-summary" class="rc-file-summary" aria-live="polite">No files selected yet.</p>
+        <ul id="rc-file-list" class="rc-file-list" aria-label="Selected files"></ul>
+        <ul id="rc-file-notices" class="rc-notices" aria-label="Skipped files and reasons"></ul>
+      </div>
+
+      <div id="rc-panel-json" class="rc-panel" role="tabpanel" aria-labelledby="rc-tab-json" tabindex="0" hidden>
+        <div class="rc-field">
+          <label for="rc-json-file" class="rc-label">Load a <code>.json</code> file <span class="rc-label-note">(output of <code>cmdproof scan --format json</code>)</span></label>
+          <input id="rc-json-file" class="rc-file" type="file" accept=".json,application/json">
+        </div>
+        <label for="rc-json-text" class="rc-label">…or paste scan JSON</label>
+        <textarea id="rc-json-text" class="rc-textarea rc-textarea-code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"schema_version": "1", "tool_version": "0.3.1", "occurrences": []}' aria-describedby="rc-json-hint"></textarea>
+        <p id="rc-json-hint" class="rc-hint">Rendered directly from the JSON you provide — no engine download and no re-validation. Accepts one CmdProof <code>ScanResult</code> object (schema version 1), a JSON array of them, or a report exported from this page. Malformed input is rejected safely with an explanation.</p>
+      </div>
+
+      <div class="rc-actionbar">
+        <div class="rc-actionbar-main">
+          <button id="rc-run" type="button" class="rc-btn rc-btn-primary rc-btn-lg">Check my commands</button>
+          <button id="rc-example" type="button" class="rc-btn rc-btn-ghost">Try a synthetic example</button>
+          <button id="rc-clear" type="button" class="rc-btn rc-btn-quiet">Clear inputs</button>
+        </div>
+        <p id="rc-run-hint" class="rc-hint rc-run-hint">Paste text, choose files, or pick the JSON tab, then run. Nothing heavy loads until you press the button.</p>
+      </div>
+    </div>
+
+    <div id="rc-progress" class="rc-progress" aria-live="polite" aria-atomic="false"></div>
+
+    <div id="rc-results" class="rc-results" role="region" aria-label="Command reliability report" tabindex="-1" aria-busy="false">
+      <div class="rc-empty">
+        <p class="rc-empty-kicker">Your report card will appear here</p>
+        <h3 class="rc-empty-title">What the report includes</h3>
+        <ul class="rc-empty-list">
+          <li><strong>Coverage with a real denominator:</strong> how many discovered occurrences CmdProof validated (<code>VALID</code>, <code>INVALID</code> or <code>UNVERIFIED</code>) out of all occurrences found.</li>
+          <li><strong>Explicit breakdown:</strong> <code>VALID</code>, <code>INVALID</code>, <code>UNVERIFIED</code>, and skipped occurrences (compound shell, template placeholders, shell builtins) — none silently dropped.</li>
+          <li><strong>Findings by CLI family</strong>, plus each finding with its code, message, suggested correction preview and evidence link.</li>
+          <li><strong>Local exports:</strong> Markdown report, JSON report, a PNG report card drawn in this tab, and report-only GitHub Action YAML.</li>
+        </ul>
+        <p class="rc-empty-note"><strong>First browser run is heavy:</strong> pressing <strong>Check my commands</strong> downloads the pinned Pyodide {{PYODIDE_VERSION}} runtime from jsDelivr, Python packages and the CmdProof {{VERSION}} wheel — about 10 MB, which can take 20–60 seconds on a slow connection. Later runs are fast. Importing scan JSON needs no engine download at all.</p>
+      </div>
+    </div>
+
+    <div id="rc-sr-status" class="rc-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+  </section>
+
+  <section id="rc-method" class="rc-static" aria-labelledby="rc-method-title">
+    <h2 id="rc-method-title">How the report card works — privacy and limits</h2>
+    <div class="rc-static-grid">
+      <article class="rc-static-card">
+        <h3>Private by construction</h3>
+        <ul>
+          <li><strong>All in your browser.</strong> Reading files, extracting commands, validating and building every download happen in this tab. There is no CmdProof report server.</li>
+          <li><strong>No storage or tracking.</strong> This page uses no cookies, <code>localStorage</code>, <code>sessionStorage</code>, IndexedDB, accounts or analytics. Inputs live in memory only; <strong>Clear inputs</strong> or closing the tab removes them.</li>
+          <li><strong>No command text in URLs or requests.</strong> The page never puts your text in the address bar. The only network requests are the pinned Pyodide {{PYODIDE_VERSION}} runtime and Python packages from jsDelivr (<code>cdn.jsdelivr.net</code>), the same-origin CmdProof wheel, and this site's worker script — fetched only when you run the browser engine.</li>
+          <li><strong>JSON import and exports stay offline.</strong> Rendering imported <code>cmdproof scan --format json</code> output and generating Markdown, JSON, PNG or workflow files makes no network request.</li>
+        </ul>
+      </article>
+      <article class="rc-static-card">
+        <h3>What the numbers mean</h3>
+        <ul>
+          <li><strong>Discovered</strong> = command occurrences extracted from your input (plus, for imported scans, the occurrences listed in the JSON). Shell builtins and ubiquitous utilities the scanner skips silently are reported separately as <em>skipped builtins</em>.</li>
+          <li><strong>Validated</strong> = occurrences CmdProof compared against its specs: <code>VALID</code> + <code>INVALID</code> + <code>UNVERIFIED</code>. <strong>Coverage</strong> = validated ÷ discovered.</li>
+          <li><strong>VALID</strong> means the command matches the verified specification. It is <strong>not execution approval</strong>, and CmdProof never executed the command.</li>
+          <li><strong>INVALID</strong> means at least one error-level finding. Suggestions are previews only and are never applied automatically.</li>
+          <li><strong>UNVERIFIED</strong> means no verified specification or rule covers the command, version or extension — CmdProof refuses to guess. It is not a pass.</li>
+          <li><strong>Skipped</strong> occurrences were not validated: compound shell syntax (pipelines, <code>&amp;&amp;</code>, <code>||</code>, redirections, substitutions), <code>&#123;&#123;…&#125;&#125;</code>-style template placeholders, or empty/oversized entries.</li>
+        </ul>
+      </article>
+      <article class="rc-static-card">
+        <h3>Limits — not a certification</h3>
+        <ul>
+          <li><strong>Static check, not a sandbox.</strong> CmdProof reads text as data; it never spawns a shell, runs a command or contacts a CLI. It does not make a command safe to run.</li>
+          <li><strong>Not a certification or audit.</strong> A report card reflects one static check against the bundled spec set at one moment. It is not a security review, compliance certificate or guarantee of correctness.</li>
+          <li><strong>Spec coverage is finite.</strong> The wheel ships specs for a fixed set of CLIs and versions (git, docker, kubectl, gh, npm, pnpm, pytest, uv, python and others). Everything else is <code>UNVERIFIED</code>.</li>
+          <li><strong>Findings can be wrong.</strong> Static specs can miss valid usage (false positives) or miss real problems (false negatives). Check the evidence link before changing a command. See <a href="{{ROOT}}/limitations/">Limitations</a> and <a href="{{ROOT}}/supported-commands/">Supported commands</a>.</li>
+          <li><strong>Browser limits.</strong> Up to 8 files per run, 150 KB per file, 5,000 occurrences per imported JSON. Files larger than those limits are skipped with a visible reason, not truncated.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="rc-take-it" class="rc-static" aria-labelledby="rc-take-title">
+    <h2 id="rc-take-title">Put the same check in your repository</h2>
+    <p class="rc-static-lead">After you generate a report, the export section offers a report-only GitHub Actions workflow with <code>policy: warn</code>, <code>changed-only: true</code> and paths derived from the files in your report (or <code>paths: .</code> for pasted text). CmdProof has no separate config file — every supported option is an Action input declared in <code>action.yml</code>, such as <code>paths</code>, <code>policy</code>, <code>changed-only</code>, <code>exclude</code>, <code>format</code>, <code>severity-threshold</code> and the opt-in <code>comment</code>.</p>
+    <ul class="rc-static-links">
+      <li><a href="{{ROOT}}/github-actions/">GitHub Actions guide</a> — inputs, annotations, job summary, SARIF and permissions.</li>
+      <li><a href="{{ROOT}}/adoption/">Safe adoption guide</a> — start report-only with <code>warn</code>, then opt into <code>block-invalid</code> after reviewing real findings.</li>
+      <li><a href="{{ROOT}}/quickstart/">Quick start</a> — install CmdProof locally with <code>uv tool install "cmdproof[mcp]"</code>.</li>
+      <li><a href="{{ROOT}}/playground/">Playground</a> — check single commands interactively in your browser.</li>
+    </ul>
+    <p class="rc-badge-honest"><strong>About badges:</strong> CmdProof does not issue certifications or hosted status badges, and this page will not generate a badge that fakes a result. If you want a repository badge, have your own CI run CmdProof and link the badge to that workflow run — it reflects your repository's own results, not this browser report, and must not be labelled as a certification.</p>
+  </section>
+
+  <noscript><p class="rc-privacy" role="note"><strong>JavaScript is required</strong> to run the CmdProof engine in your browser, import scan JSON or generate reports. Nothing you paste leaves this page either way. You can install CmdProof locally from the <a href="{{ROOT}}/quickstart/">quick start guide</a>.</p></noscript>
+
+</div>

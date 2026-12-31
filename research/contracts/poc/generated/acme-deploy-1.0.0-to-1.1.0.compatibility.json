@@ -1,0 +1,76 @@
+{
+  "tool": "acme-deploy",
+  "contract_version": "cli-contract-poc-v0.1",
+  "from_version": "1.0.0",
+  "to_version": "1.1.0",
+  "backward_compatible": false,
+  "verdict": "breaking",
+  "summary": "3 breaking, 1 warning, 4 compatible change(s) from 1.0.0 to 1.1.0 for acme-deploy; verdict: breaking.",
+  "counts": {
+    "breaking": 3,
+    "warning": 1,
+    "compatible": 4,
+    "total": 8
+  },
+  "changes": [
+    {
+      "kind": "subcommand_removed",
+      "severity": "breaking",
+      "command": "acme-deploy rollback",
+      "subject": "rollback",
+      "detail": "subcommand 'acme-deploy rollback' removed; commands using it become invalid (nested options not enumerated)"
+    },
+    {
+      "kind": "subcommand_added",
+      "severity": "compatible",
+      "command": "acme-deploy revert",
+      "subject": "revert",
+      "detail": "subcommand 'acme-deploy revert' added; additive, old commands stay valid"
+    },
+    {
+      "kind": "option_removed",
+      "severity": "breaking",
+      "command": "acme-deploy deploy",
+      "subject": "--legacy-auth",
+      "detail": "option --legacy-auth removed from 'acme-deploy deploy'; commands using it become invalid"
+    },
+    {
+      "kind": "option_added",
+      "severity": "compatible",
+      "command": "acme-deploy deploy",
+      "subject": "--dry-run",
+      "detail": "option --dry-run added to 'acme-deploy deploy'; additive, old commands stay valid"
+    },
+    {
+      "kind": "option_added",
+      "severity": "compatible",
+      "command": "acme-deploy deploy",
+      "subject": "--yes",
+      "detail": "option --yes added to 'acme-deploy deploy'; additive, old commands stay valid"
+    },
+    {
+      "kind": "value_choice_removed",
+      "severity": "breaking",
+      "command": "acme-deploy deploy",
+      "subject": "--env=qa",
+      "detail": "choice 'qa' removed from --env (was ['production', 'qa', 'staging']; now ['preview', 'production', 'staging'])",
+      "before": "qa"
+    },
+    {
+      "kind": "value_choice_added",
+      "severity": "compatible",
+      "command": "acme-deploy deploy",
+      "subject": "--env=preview",
+      "detail": "choice 'preview' added to --env (was ['production', 'qa', 'staging']; now ['preview', 'production', 'staging'])",
+      "after": "preview"
+    },
+    {
+      "kind": "option_deprecated",
+      "severity": "warning",
+      "command": "acme-deploy deploy",
+      "subject": "--force",
+      "detail": "option --force on 'acme-deploy deploy' is deprecated: Use --yes instead; --force will be removed in 2.0.0.",
+      "after": "Use --yes instead; --force will be removed in 2.0.0."
+    }
+  ]
+}

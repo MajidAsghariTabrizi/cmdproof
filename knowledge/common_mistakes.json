@@ -1,0 +1,400 @@
+[
+  {
+    "id": "mistake-pytest-verbsoe",
+    "tool": "pytest",
+    "tool_version": "9.0.2",
+    "spec_path": "specs/pytest/spec.json",
+    "command_invalid": "pytest --verbsoe",
+    "command_corrected": "pytest --verbose",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "The option name is misspelled. pytest defines --verbose, not --verbsoe, so the option is rejected against the verified pytest 9.0.2 option table.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "docs-example",
+      "reference": "docs/guides/validate-pytest-commands.md",
+      "note": "Example 1 in the pytest validation guide; the validator suggests --verbose with high confidence."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "playground", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-pytest-tb-value",
+    "tool": "pytest",
+    "tool_version": "9.0.2",
+    "spec_path": "specs/pytest/spec.json",
+    "command_invalid": "pytest --tb=wrong",
+    "command_corrected": "pytest --tb=short",
+    "finding_codes": ["INVALID_OPTION_VALUE"],
+    "why": "--tb accepts only the documented traceback styles (auto, long, short, line, native, no). 'wrong' is not one of them; 'short' is a documented choice used as a valid example.",
+    "correction_confidence": "medium",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/pytest/spec.json",
+      "note": "Closed value_choices for --tb in the spec; curated benchmark case invalid-002."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-git-comit",
+    "tool": "git",
+    "tool_version": "2.49.0",
+    "spec_path": "specs/git/spec.json",
+    "command_invalid": "git comit -m \"fix\"",
+    "command_corrected": "git commit -m \"fix\"",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "git has no comit subcommand; it is a transposition of commit, which the validator maps with a high-confidence suggestion.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "docs-example",
+      "reference": "docs/guides/validate-git-commands.md",
+      "note": "Example 1 in the git validation guide; validator suggestion commit (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "playground", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-git-status-verbos",
+    "tool": "git",
+    "tool_version": "2.49.0",
+    "spec_path": "specs/git/spec.json",
+    "command_invalid": "git status --verbos",
+    "command_corrected": "git status --verbose",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "git status defines --verbose (and -v), not --verbos; the missing final letter yields UNKNOWN_OPTION with a high-confidence suggestion.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/git/spec.json",
+      "note": "Curated benchmark case invalid-016; validator suggestion --verbose (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-git-commit-missing-message",
+    "tool": "git",
+    "tool_version": "2.49.0",
+    "spec_path": "specs/git/spec.json",
+    "command_invalid": "git commit -m",
+    "command_corrected": "git commit -m \"fix tests\"",
+    "finding_codes": ["MISSING_OPTION_VALUE"],
+    "why": "-m/--message takes a required value; without one the commit command is incomplete. The quoted text in the correction is an illustrative message, not an inferred user intent.",
+    "correction_confidence": "medium",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/git/spec.json",
+      "note": "Curated benchmark case invalid-017 and finding-catalog example for MISSING_OPTION_VALUE."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-docker-plugins-set",
+    "tool": "docker",
+    "tool_version": "29.10.2",
+    "spec_path": "specs/docker/spec.json",
+    "command_invalid": "docker plugins set myplugin mymount.source=/bar",
+    "command_corrected": "docker plugin set myplugin mymount.source=/bar",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "Docker's command is the singular plugin; plugins is not a subcommand of docker. The rest of the command is unchanged.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "public-issue",
+      "reference": "docs/articles/05-two-broken-docker-cli-examples.md",
+      "url": "https://github.com/docker/cli/pull/7670",
+      "note": "Genuine Docker documentation defect found by scanning docker/cli with CmdProof 0.2.0; fixed upstream in docker/cli#7670. Validator suggestion plugin (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "playground", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-docker-image-missing-rm",
+    "tool": "docker",
+    "tool_version": "29.10.2",
+    "spec_path": "specs/docker/spec.json",
+    "command_invalid": "docker image --platform=linux/amd64,linux/ppc64le --force alpine",
+    "command_corrected": "docker image rm --platform=linux/amd64,linux/ppc64le --force alpine",
+    "finding_codes": ["UNKNOWN_OPTION", "UNVERIFIED_COMMAND"],
+    "why": "docker image is a management command; --platform and --force belong to its rm subcommand. Without rm, docker image rejects both flags as unknown options and alpine is not a modelled subcommand.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "public-issue",
+      "reference": "docs/articles/05-two-broken-docker-cli-examples.md",
+      "url": "https://github.com/docker/cli/pull/7671",
+      "note": "Genuine Docker documentation defect (docker/cli#7671), human-verified against Docker's CLI source. CmdProof 0.2.0 surfaced it as UNVERIFIED; the current spec reports INVALID with two UNKNOWN_OPTION errors plus an UNVERIFIED_COMMAND warning. The playground preset docker-mistake shows the same mistake with a single platform."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "playground", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-docker-ps-formatt",
+    "tool": "docker",
+    "tool_version": "29.10.2",
+    "spec_path": "specs/docker/spec.json",
+    "command_invalid": "docker ps --formatt json",
+    "command_corrected": "docker ps --format json",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "docker ps uses --format for output formatting; --formatt is a spelling error that the validator maps to --format.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/docker/spec.json",
+      "note": "Curated benchmark case invalid-025; validator suggestion --format (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-docker-compose-detatch",
+    "tool": "docker",
+    "tool_version": "29.10.2",
+    "spec_path": "specs/docker/spec.json",
+    "command_invalid": "docker compose up --detatch",
+    "command_corrected": "docker compose up --detach",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "The detach flag for docker compose up is --detach; --detatch is not defined and receives a high-confidence suggestion.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/docker/spec.json",
+      "note": "Curated benchmark case invalid-030 against the docker compose up node; validator suggestion --detach (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-kubectl-namespce",
+    "tool": "kubectl",
+    "tool_version": "1.38.0",
+    "spec_path": "specs/kubectl/spec.json",
+    "command_invalid": "kubectl get pods --namespce prod",
+    "command_corrected": "kubectl get pods --namespace prod",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "--namespace (or -n) selects the namespace for kubectl get. --namespce is a transposition rejected with a high-confidence suggestion for --namespace.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "docs-example",
+      "reference": "docs/guides/validate-kubectl-commands.md",
+      "note": "Example 1 in the kubectl validation guide; validator suggestion --namespace (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "playground", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-kubectl-rollut",
+    "tool": "kubectl",
+    "tool_version": "1.38.0",
+    "spec_path": "specs/kubectl/spec.json",
+    "command_invalid": "kubectl rollut status deploy/web",
+    "command_corrected": "kubectl rollout status deploy/web",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "rollout is the kubectl subcommand that manages rollouts; rollut is a misspelling that receives a high-confidence suggestion for rollout.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/kubectl/spec.json",
+      "note": "Curated benchmark case invalid-033; validator suggestion rollout (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-kubectl-autoscale-cpu-percent",
+    "tool": "kubectl",
+    "tool_version": "1.38.0",
+    "spec_path": "specs/kubectl/spec.json",
+    "command_invalid": "kubectl autoscale deployment/nginx-deployment --min=10 --max=15 --cpu-percent=80%",
+    "command_corrected": "kubectl autoscale deployment/nginx-deployment --min=10 --max=15 --cpu=80%",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "kubectl autoscale does not define --cpu-percent; target CPU utilization is set with --cpu. The command came from Kubernetes website documentation and was human-verified in the real-world study.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "docs-example",
+      "reference": "research/real-world/report.md",
+      "note": "Verified examples, item 3, in the 30-repository field study (kubernetes/website docs). The corrected command validates VALID; the validator offers no automatic suggestion for this edit."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-gh-pr-titel",
+    "tool": "gh",
+    "tool_version": "2.96.0",
+    "spec_path": "specs/gh/spec.json",
+    "command_invalid": "gh pr create --titel x",
+    "command_corrected": "gh pr create --title x",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "The pull request title flag is --title; --titel is a typo. The validator suggests --title with medium confidence, so automation must treat that suggestion as review-only.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/gh/spec.json",
+      "note": "Curated benchmark case invalid-038; the engine's suggestion confidence for --title is medium, so build_correction returns it for review instead of auto-applying it."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-gh-pr-creat",
+    "tool": "gh",
+    "tool_version": "2.96.0",
+    "spec_path": "specs/gh/spec.json",
+    "command_invalid": "gh pr creat",
+    "command_corrected": "gh pr create",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "gh pr expects a nested subcommand such as create; creat is rejected with a high-confidence suggestion for create.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/gh/spec.json",
+      "note": "Curated benchmark case invalid-039; validator suggestion create (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-npm-save-devv",
+    "tool": "npm",
+    "tool_version": "11.21.3",
+    "spec_path": "specs/npm/spec.json",
+    "command_invalid": "npm install --save-devv",
+    "command_corrected": "npm install --save-dev",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "npm uses --save-dev to record a devDependency; --save-devv is not a config option and receives a high-confidence suggestion for --save-dev.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/npm/spec.json",
+      "note": "Curated benchmark case invalid-043; validator suggestion --save-dev (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-npm-instaall",
+    "tool": "npm",
+    "tool_version": "11.21.3",
+    "spec_path": "specs/npm/spec.json",
+    "command_invalid": "npm instaall",
+    "command_corrected": "npm install",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "npm has no instaall command; it is rejected with a high-confidence suggestion for install.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/npm/spec.json",
+      "note": "Curated benchmark case invalid-044; validator suggestion install (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-uv-pip-instll",
+    "tool": "uv",
+    "tool_version": "0.14.0",
+    "spec_path": "specs/uv/spec.json",
+    "command_invalid": "uv pip instll foo",
+    "command_corrected": "uv pip install foo",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "uv pip takes install as its subcommand; instll is rejected with a high-confidence suggestion for install.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/uv/spec.json",
+      "note": "Curated benchmark case invalid-048; validator suggestion install (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-uv-index-url",
+    "tool": "uv",
+    "tool_version": "0.14.0",
+    "spec_path": "specs/uv/spec.json",
+    "command_invalid": "uv pip install --index-url",
+    "command_corrected": "uv pip install --default-index https://pypi.org/simple foo",
+    "finding_codes": ["MISSING_OPTION_VALUE", "DEPRECATED_OPTION"],
+    "why": "--index-url is deprecated in favor of --default-index and, as written, has no URL value. The correction uses the documented replacement flag with an illustrative index URL.",
+    "correction_confidence": "medium",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/uv/spec.json",
+      "note": "Curated benchmark case invalid-050; the spec marks --index-url deprecated with the message to use --default-index. The corrected command validates VALID with no warnings."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-python-missing-module",
+    "tool": "python",
+    "tool_version": "3.14.3",
+    "spec_path": "specs/python/spec.json",
+    "command_invalid": "python -m",
+    "command_corrected": "python -m unittest",
+    "finding_codes": ["MISSING_OPTION_VALUE"],
+    "why": "-m requires the module name as its value; without it the invocation is incomplete. unittest is an illustrative module; other module names are equally valid.",
+    "correction_confidence": "medium",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/python/spec.json",
+      "note": "Curated benchmark case invalid-010; -m is modelled with takes_value and terminates_parsing, so a missing module name is detected as MISSING_OPTION_VALUE."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-python-check-hash-pycs",
+    "tool": "python",
+    "tool_version": "3.14.3",
+    "spec_path": "specs/python/spec.json",
+    "command_invalid": "python --check-hash-based-pycs=sometimes",
+    "command_corrected": "python --check-hash-based-pycs=always",
+    "finding_codes": ["INVALID_OPTION_VALUE"],
+    "why": "--check-hash-based-pycs accepts the documented modes always, default and never; 'sometimes' is not one of them, and 'always' is a valid example completion.",
+    "correction_confidence": "medium",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/python/spec.json",
+      "note": "Closed value_choices for --check-hash-based-pycs; curated benchmark case invalid-012."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-pnpm-instal",
+    "tool": "pnpm",
+    "tool_version": "12.19.0",
+    "spec_path": "specs/pnpm/spec.json",
+    "command_invalid": "pnpm instal",
+    "command_corrected": "pnpm install",
+    "finding_codes": ["UNKNOWN_SUBCOMMAND"],
+    "why": "pnpm expects install; instal is rejected with a high-confidence suggestion for install.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/pnpm/spec.json",
+      "note": "Curated benchmark case invalid-046; validator suggestion install (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  },
+  {
+    "id": "mistake-pnpm-add-save-devv",
+    "tool": "pnpm",
+    "tool_version": "12.19.0",
+    "spec_path": "specs/pnpm/spec.json",
+    "command_invalid": "pnpm add --save-devv",
+    "command_corrected": "pnpm add --save-dev",
+    "finding_codes": ["UNKNOWN_OPTION"],
+    "why": "pnpm add uses --save-dev; --save-devv is not defined and receives a high-confidence suggestion for --save-dev.",
+    "correction_confidence": "high",
+    "evidence": {
+      "type": "verified-spec",
+      "reference": "specs/pnpm/spec.json",
+      "note": "Curated benchmark case invalid-047; validator suggestion --save-dev (high confidence)."
+    },
+    "surfaces": ["cli-validation", "mcp-validation", "github-action-reporting", "challenge", "docs", "regression-tests", "explanations", "agent-correction"],
+    "intent_claim": false
+  }
+]
