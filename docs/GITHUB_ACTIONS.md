@@ -174,6 +174,9 @@ unverified findings, `3` usage or internal error.
 
 ## Notes and limitations
 
+- `exclude` patterns without `/` match a path segment at any depth: `README.md`
+  also excludes `examples/demo/README.md`. Prefix with `/` to anchor to the
+  repository root (`/README.md`, `/QUICKSTART.md`).
 - Changed-line filtering uses the **starting line** of each extracted command.
   A multi-line command whose start line is not part of the diff but whose
   continuation lines are changed is not reported in `changed-only` mode. Run a

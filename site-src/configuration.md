@@ -36,7 +36,8 @@ cmdproof scan --exclude 'vendor/' --exclude '*.generated.md' --exclude 'docs/leg
 ```
 
 - Trailing `/` excludes a directory and everything under it.
-- A pattern without `/` matches any path segment (`*.generated.md`).
+- A pattern without `/` matches any path segment (`*.generated.md`); to exclude
+  only the repository-root README, anchor it as `/README.md`.
 - `*` does not cross `/`; `**` does.
 - Lines starting with `#` are ignored.
 
