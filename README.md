@@ -12,6 +12,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Glama MCP listing](https://img.shields.io/badge/Glama-MCP%20listing-5b5bd6)](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](pyproject.toml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-majidasgharitabrizi-cmdproof-822ae043/badge.svg)](https://www.tensorblock.co/mcp/servers/github-majidasgharitabrizi-cmdproof-822ae043)
+
 
 CmdProof validates a proposed CLI command — flags, subcommands, option values and
 version compatibility — against evidence-backed command specifications. It
