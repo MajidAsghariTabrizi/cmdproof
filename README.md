@@ -19,7 +19,7 @@ returns `VALID`, `INVALID`, `UNVERIFIED` or `UNSUPPORTED` with findings, evidenc
 and suggested corrections. **It never executes the command it validates and
 never approves execution.**
 
-[Quick start](#installation) · [Docs site](https://majidasgharitabrizi.github.io/cmdproof/) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
+[**Try CmdProof in your browser**](https://majidasgharitabrizi.github.io/cmdproof/playground/) · [Reliability results](https://majidasgharitabrizi.github.io/cmdproof/reliability/) · [Quick start](#installation) · [Docs site](https://majidasgharitabrizi.github.io/cmdproof/) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
 
 ![CmdProof terminal demo — real captured CLI output](https://raw.githubusercontent.com/MajidAsghariTabrizi/cmdproof/main/docs/assets/demo.gif)
 
@@ -135,7 +135,7 @@ no network calls during validation.
 
 ## GitHub Actions
 
-Add CmdProof to any workflow — `permissions: contents: read` is all it needs:
+Start in report-only mode. This workflow needs only `contents: read`.
 
 ```yaml
 name: CmdProof
@@ -154,12 +154,13 @@ jobs:
       - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
-          policy: block-invalid
+          policy: warn
 ```
 
 Invalid commands produce **inline GitHub annotations** (file, line, problem,
-suggested correction and evidence) and a **Markdown job summary**; blocking
-findings fail the job. For pull requests you can opt in to:
+suggested correction and evidence) and a **Markdown job summary**. With `warn`,
+findings do not fail the job. Review the [adoption guide](docs/ADOPTION.md)
+before opting into `block-invalid`. To report on changed lines and add a PR comment, use these settings.
 
 ```yaml
 permissions:
@@ -171,7 +172,7 @@ steps:
   - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
     with:
       paths: .
-      policy: block-invalid
+      policy: warn
       changed-only: true      # only lines added relative to the PR base
       exclude: |
         vendor/
@@ -183,7 +184,7 @@ steps:
 | Input | Default | Purpose |
 |---|---|---|
 | `paths` | `.` | Files/directories to scan |
-| `policy` | `block-invalid` | `off`, `warn` (report-only), `block-invalid`, `block-unverified` |
+| `policy` | `warn` | `off`, `warn` (report-only), `block-invalid`, `block-unverified` |
 | `format` | `text` | `text`, `json` or `sarif` |
 | `target-version` | — | Target CLI version for version-range checks |
 | `exclude` | — | Gitignore-like path globs to skip |
@@ -386,8 +387,8 @@ The benchmark corpus and harness live in [`benchmarks/`](https://github.com/Maji
 from real runs with `python scripts/run_benchmarks.py` — no number in it is
 hand-written.
 
-**Methodology.** The dataset contains **247 curated cases**: 142 valid (including
-argv entries and warning cases), 55 invalid, 9 unverified, 18 version-mismatch
+**Methodology.** The dataset contains **247 curated cases**: 142 valid, 1 valid with a warning,
+55 invalid, 9 unverified, 18 version-mismatch
 and 22 unsupported-syntax cases. Each case declares an input and the expected
 status plus finding codes; the harness compares the engine's actual output
 exactly, records false positives/negatives and suggestion accuracy, and measures
@@ -395,7 +396,7 @@ latency. The corpus is maintained in this repository by the project maintainer,
 so it measures agreement with the curated expectations, **not** universal
 accuracy or accuracy on naturally occurring agent output.
 
-Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
+Recorded run (v0.3.0, Python 3.14.3 on Windows; see
 [REPORT.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/benchmarks/reports/REPORT.md) for environment and raw numbers):
 
 | Metric | Result |
@@ -404,10 +405,7 @@ Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
 | Invalid-detection precision / recall | 100% / 100% |
 | False positives / false negatives on this curated dataset | 0 / 0 |
 | Suggestion accuracy (19 cases with an expected correction) | 100% |
-| In-process validation, warm store | mean **0.447 ms**, median 0.307 ms, p95 1.377 ms |
-| First validation, fresh store (spec load + parse) | mean 8.4 ms (warm second: 0.59 ms, 14.3×) |
-| `cmdproof check` as a new process (incl. Python startup) | mean ~334 ms |
-| Repository scan of benchmark fixture (7 files, 22 commands) | ~26 ms |
+| In-process validation, warm store | mean **0.507 ms**, median 0.297 ms, p95 1.577 ms |
 
 Also see [docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/BENCHMARK.md) and the public
 [comparison with adjacent tools](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md).
