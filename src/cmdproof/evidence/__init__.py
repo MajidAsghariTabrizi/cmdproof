@@ -26,7 +26,8 @@ CATALOG: dict[FindingCode, FindingCatalogEntry] = {
             "Check the executable name for typos. If the tool is intentional, pass a structured "
             "argv vector or add a command specification adapter; CmdProof never guesses."
         ),
-        example_invalid="docer ps",
+        # Unknown executables produce UNVERIFIED_COMMAND, not UNKNOWN_COMMAND.
+        example_invalid=None,
         example_valid="docker ps",
     ),
     FindingCode.UNKNOWN_SUBCOMMAND: FindingCatalogEntry(
@@ -69,16 +70,16 @@ CATALOG: dict[FindingCode, FindingCatalogEntry] = {
         title="Invalid argument value",
         summary="A positional argument does not match the documented choices for this command.",
         how_to_fix="Use one of the documented values.",
-        example_invalid="git config --get user.name",
-        example_valid="git status",
+        example_invalid="timeout abc docker ps",
+        example_valid="timeout 5s docker ps",
     ),
     FindingCode.UNEXPECTED_ARGUMENT: FindingCatalogEntry(
         code=FindingCode.UNEXPECTED_ARGUMENT,
         title="Unexpected argument",
         summary="More positional arguments were supplied than this command accepts.",
         how_to_fix="Remove the extra argument or check the command's usage for the correct form.",
-        example_invalid="git status extra-arg",
-        example_valid="git status",
+        example_invalid="docker pull alpine extra-arg",
+        example_valid="docker pull alpine",
     ),
     FindingCode.MISSING_REQUIRED_ARGUMENT: FindingCatalogEntry(
         code=FindingCode.MISSING_REQUIRED_ARGUMENT,
@@ -101,16 +102,16 @@ CATALOG: dict[FindingCode, FindingCatalogEntry] = {
         title="Deprecated option",
         summary="The option is still accepted by the specification but is documented as deprecated.",
         how_to_fix="Use the replacement documented in the finding message.",
-        example_invalid="git checkout --no-overwrite-ignore",
-        example_valid="git checkout --overwrite-ignore",
+        example_invalid="uv run --index-url https://pypi.org/simple pytest -q",
+        example_valid="uv run pytest -q",
     ),
     FindingCode.DEPRECATED_SUBCOMMAND: FindingCatalogEntry(
         code=FindingCode.DEPRECATED_SUBCOMMAND,
         title="Deprecated subcommand",
         summary="The subcommand is marked deprecated in the specification.",
         how_to_fix="Use the replacement subcommand when one is documented.",
-        example_invalid=None,
-        example_valid=None,
+        example_invalid='git stash save "msg"',
+        example_valid='git stash push -m "msg"',
     ),
     FindingCode.UNSUPPORTED_SYNTAX: FindingCatalogEntry(
         code=FindingCode.UNSUPPORTED_SYNTAX,
