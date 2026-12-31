@@ -595,7 +595,7 @@ repositories. Every number below carries its denominator; an empty denominator
 is reported as <em>not measured</em>, never as 0%.</p>
 <p>The v0.2.0 baseline is immutable and is never rewritten. Raw machine-readable
 data for each version is published alongside this page:
-<code>data/v0.2.0.json</code>, <code>data/{esc(index['latest'])}.json</code> and
+<code>data/v0.2.0.json</code>, <code>data/v{esc(index['latest'])}.json</code> and
 <code>data/index.json</code>.</p>
 
 <h2 id="comparison">Version-to-version comparison</h2>
