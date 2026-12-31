@@ -10,6 +10,7 @@ repository.
 2. [Validate CLI commands in docs and CI: a GitHub Actions walkthrough](02-validate-commands-in-docs-and-ci.md)
 3. [What 247 curated validation cases actually tell us](03-what-247-curated-cases-tell-us.md)
 4. [Static command validation with MCP](04-static-command-validation-with-mcp.md)
+5. [Two broken Docker CLI examples — and which one CmdProof actually caught](05-two-broken-docker-cli-examples.md)
 
 Launch drafts for v0.2.0 live in [`docs/launch/v0.2.0/`](../launch/v0.2.0/).
 Review platform rules before posting; in particular, Hacker News prohibits

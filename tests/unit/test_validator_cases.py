@@ -145,6 +145,11 @@ CASES: list[tuple[str, str, Status, list[str], dict]] = [
     ("docker exec", "docker exec", I, ["MISSING_REQUIRED_ARGUMENT"], {}),
     ("docker build --tag", "docker build --tag", I, ["MISSING_OPTION_VALUE"], {}),
     ("docker buildx build --platform linux/amd64 .", "docker buildx build --platform linux/amd64 .", U, ["UNVERIFIED_COMMAND"], {}),
+    # Regression pins from the docker/cli docs audit (2026-12-31, commit 0fd4807).
+    ("docker image --platform=linux/amd64,linux/ppc64le --force alpine", "docker image --platform=linux/amd64,linux/ppc64le --force alpine", U, ["UNVERIFIED_COMMAND", "UNVERIFIED_COMMAND", "UNVERIFIED_COMMAND"], {}),
+    ("docker image rm --platform=linux/amd64,linux/ppc64le --force alpine", "docker image rm --platform=linux/amd64,linux/ppc64le --force alpine", V, [], {}),
+    ("docker plugins set myplugin mymount.source=/bar", "docker plugins set myplugin mymount.source=/bar", I, ["UNKNOWN_SUBCOMMAND"], {"suggestion": "plugin"}),
+    ("docker plugin set myplugin mymount.source=/bar", "docker plugin set myplugin mymount.source=/bar", V, [], {}),
     # ---------------------------------------------------------- docker compose
     ("docker compose up -d --build", "docker compose up -d --build", V, [], {}),
     ("docker compose up", "docker compose up", V, [], {}),
