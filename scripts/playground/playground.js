@@ -15,6 +15,7 @@
   var input = document.getElementById("pg-command");
   var button = document.getElementById("pg-validate");
   var resultEl = document.getElementById("pg-result");
+  var feedbackEl = document.getElementById("pg-feedback");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".pg-chip"));
 
   function resolveUrl(value) {
@@ -98,6 +99,7 @@
 
   function setLoading(message, showFirstRunHint) {
     clear(resultEl);
+    if (feedbackEl) feedbackEl.hidden = true;
     setBusy(true);
     var box = el("div", "pg-loading");
     var spin = el("span", "pg-spinner");
@@ -116,6 +118,7 @@
 
   function renderError(title, message, showRetryHint, links) {
     clear(resultEl);
+    if (feedbackEl) feedbackEl.hidden = true;
     setBusy(false);
     var card = el("div", "pg-card pg-error");
     card.appendChild(el("strong", "pg-error-title", title));
@@ -436,6 +439,7 @@
     card.appendChild(raw);
 
     resultEl.appendChild(card);
+    if (feedbackEl) feedbackEl.hidden = false;
     if (focusResultAfterRender) {
       focusResultAfterRender = false;
       try { resultEl.focus(); } catch (e) { /* ignore */ }

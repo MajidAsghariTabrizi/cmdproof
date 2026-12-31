@@ -281,6 +281,19 @@
   color: #e8dcc0;
 }
 .rc-banner strong { color: #f0c674; }
+.rc-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid #2b3440;
+  border-radius: var(--rc-radius);
+  background: rgba(88, 166, 255, 0.05);
+}
+.rc-feedback .rc-hint { flex: 1 1 260px; margin: 0; }
+
 .rc-links {
   display: flex;
   flex-wrap: wrap;

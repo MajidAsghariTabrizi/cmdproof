@@ -40,6 +40,7 @@
 
   var PYPI_URL = "https://pypi.org/project/cmdproof/";
   var RELEASES_URL = "https://github.com/MajidAsghariTabrizi/cmdproof/releases";
+  var FEEDBACK_URL = "https://github.com/MajidAsghariTabrizi/cmdproof/issues/22";
 
   var MAX_FILES = 8;
   var MAX_FILE_BYTES = 150 * 1024;
@@ -1499,6 +1500,9 @@
     /* Score */
     article.appendChild(buildScoreSection(report));
 
+    /* Voluntary feedback link (no input prefill, no tracking) */
+    article.appendChild(buildFeedbackSection());
+
     /* Skipped breakdown */
     article.appendChild(buildSkipBreakdown(analysis));
 
@@ -1526,6 +1530,18 @@
     var c = analysis.counts;
     announce("Report ready. " + plural(c.discovered, "command") + " discovered, " + c.validated + " validated (" + pctText(c.validated, c.discovered) + " coverage), " + c.invalid + " invalid, " + c.unverified + " unverified.");
     try { resultsEl.focus(); } catch (e) { /* ignore */ }
+  }
+
+  function buildFeedbackSection() {
+    var section = el("section", "rc-feedback");
+    section.setAttribute("aria-label", "Feedback");
+    var link = linkEl(FEEDBACK_URL, "What did you check, and what happened?");
+    link.className = "rc-btn rc-btn-ghost rc-btn-small";
+    link.setAttribute("target", "_blank");
+    section.appendChild(link);
+    section.appendChild(el("p", "rc-hint",
+      "Optional feedback on GitHub. GitHub issues are public — don't include secrets, private commands or paths. Nothing from your input is attached or prefilled."));
+    return section;
   }
 
   function buildScoreSection(report) {

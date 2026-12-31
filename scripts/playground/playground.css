@@ -12,6 +12,9 @@
 .pg-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pg-btn-primary:disabled{opacity:.7;cursor:progress}
 .pg-hint{margin:.55em 0 0;color:var(--muted);font-size:13.5px}
+.pg-feedback{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:.9em 0 0;padding:.7em .95em;border:1px solid var(--border);border-radius:8px;background:var(--panel);font-size:13.5px;color:#c9d1d9}
+.pg-feedback[hidden]{display:none}
+.pg-feedback a{color:#79c0ff;text-decoration:underline;text-underline-offset:2px;font-weight:600}
 .pg-presets{margin:16px 0 0;border:0;padding:0;min-width:0}
 .pg-presets legend{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:8px;padding:0}
 .pg-chips{display:flex;flex-wrap:wrap;gap:8px}

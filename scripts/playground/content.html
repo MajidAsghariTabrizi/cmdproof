@@ -18,7 +18,7 @@
         placeholder="pytest --verbsoe" aria-describedby="pg-hint">
       <button id="pg-validate" type="submit" class="pg-btn-primary">Validate</button>
     </div>
-    <p id="pg-hint" class="pg-hint">Simple POSIX commands only. Pipelines (<code>|</code>), <code>&amp;&amp;</code>, <code>||</code>, redirections and command substitution are <strong>UNSUPPORTED</strong>. CmdProof validates the command contract and <strong>never executes</strong> what you type.</p>
+    <p id="pg-hint" class="pg-hint">Simple POSIX commands only. Pipelines (<code>|</code>), <code>&amp;&amp;</code>, <code>||</code>, redirections and command substitution are <strong>UNSUPPORTED</strong>. CmdProof validates the command contract and <strong>never executes</strong> what you type. <strong>New here?</strong> Choose <code>pytest --verbsoe</code> in Journey 1 to see a verified pytest 9.0.2 mistake and its revalidated fix — or type your own command.</p>
   </form>
 
   <div class="pg-journeys">
@@ -75,6 +75,10 @@
   <div id="pg-result" class="pg-result" role="region" tabindex="-1" aria-label="Validation result" aria-live="polite" aria-atomic="true" aria-busy="false">
     <p class="pg-placeholder">Choose a preset or type a command, then press <strong>Validate</strong>. Your command stays in this browser tab.</p>
   </div>
+  <p id="pg-feedback" class="pg-feedback" hidden>
+    <a href="https://github.com/MajidAsghariTabrizi/cmdproof/issues/22" target="_blank" rel="noopener noreferrer">What did you check, and what happened?</a>
+    <span>Optional feedback on GitHub. GitHub issues are public — don't include secrets, private commands or paths. Nothing from your input is attached or prefilled.</span>
+  </p>
   <noscript><p class="pg-hint"><strong>JavaScript is required</strong> to run the CmdProof engine in your browser. You can still install CmdProof from the links below.</p></noscript>
 </section>
 

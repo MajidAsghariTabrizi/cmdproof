@@ -19,6 +19,7 @@
   var TIMED_SECONDS = 60;
   var TIMED_TOTAL = 10;
   var SITE_BLOB = "https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/";
+  var FEEDBACK_URL = "https://github.com/MajidAsghariTabrizi/cmdproof/issues/22";
 
   var TYPE_LABELS = {
     spot_broken: "Spot the broken command",
@@ -588,6 +589,21 @@
     return "I scored " + r.correct + "/" + r.total + " on the CmdProof challenge in untimed practice. Can you beat that? " + url;
   }
 
+  function buildFeedbackCard() {
+    var link = el("a", {
+      class: "ch-btn",
+      href: FEEDBACK_URL,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      text: "What did you check, and what happened?"
+    });
+    return el("section", { class: "ch-card ch-feedback-card", "aria-label": "Feedback" }, [
+      el("h3", { class: "ch-h3", text: "Tell us about your result" }),
+      el("p", { class: "ch-help", text: "Optional feedback on GitHub. GitHub issues are public — don't include secrets, private commands or paths. Nothing from your answers is attached or prefilled." }),
+      el("div", { class: "ch-inline-actions" }, [link])
+    ]);
+  }
+
   function buildStandardShareSection(result) {
     var status = el("p", { class: "ch-status", role: "status", "aria-live": "polite" });
     var canvas = el("canvas", {
@@ -693,6 +709,7 @@
       buildNextGrid()
     ]);
     wrap.appendChild(next);
+    wrap.appendChild(buildFeedbackCard());
 
     workspace.appendChild(wrap);
     var heading = document.getElementById("ch-results-title");
@@ -2284,6 +2301,7 @@
       el("div", { class: "ch-inline-actions" }, [restartBtn, timedLink, dailyLink]),
       buildNextGrid()
     ]));
+    wrap.appendChild(buildFeedbackCard());
 
     workspace.appendChild(wrap);
     focusElement(document.getElementById("ch-agent-results-title"));
