@@ -22,8 +22,8 @@ jobs:
           # Documentation that intentionally contains invalid examples, plus the
           # test/benchmark fixtures, are excluded from the self-check.
           exclude: |
-            README.md
-            QUICKSTART.md
+            /README.md
+            /QUICKSTART.md
             docs/
             tests/
             benchmarks/
