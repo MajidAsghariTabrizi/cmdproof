@@ -14,12 +14,14 @@
   "source": {
     "type": "local-help-snapshot",
     "references": [
-      "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags"
+      "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+      "https://pytest-xdist.readthedocs.io/en/stable/",
+      "https://pytest-cov.readthedocs.io/en/latest/config.html"
     ],
     "snapshot": "specs/pytest/help/_root.txt",
     "verified_at": "2026-12-31",
     "verified_version": "pytest 9.0.2",
-    "notes": "Option table generated from `pytest --help` (pytest 9.0.2). Closed value choices for --tb, --color, --pastebin, --capture, --assert and log levels are curated from the same help text."
+    "notes": "Built-in option table generated from `pytest --help` (pytest 9.0.2). Closed value choices for --tb, --color, --pastebin, --capture, --assert and log levels are curated from the same help text. Extension option profiles for pytest-xdist and pytest-cov are transcribed from their upstream plugin sources at pinned commits (see doc_ref on each option). pytest supports project/plugin-defined options via pytest_addoption; when a repository's conftest/plugins/docs declare plugin options, CmdProof reports unknown pytest options as UNVERIFIED instead of INVALID (extension_context), except options in the shipped profiles above."
   },
   "confidence": "high",
   "adapter_version": "1",
@@ -35,6 +37,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -48,6 +51,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -60,6 +64,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -73,6 +78,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -86,6 +92,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -98,6 +105,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -110,6 +118,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -122,6 +131,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -136,6 +146,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -148,6 +159,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -160,6 +172,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -173,6 +186,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -185,6 +199,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -204,6 +219,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -216,6 +232,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -228,6 +245,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -242,6 +260,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -256,6 +275,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -270,6 +290,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -283,6 +304,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -295,6 +317,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -314,6 +337,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -328,6 +352,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -342,6 +367,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -356,6 +382,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -369,6 +396,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -382,6 +410,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -395,6 +424,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -407,6 +437,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -419,6 +450,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -431,6 +463,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -443,6 +476,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -456,6 +490,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -469,6 +504,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -482,6 +518,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -496,6 +533,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -509,6 +547,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -521,6 +560,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -542,6 +582,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -554,6 +595,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -574,6 +616,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -586,6 +629,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -604,6 +648,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -621,6 +666,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -638,6 +684,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -653,6 +700,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -668,6 +716,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -682,6 +731,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -696,6 +746,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -708,6 +759,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -721,6 +773,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -734,6 +787,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -747,6 +801,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -760,6 +815,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -772,6 +828,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -784,6 +841,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -796,6 +854,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -808,6 +867,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -826,6 +886,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -838,6 +899,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -858,6 +920,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -871,6 +934,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -883,6 +947,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -895,6 +960,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -909,6 +975,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -922,6 +989,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -935,6 +1003,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -948,6 +1017,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -961,6 +1031,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -974,6 +1045,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -986,6 +1058,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -998,6 +1071,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1011,6 +1085,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1025,6 +1100,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1042,6 +1118,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1054,6 +1131,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1066,6 +1144,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1078,6 +1157,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1099,6 +1179,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1112,6 +1193,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1125,6 +1207,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1146,6 +1229,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1159,6 +1243,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1172,6 +1257,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1185,6 +1271,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1202,6 +1289,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1215,6 +1303,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1228,6 +1317,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1241,6 +1331,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1254,6 +1345,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1267,7 +1359,385 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
+    },
+    {
+      "long": "--numprocesses",
+      "short": "-n",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "numprocesses",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Shortcut for '--dist=load --tx=NUM*popen' (auto, logical or a number)",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--maxprocesses",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "maxprocesses",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Cap the worker count selected by --numprocesses",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--max-worker-restart",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "n",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Maximum number of workers that can be restarted when crashed",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--ramp",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "DURATION",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Gradually start worker test execution over the given duration",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--dist",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "each",
+        "load",
+        "loadscope",
+        "loadfile",
+        "loadgroup",
+        "worksteal",
+        "no"
+      ],
+      "value_name": "distmode",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Set mode for distributing tests to exec environments",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--loadscope-reorder",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Reorder tests by scope with --dist=loadscope",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--no-loadscope-reorder",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Disable loadscope reordering",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--tx",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "xspec",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Add a test execution environment",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--px",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "xspec",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Load a plugin packaged as an executable",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "short": "-d",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Enable distributed testing loop on failures",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--rsyncdir",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "DIR",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Add a directory to be rsynced to remote exec environments",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--rsyncignore",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "GLOB",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Add a glob pattern to exclude from rsync",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--testrunuid",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "uid",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Provide an explicit testrun UID",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--maxschedchunk",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "n",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-xdist] Maximum number of tests scheduled in one step",
+      "doc_ref": "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+    },
+    {
+      "long": "--cov",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": true,
+      "value_name": "SOURCE",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Measure coverage for SOURCE (package or directory name)",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-reset",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Reset cov sources accumulated in options so far",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-report",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "TYPE",
+      "repeatable": true,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Type of report to generate (term, term-missing, annotate, html, xml, json, markdown, lcov)",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-config",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "PATH",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Config file for coverage (default: .coveragerc)",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--no-cov-on-fail",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Do not report coverage if test run fails",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--no-cov",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Disable coverage report completely",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-fail-under",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "MIN",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Fail if the total coverage is less than MIN",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-append",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Append coverage data instead of replacing it",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-branch",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Enable branch coverage",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-precision",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "int",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Override the reporting precision",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+    },
+    {
+      "long": "--cov-context",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "CONTEXT",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "[pytest-cov] Dynamic contexts to use",
+      "doc_ref": "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
     }
   ],
   "subcommands": {},
@@ -1282,6 +1752,8 @@
   "unknown_option_policy": "closed",
   "unknown_subcommand_policy": "closed",
   "option_style": "posix",
+  "external_subcommands": false,
+  "plugin_capable": true,
   "opaque": false,
-  "notes": "pytest options can also be supplied through addopts/ini files; CmdProof only validates the command line."
+  "notes": "pytest options can also be supplied through addopts/ini files; CmdProof only validates the command line. Shipped extension profiles cover common pytest-xdist and pytest-cov options; arbitrary project-defined plugin options are classified as UNVERIFIED when repository plugin context is detected."
 }

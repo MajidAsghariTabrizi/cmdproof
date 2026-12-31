@@ -1,0 +1,5 @@
+usage: git notes remove [<object>]
+
+    --[no-]ignore-missing attempt to remove non-existent note is not an error
+    --[no-]stdin          read object names from the standard input
+

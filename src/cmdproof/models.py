@@ -156,6 +156,7 @@ class OptionSpec(BaseModel):
     negatable: bool = False
     accepts_bool_literal: bool = False
     terminates_parsing: bool = False
+    value_may_start_with_dash: bool = False
     description: str = ""
     version_range: str | None = None
     doc_ref: str | None = None
@@ -205,6 +206,7 @@ class SubcommandSpec(BaseModel):
     unknown_option_policy: Literal["closed", "open"] | None = None
     unknown_subcommand_policy: Literal["closed", "open"] | None = None
     option_style: Literal["posix", "npm"] | None = None
+    external_subcommands: bool = False
     opaque: bool = False
     doc_ref: str | None = None
 
@@ -250,6 +252,8 @@ class CommandSpec(BaseModel):
     unknown_option_policy: Literal["closed", "open"] = "closed"
     unknown_subcommand_policy: Literal["closed", "open"] = "closed"
     option_style: Literal["posix", "npm"] = "posix"
+    external_subcommands: bool = False
+    plugin_capable: bool = False
     opaque: bool = False
     notes: str | None = None
 

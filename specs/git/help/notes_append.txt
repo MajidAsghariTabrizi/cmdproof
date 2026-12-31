@@ -1,0 +1,15 @@
+usage: git notes append [<options>] [<object>]
+
+    -m, --message <message>
+                          note contents as a string
+    -F, --file <file>     note contents in a file
+    -c, --reedit-message <object>
+                          reuse and edit specified note object
+    -C, --reuse-message <object>
+                          reuse specified note object
+    -e, --[no-]edit       edit note message in editor
+    --[no-]allow-empty    allow storing empty note
+    --[no-]separator[=<paragraph-break>]
+                          insert <paragraph-break> between paragraphs
+    --[no-]stripspace     remove unnecessary whitespace
+

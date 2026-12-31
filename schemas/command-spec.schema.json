@@ -120,6 +120,11 @@
           "title": "Terminates Parsing",
           "type": "boolean"
         },
+        "value_may_start_with_dash": {
+          "default": false,
+          "title": "Value May Start With Dash",
+          "type": "boolean"
+        },
         "description": {
           "default": "",
           "title": "Description",
@@ -404,6 +409,11 @@
           "default": null,
           "title": "Option Style"
         },
+        "external_subcommands": {
+          "default": false,
+          "title": "External Subcommands",
+          "type": "boolean"
+        },
         "opaque": {
           "default": false,
           "title": "Opaque",
@@ -532,6 +542,16 @@
       ],
       "title": "Option Style",
       "type": "string"
+    },
+    "external_subcommands": {
+      "default": false,
+      "title": "External Subcommands",
+      "type": "boolean"
+    },
+    "plugin_capable": {
+      "default": false,
+      "title": "Plugin Capable",
+      "type": "boolean"
     },
     "opaque": {
       "default": false,

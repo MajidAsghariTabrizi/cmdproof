@@ -1,0 +1,18 @@
+usage: git notes merge [<options>] <notes-ref>
+   or: git notes merge --commit [<options>]
+   or: git notes merge --abort [<options>]
+
+General options
+    -v, --[no-]verbose    be more verbose
+    -q, --[no-]quiet      be more quiet
+
+Merge options
+    -s, --[no-]strategy <strategy>
+                          resolve notes conflicts using the given strategy (manual/ours/theirs/union/cat_sort_uniq)
+
+Committing unmerged notes
+    --commit              finalize notes merge by committing unmerged notes
+
+Aborting notes merge resolution
+    --abort               abort notes merge
+

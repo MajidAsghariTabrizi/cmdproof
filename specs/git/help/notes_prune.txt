@@ -1,0 +1,5 @@
+usage: git notes prune [<options>]
+
+    -n, --[no-]dry-run    do not remove, show only
+    -v, --[no-]verbose    report pruned notes
+

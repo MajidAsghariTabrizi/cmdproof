@@ -92,6 +92,18 @@ def parse_command(command: str, *, shell: str = "posix") -> ParsedCommand:
         return _issue("command contains a null byte")
     if "\n" in command or "\r" in command:
         return _issue("multi-line commands are not supported")
+    if re.search(r"(^|\s)--%(\s|$)", command):
+        return _issue(
+            "unsupported shell syntax: the PowerShell stop-parsing token '--%' is not part of POSIX shell syntax",
+            token="--%",
+        )
+    placeholder = re.search(r"\{\{[^{}]+\}\}", command)
+    if placeholder:
+        return _issue(
+            "documentation template placeholder is not a runnable command "
+            f"({placeholder.group(0)}); replace placeholders with real values before validating",
+            token=placeholder.group(0),
+        )
 
     tokens: list[str] = []
     buf: list[str] = []

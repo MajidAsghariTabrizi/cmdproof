@@ -34,6 +34,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": "Print the npm version"
     },
     {
@@ -47,6 +48,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": "Display help"
     },
     {
@@ -60,6 +62,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": "Display usage info for all commands"
     },
     {
@@ -72,6 +75,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -85,11 +89,14 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
       "long": "--registry",
-      "aliases": [],
+      "aliases": [
+        "--reg"
+      ],
       "takes_value": true,
       "value_optional": false,
       "value_name": "registry",
@@ -98,7 +105,9 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
-      "description": ""
+      "value_may_start_with_dash": false,
+      "description": "",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     },
     {
       "long": "--scope",
@@ -111,6 +120,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -128,6 +138,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -141,6 +152,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -153,6 +165,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -165,6 +178,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -186,6 +200,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -198,6 +213,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -211,6 +227,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -223,6 +240,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -235,6 +253,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -253,6 +272,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -272,6 +292,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -284,6 +305,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -296,6 +318,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -308,6 +331,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -322,11 +346,14 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
       "long": "--workspaces",
-      "aliases": [],
+      "aliases": [
+        "--ws"
+      ],
       "takes_value": false,
       "value_optional": true,
       "repeatable": false,
@@ -334,11 +361,15 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
-      "description": ""
+      "value_may_start_with_dash": false,
+      "description": "",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     },
     {
       "long": "--include-workspace-root",
-      "aliases": [],
+      "aliases": [
+        "--iwr"
+      ],
       "takes_value": false,
       "value_optional": true,
       "repeatable": false,
@@ -346,7 +377,9 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
-      "description": ""
+      "value_may_start_with_dash": false,
+      "description": "",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     },
     {
       "long": "--install-links",
@@ -358,6 +391,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -371,6 +405,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -384,6 +419,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -403,6 +439,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -415,6 +452,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -427,6 +465,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -439,6 +478,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -457,6 +497,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -475,6 +516,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -493,6 +535,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -511,6 +554,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -524,6 +568,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -536,6 +581,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -548,6 +594,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -560,6 +607,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -572,6 +620,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -584,6 +633,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -597,6 +647,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -610,6 +661,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -629,6 +681,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -642,6 +695,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -654,6 +708,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -667,6 +722,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -679,6 +735,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -691,6 +748,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -704,6 +762,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -717,6 +776,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -729,6 +789,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -742,6 +803,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -755,6 +817,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -769,6 +832,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -782,6 +846,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -794,6 +859,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -807,6 +873,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -820,6 +887,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -833,6 +901,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -846,6 +915,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -859,6 +929,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -872,6 +943,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -885,6 +957,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -898,6 +971,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -910,6 +984,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -923,6 +998,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -935,6 +1011,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -948,6 +1025,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -961,6 +1039,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -973,6 +1052,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -986,6 +1066,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -999,6 +1080,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1016,6 +1098,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1029,6 +1112,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1042,6 +1126,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1055,6 +1140,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1068,6 +1154,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1081,6 +1168,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1094,6 +1182,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1106,6 +1195,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1118,12 +1208,15 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
       "long": "--parseable",
       "short": "-p",
-      "aliases": [],
+      "aliases": [
+        "--porcelain"
+      ],
       "takes_value": false,
       "value_optional": true,
       "repeatable": false,
@@ -1131,7 +1224,9 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
-      "description": ""
+      "value_may_start_with_dash": false,
+      "description": "",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     },
     {
       "long": "--depth",
@@ -1144,6 +1239,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1156,6 +1252,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1169,6 +1266,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1187,6 +1285,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1199,6 +1298,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1212,6 +1312,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1224,6 +1325,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1237,6 +1339,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1250,6 +1353,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1262,6 +1366,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1279,6 +1384,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1297,6 +1403,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1309,11 +1416,14 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
       "long": "--description",
-      "aliases": [],
+      "aliases": [
+        "--desc"
+      ],
       "takes_value": false,
       "value_optional": true,
       "repeatable": false,
@@ -1321,7 +1431,9 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
-      "description": ""
+      "value_may_start_with_dash": false,
+      "description": "",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     },
     {
       "long": "--searchlimit",
@@ -1334,6 +1446,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1347,6 +1460,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1360,6 +1474,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1372,6 +1487,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1384,6 +1500,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1396,6 +1513,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1409,6 +1527,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1422,6 +1541,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1435,6 +1555,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1448,6 +1569,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1460,6 +1582,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1473,6 +1596,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1486,6 +1610,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1505,6 +1630,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1523,6 +1649,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1536,6 +1663,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1548,6 +1676,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1561,6 +1690,7 @@
       "negatable": false,
       "accepts_bool_literal": false,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1573,6 +1703,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1585,6 +1716,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1597,6 +1729,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1609,6 +1742,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1621,6 +1755,7 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
     },
     {
@@ -1633,7 +1768,148 @@
       "negatable": true,
       "accepts_bool_literal": true,
       "terminates_parsing": false,
+      "value_may_start_with_dash": false,
       "description": ""
+    },
+    {
+      "long": "--loglevel",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_choices": [
+        "silent",
+        "error",
+        "warn",
+        "notice",
+        "http",
+        "info",
+        "verbose",
+        "silly"
+      ],
+      "value_name": "level",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "What level of logs to report (silent, error, warn, notice, http, info, verbose, silly)",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "short": "-d",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel info",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "short": "-q",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel warn",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "short": "-s",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel silent",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "long": "--quiet",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel warn",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "long": "--silent",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel silent",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "long": "--verbose",
+      "aliases": [],
+      "takes_value": false,
+      "value_optional": false,
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Shorthand for --loglevel verbose",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "long": "--message",
+      "short": "-m",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "message",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Message for the version commit; %s is replaced with the new version",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    },
+    {
+      "long": "--prefix",
+      "aliases": [],
+      "takes_value": true,
+      "value_optional": false,
+      "value_name": "dir",
+      "repeatable": false,
+      "deprecated": false,
+      "negatable": false,
+      "accepts_bool_literal": false,
+      "terminates_parsing": false,
+      "value_may_start_with_dash": false,
+      "description": "Location to install global items / directory to run the command against (npm config prefix); accepted before the subcommand",
+      "doc_ref": "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
     }
   ],
   "subcommands": {
@@ -1652,6 +1928,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "adduser": {
@@ -1669,6 +1946,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "approve-scripts": {
@@ -1686,6 +1964,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "audit": {
@@ -1703,6 +1982,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "bugs": {
@@ -1720,6 +2000,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "cache": {
@@ -1737,6 +2018,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "ci": {
@@ -1759,6 +2041,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "completion": {
@@ -1776,6 +2059,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "config": {
@@ -1793,6 +2077,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "dedupe": {
@@ -1810,6 +2095,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "deny-scripts": {
@@ -1827,6 +2113,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "deprecate": {
@@ -1844,6 +2131,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "diff": {
@@ -1861,6 +2149,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "dist-tag": {
@@ -1878,6 +2167,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "docs": {
@@ -1895,6 +2185,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "doctor": {
@@ -1912,6 +2203,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "edit": {
@@ -1929,6 +2221,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "exec": {
@@ -1946,6 +2239,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "explain": {
@@ -1963,6 +2257,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "explore": {
@@ -1980,6 +2275,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "find-dupes": {
@@ -1997,6 +2293,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "fund": {
@@ -2014,6 +2311,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "get": {
@@ -2031,6 +2329,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "help": {
@@ -2048,6 +2347,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "help-search": {
@@ -2065,6 +2365,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "init": {
@@ -2085,6 +2386,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "install": {
@@ -2114,6 +2416,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "install-ci-test": {
@@ -2135,6 +2438,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "install-scripts": {
@@ -2152,6 +2456,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "install-test": {
@@ -2169,6 +2474,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "link": {
@@ -2186,6 +2492,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "ll": {
@@ -2203,6 +2510,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "login": {
@@ -2220,6 +2528,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "logout": {
@@ -2237,6 +2546,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "ls": {
@@ -2254,6 +2564,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "org": {
@@ -2271,6 +2582,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "outdated": {
@@ -2288,6 +2600,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "owner": {
@@ -2305,6 +2618,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "pack": {
@@ -2322,6 +2636,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "ping": {
@@ -2339,6 +2654,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "pkg": {
@@ -2356,6 +2672,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "prefix": {
@@ -2373,6 +2690,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "profile": {
@@ -2390,6 +2708,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "prune": {
@@ -2407,6 +2726,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "publish": {
@@ -2424,6 +2744,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "query": {
@@ -2441,6 +2762,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "rebuild": {
@@ -2458,6 +2780,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "repo": {
@@ -2475,6 +2798,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "restart": {
@@ -2499,6 +2823,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "root": {
@@ -2516,6 +2841,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "run": {
@@ -2544,6 +2870,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "sbom": {
@@ -2561,6 +2888,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "search": {
@@ -2582,6 +2910,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "set": {
@@ -2599,6 +2928,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "shrinkwrap": {
@@ -2616,6 +2946,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "stage": {
@@ -2633,6 +2964,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "star": {
@@ -2650,6 +2982,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "stars": {
@@ -2667,6 +3000,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "start": {
@@ -2691,6 +3025,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "stop": {
@@ -2715,6 +3050,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "team": {
@@ -2732,6 +3068,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "test": {
@@ -2759,6 +3096,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "token": {
@@ -2776,6 +3114,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "trust": {
@@ -2793,6 +3132,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "undeprecate": {
@@ -2810,6 +3150,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "uninstall": {
@@ -2833,6 +3174,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "unpublish": {
@@ -2850,6 +3192,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "unstar": {
@@ -2867,6 +3210,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "update": {
@@ -2889,6 +3233,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "version": {
@@ -2906,6 +3251,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "view": {
@@ -2927,6 +3273,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     },
     "whoami": {
@@ -2944,6 +3291,7 @@
         }
       ],
       "deprecated": false,
+      "external_subcommands": false,
       "opaque": false
     }
   },
@@ -2951,6 +3299,8 @@
   "unknown_option_policy": "open",
   "unknown_subcommand_policy": "closed",
   "option_style": "npm",
+  "external_subcommands": false,
+  "plugin_capable": false,
   "opaque": false,
   "notes": "npm accepts configuration keys as --key=value options, so unknown options are reported as UNVERIFIED unless they are a close typo of a known config option. Boolean config keys are negatable (--no-X) and accept =true/=false."
 }

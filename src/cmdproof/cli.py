@@ -95,6 +95,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--shell", default="posix", choices=["posix"], help="Shell syntax family (posix only in v0.1)")
     p.add_argument("--target-version", default=os.environ.get("CMDPROOF_TARGET_VERSION"))
     p.add_argument("--no-color", action="store_true")
+    p.add_argument(
+        "--extension-context",
+        action="store_true",
+        help="Treat unknown options of plugin-capable tools (e.g. pytest) as UNVERIFIED plugin options instead of INVALID",
+    )
 
     # check-argv ------------------------------------------------------------
     p = sub.add_parser("check-argv", help="Validate a structured argv vector (use -- before the command)")
@@ -115,6 +120,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--root", default=None, help="Workspace root; paths outside it are skipped")
     p.add_argument("--target-version", default=os.environ.get("CMDPROOF_TARGET_VERSION"))
     p.add_argument("--include-builtins", action="store_true", help="List skipped shell builtins/utilities")
+    p.add_argument(
+        "--extension-context",
+        action="store_true",
+        default=None,
+        help="Force plugin/extension-aware validation for plugin-capable tools (default: auto-detect from repository files)",
+    )
     p.add_argument(
         "--exclude",
         action="append",
@@ -219,7 +230,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
-    result = validate_command(args.command, shell=args.shell, target_version=args.target_version)
+    result = validate_command(
+        args.command,
+        shell=args.shell,
+        target_version=args.target_version,
+        extension_context=bool(getattr(args, "extension_context", False)),
+    )
     if args.format == "json":
         print(render_json(result))
     elif args.format == "sarif":
@@ -268,6 +284,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             exclude=args.exclude,
             diff_lines=changed_lines,
             severity_threshold=args.severity_threshold,
+            extension_context=args.extension_context,
         )
     except ValueError as exc:
         print(f"cmdproof scan: {exc}", file=sys.stderr)

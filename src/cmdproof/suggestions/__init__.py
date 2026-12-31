@@ -93,7 +93,18 @@ def closest_match(
     best = [c for d, c in scored if d == best_dist]
     if len(best) != 1:
         return None, None
-    return best[0], (Confidence.HIGH if best_dist == 1 else Confidence.MEDIUM)
+    if best_dist == 1:
+        # A single-edit suggestion is only high-confidence when the token and
+        # candidate are clearly similar. For short tokens (e.g. "jest" vs
+        # "test", "watch" vs "patch") one edit is a large fraction of the word,
+        # so the suggestion remains a medium-confidence hint and does not by
+        # itself turn an open-policy unknown into a blocking error.
+        bare_tok = token_l.lstrip("-")
+        bare_best = best[0].lower().lstrip("-")
+        similarity = 1.0 - best_dist / max(len(bare_tok), len(bare_best), 1)
+        if similarity > 0.8:
+            return best[0], Confidence.HIGH
+    return best[0], Confidence.MEDIUM
 
 
 def suggest_value(value: str, choices: Iterable[str]) -> tuple[str | None, Confidence | None]:

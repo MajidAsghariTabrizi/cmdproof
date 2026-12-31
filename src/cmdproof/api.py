@@ -19,13 +19,24 @@ def validate_command(
     shell: str = "posix",
     target_version: str | None = None,
     store: SpecStore | None = None,
+    extension_context: bool = False,
 ) -> ValidationResult:
     """Validate a simple POSIX-style command string without executing it.
 
     ``shell`` currently supports ``"posix"`` only. Pipelines, lists,
     redirections, substitutions and expansions return ``UNSUPPORTED``.
+    ``extension_context`` enables plugin/extension-aware classification for
+    tools whose option surface can be extended by project plugins (e.g.
+    pytest): unknown options are then reported as UNVERIFIED instead of
+    INVALID.
     """
-    return validate_command_text(command, shell=shell, target_version=target_version, store=store or get_default_store())
+    return validate_command_text(
+        command,
+        shell=shell,
+        target_version=target_version,
+        store=store or get_default_store(),
+        extension_context=extension_context,
+    )
 
 
 def validate_argv(
@@ -33,12 +44,13 @@ def validate_argv(
     *,
     target_version: str | None = None,
     store: SpecStore | None = None,
+    extension_context: bool = False,
 ) -> ValidationResult:
     """Validate a structured argv vector (preferred over shell strings)."""
     if isinstance(argv, (str, bytes)):
         # Route through the parser so the user gets the structured UNSUPPORTED result.
-        return validate_argv_vector(list(argv), target_version=target_version, store=store or get_default_store())  # type: ignore[arg-type]
-    return validate_argv_vector(list(argv), target_version=target_version, store=store or get_default_store())
+        return validate_argv_vector(list(argv), target_version=target_version, store=store or get_default_store(), extension_context=extension_context)  # type: ignore[arg-type]
+    return validate_argv_vector(list(argv), target_version=target_version, store=store or get_default_store(), extension_context=extension_context)
 
 
 def scan_paths(
@@ -52,12 +64,14 @@ def scan_paths(
     diff_lines: dict[str, set[int]] | None = None,
     severity_threshold: str = "info",
     store: SpecStore | None = None,
+    extension_context: bool | None = None,
 ) -> ScanResult:
     """Scan files or directories for CLI commands. Nothing is executed.
 
     Optional ``exclude`` globs, ``diff_lines`` (from
     :func:`cmdproof.changed.parse_added_lines`) and ``severity_threshold``
-    support pull request validation workflows.
+    support pull request validation workflows. ``extension_context`` forces or
+    disables plugin/extension-aware validation; ``None`` auto-detects.
     """
     return _scan_paths(
         paths,
@@ -69,6 +83,7 @@ def scan_paths(
         diff_lines=diff_lines,
         severity_threshold=severity_threshold,
         store=store or get_default_store(),
+        extension_context=extension_context,
     )
 
 

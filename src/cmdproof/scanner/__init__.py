@@ -45,6 +45,23 @@ SENSITIVE_PATTERNS = (
     re.compile(r"(^|/)\.aws/", re.I),
 )
 
+# Documentation template placeholders (e.g. tldr's ``{{path/to/file}}``) are not
+# runnable commands; they are recorded as skipped instead of validated.
+PLACEHOLDER_RE = re.compile(r"\{\{[^{}]+\}\}")
+
+# Console snippets mix commands with program output. These patterns recognise
+# common output lines so they are not validated as if they were commands.
+_PROMPT_RE = re.compile(r"^(\$|>|%)\s+(.*)$")
+_LOG_OUTPUT_RE = re.compile(r"^(npm|pnpm|yarn)\s+(ERR!|WARN|notice|info|http|verb|silly|timing|error|warn)(?:\s|$)")
+_OUTPUT_LABEL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9 _./()-]{0,40}:\s{2,}\S")
+
+# Repository-level evidence that a pytest project can define or load custom
+# plugin options (``pytest_addoption``, ``pytest_plugins = [...]`` or a
+# ``pytest11`` entry point). When present, unknown pytest options are reported
+# as UNVERIFIED instead of INVALID.
+PYTEST_PLUGIN_EVIDENCE_RE = re.compile(r"pytest_addoption|pytest_plugins\s*=|\[pytest11\]")
+PYTEST_CONTEXT_FILES = ("conftest.py", "pyproject.toml", "pytest.ini", "setup.cfg", "tox.ini")
+
 # Shell builtins and ubiquitous utilities that are not CLIs with specifications.
 # They are skipped so the scan focuses on commands CmdProof can actually verify.
 SKIPPED_BUILTINS = {
@@ -215,17 +232,37 @@ def _extract_markdown(text: str, rel: str) -> list[Candidate]:
 def _extract_console_block(block: list[tuple[int, str]], rel: str, source: str) -> list[Candidate]:
     out: list[Candidate] = []
     cleaned: list[tuple[int, str]] = []
+    indents = [len(raw) - len(raw.lstrip(" \t")) for _, raw in block if raw.strip()]
+    base_indent = min(indents) if indents else 0
+    prev_continues = False
     for ln, raw in block:
         s = raw.strip()
         if not s or s.startswith("#"):
             continue
-        if s.startswith("$ "):
-            s = s[2:].strip()
-        elif s.startswith("> "):
-            s = s[2:].strip()
-        elif s.startswith("% "):
-            s = s[2:].strip()
+        prompt = _PROMPT_RE.match(s)
+        indent = len(raw) - len(raw.lstrip(" \t"))
+        if prompt:
+            s = prompt.group(2).strip()
+            if not s:
+                continue
+        else:
+            if not prev_continues and indent >= base_indent + 2:
+                # Indented prose/help text inside a fenced block (e.g. captured
+                # man-page or --help output) is not a command; continuation
+                # lines of a backslash-continued command are still kept.
+                continue
+            if (
+                _LOG_OUTPUT_RE.match(s)
+                or _OUTPUT_LABEL_RE.match(s)
+                or len(re.split(r"\s{2,}", s)) >= 3
+            ):
+                # Program output inside a console snippet: tool log prefixes,
+                # aligned "Key:            value" labels (docker version output)
+                # or column-aligned table rows (npm outdated, attestation tables).
+                prev_continues = s.endswith("\\")
+                continue
         cleaned.append((ln, s))
+        prev_continues = s.endswith("\\")
     # join continuations while preserving line numbers
     buf = ""
     start = 0
@@ -554,11 +591,12 @@ def _validate_candidate(
     *,
     store: SpecStore,
     target_version: str | None,
+    extension_context: bool = False,
 ) -> tuple[ValidationResult | None, str | None]:
     if cand.argv:
-        result = validate_argv_vector(cand.argv, target_version=target_version, store=store)
+        result = validate_argv_vector(cand.argv, target_version=target_version, store=store, extension_context=extension_context)
     elif cand.command:
-        result = validate_command_text(cand.command, target_version=target_version, store=store)
+        result = validate_command_text(cand.command, target_version=target_version, store=store, extension_context=extension_context)
     else:
         return None, "empty"
     if result.status == Status.UNSUPPORTED:
@@ -574,6 +612,7 @@ def scan_file(
     policy: str = "block-invalid",
     target_version: str | None = None,
     include_builtins: bool = False,
+    extension_context: bool | None = None,
 ) -> tuple[list[ScanOccurrence], dict[str, int]]:
     """Scan one file. ``path`` must already be validated to be inside ``root``."""
     rel = path.relative_to(root).as_posix()
@@ -594,16 +633,22 @@ def scan_file(
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return occurrences, counts
+    if extension_context is None:
+        extension_context = bool(PYTEST_PLUGIN_EVIDENCE_RE.search(text))
     for cand in extract_candidates(kind, text, rel):
         command_text = cand.command if cand.command is not None else " ".join(cand.argv or [])
         if not command_text.strip():
+            continue
+        if PLACEHOLDER_RE.search(command_text):
+            occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason="placeholder-template"))
+            counts["skipped_placeholder"] = counts.get("skipped_placeholder", 0) + 1
             continue
         if _is_builtin_candidate(cand):
             if include_builtins:
                 occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason="shell-builtin-or-utility"))
             counts["skipped_builtin"] = counts.get("skipped_builtin", 0) + 1
             continue
-        result, skip = _validate_candidate(cand, store=store, target_version=target_version)
+        result, skip = _validate_candidate(cand, store=store, target_version=target_version, extension_context=extension_context)
         if skip:
             occurrences.append(ScanOccurrence(file=rel, line=cand.line, source=cand.source, command=command_text, skipped_reason=skip))
             counts["skipped_unsupported_syntax"] = counts.get("skipped_unsupported_syntax", 0) + 1
@@ -640,6 +685,7 @@ def _scan_one_path(
     files_scanned: list[int],
     excludes: Sequence[re.Pattern[str]] = (),
     changed_files: set[str] | None = None,
+    extension_context: bool = False,
 ) -> None:
     if base.is_symlink():
         counts["skipped_symlink"] = counts.get("skipped_symlink", 0) + 1
@@ -662,7 +708,7 @@ def _scan_one_path(
             counts["limit_reached"] = 1
             return
         files_scanned[0] += 1
-        occ, c = scan_file(base, root=root, store=store, target_version=target_version, include_builtins=include_builtins)
+        occ, c = scan_file(base, root=root, store=store, target_version=target_version, include_builtins=include_builtins, extension_context=extension_context)
         occurrences.extend(occ)
         for k, v in c.items():
             counts[k] = counts.get(k, 0) + v
@@ -692,7 +738,7 @@ def _scan_one_path(
                 if classify_file(p) is None:
                     continue
                 files_scanned[0] += 1
-                occ, c = scan_file(p, root=root, store=store, target_version=target_version, include_builtins=include_builtins)
+                occ, c = scan_file(p, root=root, store=store, target_version=target_version, include_builtins=include_builtins, extension_context=extension_context)
                 occurrences.extend(occ)
                 for k, v in c.items():
                     counts[k] = counts.get(k, 0) + v
@@ -759,6 +805,73 @@ def _aggregate(
     )
 
 
+def _detect_extension_context(
+    paths: Sequence[str | Path],
+    root_path: Path,
+    excludes: Sequence[re.Pattern[str]] = (),
+    changed_files: set[str] | None = None,
+) -> bool:
+    """Detect repository evidence that pytest plugin options may be in use.
+
+    Checks repository configuration files (``conftest.py``, ``pyproject.toml``,
+    ``pytest.ini``, ``setup.cfg``, ``tox.ini``) and the text of the files that
+    are about to be scanned for ``pytest_addoption``, ``pytest_plugins =`` or a
+    ``pytest11`` entry point.
+    """
+    for name in PYTEST_CONTEXT_FILES:
+        cfg = root_path / name
+        if not cfg.is_file() or cfg.is_symlink():
+            continue
+        try:
+            if cfg.stat().st_size <= MAX_SCAN_FILE_BYTES:
+                text = cfg.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if PYTEST_PLUGIN_EVIDENCE_RE.search(text):
+            return True
+    checked = 0
+    for p in paths:
+        base = Path(p)
+        if not base.is_absolute():
+            base = Path.cwd() / base
+        try:
+            base = base.resolve()
+        except OSError:
+            continue
+        candidates: list[Path] = []
+        if base.is_file():
+            candidates.append(base)
+        elif base.is_dir():
+            for dirpath, dirnames, filenames in os.walk(base, followlinks=False):
+                dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not (Path(dirpath) / d).is_symlink())
+                candidates.extend(Path(dirpath) / fn for fn in sorted(filenames))
+        for f in candidates:
+            if checked >= MAX_SCAN_FILES:
+                return False
+            if f.is_symlink():
+                continue
+            try:
+                rel = f.resolve().relative_to(root_path).as_posix()
+            except (OSError, ValueError):
+                continue
+            if path_is_excluded(rel, excludes):
+                continue
+            if changed_files is not None and rel not in changed_files:
+                continue
+            if classify_file(f) is None:
+                continue
+            try:
+                if f.stat().st_size > MAX_SCAN_FILE_BYTES:
+                    continue
+                text = f.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            checked += 1
+            if PYTEST_PLUGIN_EVIDENCE_RE.search(text):
+                return True
+    return False
+
+
 def scan_paths(
     paths: Sequence[str | Path],
     *,
@@ -770,6 +883,7 @@ def scan_paths(
     diff_lines: Mapping[str, set[int]] | None = None,
     severity_threshold: str = "info",
     store: SpecStore | None = None,
+    extension_context: bool | None = None,
 ) -> ScanResult:
     """Scan files or directories without executing anything.
 
@@ -777,7 +891,9 @@ def scan_paths(
     paths. ``diff_lines`` (from :func:`cmdproof.changed.parse_added_lines`)
     limits the scan to files and lines added in a diff. ``severity_threshold``
     controls which findings contribute to blocking decisions under the active
-    policy (``info`` preserves the v0.1.0 behavior).
+    policy (``info`` preserves the v0.1.0 behavior). ``extension_context``
+    forces (``True``) or disables (``False``) plugin/extension-aware
+    validation; ``None`` auto-detects repository plugin evidence.
     """
     if policy not in POLICIES:
         raise ValueError(f"unknown policy {policy!r}; expected one of {', '.join(POLICIES)}")
@@ -794,6 +910,10 @@ def scan_paths(
     counts: dict[str, int] = {}
     occurrences: list[ScanOccurrence] = []
     files_scanned = [0]
+    if extension_context is None:
+        extension_context = _detect_extension_context(paths, root_path, excludes=excludes, changed_files=changed_files)
+    if extension_context:
+        counts["extension_context_pytest"] = 1
     for p in paths:
         base = Path(p)
         if not base.is_absolute():
@@ -820,6 +940,7 @@ def scan_paths(
             files_scanned=files_scanned,
             excludes=excludes,
             changed_files=changed_files,
+            extension_context=extension_context,
         )
     if diff_lines is not None:
         occurrences = _filter_changed_lines(occurrences, diff_lines, counts)
@@ -876,14 +997,19 @@ def scan_script_file(
     if size > MAX_SCAN_FILE_BYTES:
         raise ValueError(f"file exceeds the scan size limit of {MAX_SCAN_FILE_BYTES} bytes")
     text = resolved.read_text(encoding="utf-8", errors="replace")
+    extension_context = bool(PYTEST_PLUGIN_EVIDENCE_RE.search(text))
     for cand in extract_candidates(kind, text, rel.as_posix()):
         command_text = cand.command if cand.command is not None else " ".join(cand.argv or [])
         if not command_text.strip():
             continue
+        if PLACEHOLDER_RE.search(command_text):
+            occurrences.append(ScanOccurrence(file=rel.as_posix(), line=cand.line, source=cand.source, command=command_text, skipped_reason="placeholder-template"))
+            counts["skipped_placeholder"] = counts.get("skipped_placeholder", 0) + 1
+            continue
         if _is_builtin_candidate(cand):
             counts["skipped_builtin"] = counts.get("skipped_builtin", 0) + 1
             continue
-        result, skip = _validate_candidate(cand, store=store, target_version=target_version)
+        result, skip = _validate_candidate(cand, store=store, target_version=target_version, extension_context=extension_context)
         if skip:
             occurrences.append(ScanOccurrence(file=rel.as_posix(), line=cand.line, source=cand.source, command=command_text, skipped_reason=skip))
             counts["skipped_unsupported_syntax"] = counts.get("skipped_unsupported_syntax", 0) + 1

@@ -57,6 +57,7 @@ class _Node:
     unknown_option_policy: str
     unknown_subcommand_policy: str
     option_style: str
+    external_subcommands: bool = False
     opaque: bool = False
 
 
@@ -79,6 +80,7 @@ def _root_node(spec: CommandSpec) -> _Node:
         unknown_option_policy=spec.unknown_option_policy,
         unknown_subcommand_policy=spec.unknown_subcommand_policy,
         option_style=spec.option_style,
+        external_subcommands=spec.external_subcommands,
         opaque=spec.opaque,
     )
 
@@ -101,15 +103,13 @@ def _subcommand_names(subs: dict[str, SubcommandSpec]) -> list[str]:
 
 
 def _child_node(spec: CommandSpec, parent: _Node, sub: SubcommandSpec) -> _Node:
-    lookup: dict[str, OptionSpec] = {}
+    # Options from ancestor commands (parent scope, its ancestors and the
+    # root globals) remain available after a subcommand unless the subcommand
+    # shadows the same name with its own option definition.
+    lookup: dict[str, OptionSpec] = dict(parent.lookup)
     for opt in sub.options:
         for n in _option_names(opt):
-            lookup.setdefault(n, opt)
-    # Global options are accepted after subcommands unless a subcommand option
-    # shadows the same name.
-    for opt in spec.global_options:
-        for n in _option_names(opt):
-            lookup.setdefault(n, opt)
+            lookup[n] = opt
     return _Node(
         label=f"{parent.label} {sub.name}",
         lookup=lookup,
@@ -119,6 +119,7 @@ def _child_node(spec: CommandSpec, parent: _Node, sub: SubcommandSpec) -> _Node:
         unknown_option_policy=sub.unknown_option_policy or parent.unknown_option_policy,
         unknown_subcommand_policy=sub.unknown_subcommand_policy or parent.unknown_subcommand_policy,
         option_style=sub.option_style or parent.option_style,
+        external_subcommands=sub.external_subcommands,
         opaque=sub.opaque,
     )
 
@@ -179,6 +180,7 @@ def validate_parsed(
     target_version: str | None = None,
     store: SpecStore | None = None,
     validation_mode: str = "static",
+    extension_context: bool = False,
 ) -> ValidationResult:
     """Validate an already parsed command against the registry."""
     shell_name = shell or parsed.mode
@@ -240,6 +242,7 @@ def validate_parsed(
         target_version=target_version,
         store=store,
         validation_mode=validation_mode,
+        extension_context=extension_context,
     )
     result.wrapper_chain = list(wrapped.chain)
     return result
@@ -254,6 +257,7 @@ def _validate_inner(
     target_version: str | None,
     store: SpecStore,
     validation_mode: str,
+    extension_context: bool = False,
 ) -> ValidationResult:
     result = _base_result(parsed=parsed, original_command=original_command, shell=shell_name, validation_mode=validation_mode)
     exe_token = inner[0]
@@ -398,6 +402,7 @@ def _validate_inner(
     unverified = False
     terminated = False
     after_dd = False
+    help_requested = False
     i = 1  # inner[0] is the executable
 
     def reset_scope() -> None:
@@ -406,6 +411,25 @@ def _validate_inner(
         pos_count = 0
         seen_option_values = {}
         deprecated_emitted = set()
+
+    def is_known_option_token(tok: str, *, exact_short_only: bool = False) -> bool:
+        """True when ``tok`` names an option known at the current command node."""
+        if tok == "--":
+            return True
+        if tok.startswith("--"):
+            name = tok.partition("=")[0]
+            if name in node.lookup:
+                return True
+            if name.startswith("--no-"):
+                base = node.lookup.get("--" + name[5:])
+                if base is not None and (not base.takes_value or base.value_optional) and base.negatable:
+                    return True
+            return False
+        if tok.startswith("-") and len(tok) > 1:
+            if exact_short_only:
+                return tok in node.lookup
+            return ("-" + tok[1]) in node.lookup
+        return False
 
     def consume_value(opt: OptionSpec, used_name: str, sep: bool, inline: str | None, idx: int) -> tuple[str | None, int, bool]:
         if sep:
@@ -417,7 +441,15 @@ def _validate_inner(
                 return inner[idx + 1], idx + 2, False
             return None, idx + 1, True
         nxt = inner[idx + 1] if idx + 1 < len(inner) else None
-        if nxt is None or _is_option_token(nxt):
+        if nxt is None:
+            return None, idx + 1, True
+        if _is_option_token(nxt):
+            # Some parsers (e.g. git parse-options) consume the next token as
+            # the value even when it starts with a dash (``--sort
+            # -committerdate``). Only accept that when the token is not itself
+            # a known option of the current command.
+            if opt.value_may_start_with_dash and not is_known_option_token(nxt, exact_short_only=True):
+                return nxt, idx + 2, False
             return None, idx + 1, True
         return nxt, idx + 2, False
 
@@ -604,7 +636,7 @@ def _validate_inner(
         if node.subcommands:
             sugg, sconf = closest_match(tok, node.subcommand_names)
             policy = node.unknown_subcommand_policy
-            if policy == "closed" or (sugg and sconf == Confidence.HIGH):
+            if not node.external_subcommands and (policy == "closed" or (sugg and sconf == Confidence.HIGH)):
                 add(
                     make(
                         FindingCode.UNKNOWN_SUBCOMMAND,
@@ -649,20 +681,33 @@ def _validate_inner(
             after_dd = True
             i += 1
             continue
+        if not after_dd and tok == "--help":
+            # Help invocations short-circuit argument validation: required
+            # positionals are not needed when the CLI will print usage.
+            help_requested = True
+            break
+        if not after_dd and tok == "-h":
+            helm = node.lookup.get("-h")
+            if helm is None or not helm.takes_value:
+                help_requested = True
+                break
         if not after_dd and tok.startswith("--") and len(tok) > 2:
             name, sep, inline = tok.partition("=")
             opt = node.lookup.get(name)
             negated = False
             if opt is None and name.startswith("--no-"):
                 base = node.lookup.get("--" + name[5:])
-                if base is not None and not base.takes_value and base.negatable:
+                if base is not None and (not base.takes_value or base.value_optional) and base.negatable:
                     opt = base
                     negated = True
             if opt is None:
                 known_long = [n for n in node.lookup if n.startswith("--") and len(n) > 2]
                 sugg, sconf = closest_match(name, known_long, options=True)
                 details = {"raw": tok}
-                if node.unknown_option_policy == "closed" or (sugg and sconf == Confidence.HIGH):
+                plugin_aware = extension_context and spec.plugin_capable and node.unknown_option_policy == "closed"
+                if plugin_aware:
+                    details["plugin_context"] = True
+                if not plugin_aware and (node.unknown_option_policy == "closed" or (sugg and sconf == Confidence.HIGH)):
                     add(
                         make(
                             FindingCode.UNKNOWN_OPTION,
@@ -677,12 +722,21 @@ def _validate_inner(
                     )
                 else:
                     unverified = True
+                    if plugin_aware:
+                        message = (
+                            f"option '{name}' is not in the verified built-in specification for '{node.label}', but "
+                            "this project declares plugin or extension options; CmdProof cannot verify it"
+                        )
+                    else:
+                        message = (
+                            f"option '{name}' is not in the verified specification for '{node.label}' and this "
+                            "command accepts additional or user-defined options; CmdProof cannot verify it"
+                        )
                     add(
                         make(
                             FindingCode.UNVERIFIED_COMMAND,
                             Severity.WARNING,
-                            f"option '{name}' is not in the verified specification for '{node.label}' and this "
-                            "command accepts additional or user-defined options; CmdProof cannot verify it",
+                            message,
                             token=name,
                             option=name,
                             suggestion=sugg,
@@ -705,6 +759,41 @@ def _validate_inner(
                 nm = "-" + body[j]
                 opt = node.lookup.get(nm)
                 if opt is None:
+                    if extension_context and spec.plugin_capable and node.unknown_option_policy == "closed":
+                        unverified = True
+                        add(
+                            make(
+                                FindingCode.UNVERIFIED_COMMAND,
+                                Severity.WARNING,
+                                f"option '{nm}' in '{tok}' is not in the verified built-in specification for "
+                                f"'{node.label}', but this project declares plugin or extension options; "
+                                "CmdProof cannot verify it",
+                                token=nm,
+                                option=nm,
+                                confidence=Confidence.MEDIUM,
+                                definitive=False,
+                                details={"raw": tok, "plugin_context": True},
+                            )
+                        )
+                        j += 1
+                        continue
+                    if node.unknown_option_policy == "open":
+                        unverified = True
+                        add(
+                            make(
+                                FindingCode.UNVERIFIED_COMMAND,
+                                Severity.WARNING,
+                                f"option '{nm}' in '{tok}' is not in the verified specification for '{node.label}' and "
+                                "this command accepts additional or user-defined options; CmdProof cannot verify it",
+                                token=nm,
+                                option=nm,
+                                confidence=Confidence.MEDIUM,
+                                definitive=False,
+                                details={"raw": tok},
+                            )
+                        )
+                        j += 1
+                        continue
                     add(
                         make(
                             FindingCode.UNKNOWN_OPTION,
@@ -734,7 +823,7 @@ def _validate_inner(
         if stop:
             break
 
-    if not terminated:
+    if not terminated and not help_requested:
         for idx in range(pos_slot_idx, len(node.positionals)):
             slot = node.positionals[idx]
             already = pos_count if idx == pos_slot_idx else 0
@@ -759,6 +848,11 @@ def _validate_inner(
         n_err = sum(1 for f in findings if f.severity == Severity.ERROR)
         target = " ".join([spec.name, *sub_path]).strip()
         result.summary = f"INVALID: {n_err} error(s) found in '{target}'."
+    elif help_requested:
+        result.status = Status.VALID
+        result.confidence = spec.confidence if not findings else Confidence.MEDIUM
+        target = " ".join([spec.name, *sub_path]).strip()
+        result.summary = f"VALID: help output requested for '{target}'."
     elif unverified:
         result.status = Status.UNVERIFIED
         result.confidence = Confidence.MEDIUM
@@ -792,6 +886,7 @@ def validate_command_text(
     shell: str = "posix",
     target_version: str | None = None,
     store: SpecStore | None = None,
+    extension_context: bool = False,
 ) -> ValidationResult:
     parsed = parse_command(command, shell=shell)
     result = validate_parsed(
@@ -800,6 +895,7 @@ def validate_command_text(
         shell=shell,
         target_version=target_version,
         store=store,
+        extension_context=extension_context,
     )
     return result
 
@@ -809,6 +905,7 @@ def validate_argv_vector(
     *,
     target_version: str | None = None,
     store: SpecStore | None = None,
+    extension_context: bool = False,
 ) -> ValidationResult:
     parsed = parse_argv(list(argv) if not isinstance(argv, str) else argv)  # type: ignore[arg-type]
     return validate_parsed(
@@ -817,4 +914,5 @@ def validate_argv_vector(
         shell="argv",
         target_version=target_version,
         store=store,
+        extension_context=extension_context,
     )

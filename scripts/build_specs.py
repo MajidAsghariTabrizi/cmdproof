@@ -170,7 +170,7 @@ def parse_pflag_lines(lines: list[str]) -> list[dict]:
             m2 = re.match(r"^ {2,7}(?P<short>-[A-Za-z0-9?])(?P<rest>\s{2,}.*)$", line)
             if not m2:
                 continue
-            opts.append(opt(None, m2.group("short")))
+            opts.append(opt(None, m2.group("short"), accepts_bool_literal=True))
             continue
         short = m.group("short")
         long_ = m.group("long")
@@ -193,7 +193,8 @@ def parse_pflag_lines(lines: list[str]) -> list[dict]:
                     repeatable = type_token in REPEATABLE_TYPES or type_token.endswith("Slice") or type_token.endswith("Array")
         deprecated = bool(re.search(r"(?i)\(deprecated|^deprecated\b|deprecated:", desc))
         o = opt(long_, ("-" + short) if short else None, takes_value=takes_value, value_name=value_name,
-                repeatable=repeatable, deprecated=deprecated, description=desc[:300])
+                repeatable=repeatable, deprecated=deprecated, description=desc[:300],
+                accepts_bool_literal=not takes_value)
         if deprecated:
             o["deprecated_message"] = desc[:200]
         opts.append(o)
@@ -205,7 +206,7 @@ def parse_kubectl_option_lines(lines: list[str]) -> list[dict]:
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r"^\s+(?:-(?P<short>[A-Za-z0-9]),?\s+)?(?P<long>--[a-z0-9][a-z0-9-]*)(?:=(?P<default>[^:]*))?:\s*$", line)
+        m = re.match(r"^\s+(?:-(?P<short>[A-Za-z0-9]),?\s+)?(?P<long>--[a-z0-9][a-z0-9-]*)(?:=(?P<default>.*))?:\s*$", line)
         if not m:
             i += 1
             continue
@@ -222,7 +223,8 @@ def parse_kubectl_option_lines(lines: list[str]) -> list[dict]:
             takes_value = True
             repeatable = default in ("[]", "map[]") or default.startswith("[")
         o = opt(m.group("long"), ("-" + m.group("short")) if m.group("short") else None,
-                takes_value=takes_value, repeatable=repeatable, description=description.strip()[:300])
+                takes_value=takes_value, repeatable=repeatable, description=description.strip()[:300],
+                accepts_bool_literal=not takes_value)
         opts.append(o)
         i = j
     return dedupe_options(opts)
@@ -279,6 +281,18 @@ def parse_gh_commands(sections: dict[str, list[str]], *, root: bool) -> list[tup
             seen.add(name)
             out.append((name, desc))
     return out
+
+
+def parse_kubectl_aliases(text: str) -> list[str]:
+    """Parse the ``Aliases:`` block printed by kubectl leaf command help."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == "Aliases:":
+            for nxt in lines[i + 1 :]:
+                if nxt.strip():
+                    return [a.strip() for a in nxt.split(",") if a.strip()]
+            return []
+    return []
 
 
 def parse_kubectl_commands(sections: dict[str, list[str]]) -> list[tuple[str, str]]:
@@ -592,8 +606,11 @@ def parse_git_options(text: str) -> list[dict]:
             rest = spec[2:].strip()
             if rest:
                 takes_value = True
-                if rest.startswith("<") and ">" in rest:
-                    value_name = rest[1 : rest.index(">")]
+                if rest.startswith("["):
+                    optional = True
+                vm = re.search(r"<([^>]+)>", rest)
+                if vm:
+                    value_name = vm.group(1)
                 else:
                     value_name = rest[:40]
         else:
@@ -607,7 +624,7 @@ def parse_git_options(text: str) -> list[dict]:
             takes_value=takes_value,
             value_optional=optional,
             value_name=value_name,
-            negatable=negatable and not takes_value,
+            negatable=negatable and (not takes_value or optional),
         )
         desc_lines = [inline] if inline else []
     finalize()
@@ -754,8 +771,6 @@ def nodes_to_subcommands(nodes: list[dict], parse_options: Callable[[str], list[
                                                       force_positionals=force_positionals, path=cur_path)
             pos = force_positionals(cur_path) if force_positionals else None
             sub["positionals"] = pos or []
-            if not options:
-                sub["unknown_option_policy"] = "open"
         else:
             pos = force_positionals(cur_path) if force_positionals else None
             sub["positionals"] = pos if pos is not None else [opt_args()]
@@ -856,7 +871,7 @@ def git_remote_subcommands() -> dict[str, dict]:
                    "positionals": [opt_args("old", 1, 1), opt_args("new", 1, 1)]},
         "set-url": {"name": "set-url", "description": "Change the URL of a remote", "options": [
             opt("--push"), opt("--add"), opt("--delete")],
-                    "positionals": [opt_args("name", 1, 1), opt_args("newurl", 2, 2)]},
+                    "positionals": [opt_args("name", 1, 1), opt_args("newurl", 1, 1), opt_args("oldurl", 0, 1)]},
         "get-url": {"name": "get-url", "description": "Print the URL of a remote", "options": [opt("--push"), opt("--all")],
                     "positionals": [opt_args("name", 1, 1)]},
         "show": {"name": "show", "description": "Show information about a remote", "options": [
@@ -912,6 +927,34 @@ GIT_LOG_EXTRA_OPTIONS: list[dict] = [
     opt("--compact-summary"), opt("--summary"), opt("--name-only"), opt("--name-status"), opt("--check"), opt("--cc"), opt("--combine"),
 ]
 
+
+# git rev-list shares the revision-walking vocabulary documented for git-log
+# (https://git-scm.com/docs/git-rev-list) but `git rev-list -h` prints only a
+# subset. Curated from the shared revision options for read-only history walks.
+GIT_REV_LIST_OPTION_NAMES = {
+    "--author", "--committer", "--grep", "--grep-reflog", "--all-match", "--invert-grep",
+    "--regexp-ignore-case", "--basic-regexp", "--extended-regexp", "--fixed-strings", "--perl-regexp",
+    "--all", "--branches", "--tags", "--remotes", "--glob", "--exclude", "--max-count", "--skip",
+    "--since", "--after", "--until", "--before", "--reverse", "--first-parent", "--merges", "--no-merges",
+    "--min-parents", "--max-parents", "--full-history", "--simplify-merges", "--no-renames", "--renames",
+    "--source", "--left-right", "--cherry-pick", "--ancestry-path", "--boundary", "--topo-order",
+    "--date-order", "--author-date-order", "--no-walk", "--walk-reflogs",
+}
+
+# Nested `git notes` subcommands: arity from the usage block printed by
+# `git notes -h`; option tables are captured from `git notes <sub> -h`.
+GIT_NOTES_SUBCOMMAND_POSITIONALS: dict[str, list[dict]] = {
+    "list": [opt_args("object", 0, 1)],
+    "add": [opt_args("object", 0, 1)],
+    "copy": [opt_args("from-object", 1, 1), opt_args("to-object", 1, 1)],
+    "append": [opt_args("object", 0, 1)],
+    "edit": [opt_args("object", 0, 1)],
+    "show": [opt_args("object", 0, 1)],
+    "merge": [opt_args("notes-ref", 1, 1)],
+    "remove": [opt_args("object", 0, None)],
+    "prune": [],
+    "get-ref": [],
+}
 
 GIT_CONFIG_OPTIONS: list[dict] = [
     opt("--global"), opt("--system"), opt("--local"), opt("--worktree"),
@@ -994,6 +1037,22 @@ def build_git() -> CommandSpec:
             _merge_options(opts, GIT_CONFIG_OPTIONS)
         elif c == "rev-parse":
             _merge_options(opts, GIT_REV_PARSE_OPTIONS)
+        elif c == "rev-list":
+            _merge_options(opts, [o for o in GIT_LOG_EXTRA_OPTIONS if o.get("long") in GIT_REV_LIST_OPTION_NAMES])
+        for o in opts:
+            if c == "for-each-ref" and o.get("long") == "--sort":
+                # git parse-options consumes the next token even when it starts
+                # with a dash: `git for-each-ref --sort -committerdate` means
+                # descending by committerdate.
+                o["value_may_start_with_dash"] = True
+            if c == "ls-remote" and o.get("long") == "--branches":
+                aliases = list(o.get("aliases") or [])
+                if "--heads" not in aliases:
+                    aliases.append("--heads")
+                o["aliases"] = aliases
+                o["doc_ref"] = "https://git-scm.com/docs/git-ls-remote"
+            if c == "blame" and o.get("short") in ("-C", "-M"):
+                o["repeatable"] = True
         useful = [o for o in opts if o.get("long") != "--help"]
         has_help = any(o.get("long") == "--help" for o in opts)
         if not has_help:
@@ -1061,6 +1120,30 @@ def build_git() -> CommandSpec:
         }
     )
 
+    # notes: subcommands from the `git notes -h` usage block; per-subcommand
+    # option tables captured from `git notes <sub> -h`.
+    notes_subs: dict[str, dict] = {}
+    for sname, npos in GIT_NOTES_SUBCOMMAND_POSITIONALS.items():
+        ntext = snap.capture(f"notes_{sname}", ["git", "notes", sname, "-h"])
+        nopts = parse_git_options(ntext)
+        if not any(o.get("long") == "--help" or o.get("short") == "-h" for o in nopts):
+            nopts.append(opt("--help", "-h", description="Print usage information"))
+        notes_subs[sname] = {
+            "name": sname,
+            "description": "manage notes attached to objects",
+            "options": nopts,
+            "positionals": npos,
+        }
+    subs["notes"].update(
+        {
+            "subcommands": notes_subs,
+            "positionals": [],
+            "description": "Add, remove or inspect object notes",
+            "unknown_subcommand_policy": "closed",
+            "opaque": False,
+        }
+    )
+
     return CommandSpec.model_validate({
         "name": "git",
         "executable": "git",
@@ -1075,7 +1158,7 @@ def build_git() -> CommandSpec:
             "snapshot": snap.rel("_root"),
             "verified_at": CAPTURE_DATE,
             "verified_version": "2.49.0.windows.1",
-            "notes": "Subcommand option tables are generated from `git <cmd> -h` output captured on the maintainer's machine. Global options, git config, git rev-parse, and the nested stash/remote subcommand tables are curated from the official git documentation; worktree subcommands are captured from `git worktree <cmd> -h`.",
+            "notes": "Subcommand option tables are generated from `git <cmd> -h` output captured on the maintainer's machine. Global options, git config, git rev-parse, shared rev-list revision options (https://git-scm.com/docs/git-rev-list), the ls-remote --heads alias (https://git-scm.com/docs/git-ls-remote) and the nested stash/remote subcommand tables are curated from the official git documentation; worktree and notes subcommands are captured from `git worktree <cmd> -h` / `git notes <sub> -h`. for-each-ref --sort accepts dash-prefixed keys (e.g. -committerdate) as documented by git parse-options.",
         },
         "confidence": "high",
         "global_options": git_global_options(),
@@ -1106,8 +1189,19 @@ def _docker_like_family(
     unknown_subcommand_policy: str = "open",
     notes: str | None = None,
     snapshot_root: str = "_root",
+    parse_aliases: Callable[[str], list[str]] | None = None,
 ) -> CommandSpec:
     nodes = capture_tree(snap, help_cmd, parse_children, max_depth=max_depth, root_text=root_text)
+    if parse_aliases is not None:
+        def annotate_aliases(ns: list[dict]) -> None:
+            for n in ns:
+                al = [a for a in parse_aliases(n.get("_text", "")) if a and a != n.get("name")]
+                if al:
+                    n["aliases"] = al
+                if n.get("subcommands"):
+                    annotate_aliases(n["subcommands"])
+
+        annotate_aliases(nodes)
     subs = nodes_to_subcommands(nodes, parse_options, parse_children=parse_children, force_positionals=positionals_fn)
     return CommandSpec.model_validate({
         "name": name,
@@ -1173,14 +1267,33 @@ def build_docker() -> CommandSpec:
         parse_options=parse_options,
         positionals_fn=positionals,
         max_depth=2,
-        docs=["https://docs.docker.com/reference/cli/docker/"],
+        docs=["https://docs.docker.com/reference/cli/docker/", DOCKER_BUILDX_DOC],
         version="29.10.2",
         version_raw="Docker version 29.10.2",
         version_range=">=24.0,<30",
         description="Docker CLI",
-        notes="Subcommand and option tables generated from `docker <cmd> --help` output (Docker CLI 29.10.2 and Docker Compose v5.8.1). The compose subcommand tree is captured from the docker-compose binary.",
+        notes="Subcommand and option tables generated from `docker <cmd> --help` output (Docker CLI 29.10.2 and Docker Compose v5.8.1). The compose subcommand tree is captured from the docker-compose binary. `docker build` includes the documented buildx build flags (docs.docker.com/reference/cli/docker/buildx/build/) because modern Docker delegates `docker build` to buildx when the plugin is installed. `--net` on run/create is a hidden alias of `--network` verified in docker/cli cli/command/container/opts.go. Compose build hidden deprecated flags (`--force-rm`, `--no-rm`) verified in docker/compose cmd/compose/build.go.",
     )
     data = spec.model_dump(exclude_none=True)
+    # `--net` is a hidden pflag alias of `--network` on docker run/create.
+    for cname in ("run", "create"):
+        node = data["subcommands"].get(cname)
+        if not node:
+            continue
+        for o in node.get("options", []):
+            if o.get("long") == "--network":
+                aliases = list(o.get("aliases") or [])
+                if "--net" not in aliases:
+                    aliases.append("--net")
+                o["aliases"] = aliases
+                o["doc_ref"] = "https://github.com/docker/cli/blob/master/cli/command/container/opts.go"
+    # buildx-only flags accepted by `docker build` when buildx is installed.
+    build_node = data["subcommands"].get("build")
+    if build_node is not None:
+        have = {o.get("long") for o in build_node.get("options", [])}
+        for bo in DOCKER_BUILDX_BUILD_OPTIONS:
+            if bo.get("long") not in have:
+                build_node.setdefault("options", []).append(dict(bo))
     # Compose is a plugin/standalone binary but exposed as `docker compose`.
     compose_spec = _build_compose_tree(compose_bin)
     data["subcommands"]["compose"] = compose_spec
@@ -1223,6 +1336,12 @@ def _build_compose_tree(compose_bin: str) -> dict:
     nodes = capture_tree(snap, lambda p: [compose_bin, *p, "--help"], parse_children, max_depth=1, root_text=root_text)
     subs = nodes_to_subcommands(nodes, parse_options, parse_children=parse_children,
                                 force_positionals=lambda path: COMPOSE_POSITIONALS.get(path[-1]) if len(path) == 1 else None)
+    build_sub = subs.get("build")
+    if build_sub is not None:
+        have = {o.get("long") for o in build_sub.get("options", [])}
+        for bo in DOCKER_COMPOSE_HIDDEN_BUILD_OPTIONS:
+            if bo.get("long") not in have:
+                build_sub.setdefault("options", []).append(dict(bo))
     return {
         "name": "compose",
         "description": "Define and run multi-container applications with Docker",
@@ -1234,6 +1353,64 @@ def _build_compose_tree(compose_bin: str) -> dict:
         "doc_ref": "https://docs.docker.com/reference/cli/docker/compose/",
     }
 
+
+# `docker build` delegates to BuildKit/buildx when the buildx CLI plugin is
+# installed (the default in Docker Desktop and current Docker Engine installs).
+# The legacy `docker build --help` snapshot does not list buildx-only flags;
+# these entries are taken from the official Buildx build reference:
+# https://docs.docker.com/reference/cli/docker/buildx/build/ (verified 2026-12-31).
+DOCKER_BUILDX_DOC = "https://docs.docker.com/reference/cli/docker/buildx/build/"
+DOCKER_BUILDX_BUILD_OPTIONS: list[dict] = [
+    opt("--annotation", takes_value=True, value_name="key=value", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Add annotation to the image [buildx]"),
+    opt("--attest", takes_value=True, value_name="type=...", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Attestation parameters (format: type=sbom,generator=image) [buildx]"),
+    opt("--allow", takes_value=True, value_name="entitlement", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Allow extra privileged entitlement (e.g. network.host, security.insecure) [buildx]"),
+    opt("--build-context", takes_value=True, value_name="name=path", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Additional build contexts (e.g. name=path) [buildx]"),
+    opt("--cache-to", takes_value=True, value_name="type=...", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Cache export destinations [buildx]"),
+    opt("--call", takes_value=True, value_name="method", value_choices=["build", "check", "outline", "targets"],
+        doc_ref=DOCKER_BUILDX_DOC, description="Set method for evaluating build [buildx]"),
+    opt("--check", doc_ref=DOCKER_BUILDX_DOC, description="Shorthand for --call=check [buildx]"),
+    opt("--load", doc_ref=DOCKER_BUILDX_DOC, description="Shorthand for --output=type=docker [buildx]"),
+    opt("--metadata-file", takes_value=True, value_name="file", doc_ref=DOCKER_BUILDX_DOC,
+        description="Write build result metadata to a file [buildx]"),
+    opt("--no-cache-filter", takes_value=True, value_name="stage", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Do not cache specified stages [buildx]"),
+    opt("--output", "-o", takes_value=True, value_name="dest", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Output destination (format: type=local,dest=path) [buildx]"),
+    opt("--policy", takes_value=True, value_name="filename=path", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Policy configuration [buildx]"),
+    opt("--progress", takes_value=True, value_name="mode", value_choices=["auto", "none", "plain", "quiet", "rawjson", "tty"],
+        doc_ref=DOCKER_BUILDX_DOC,
+        description="Set type of progress output (auto, none, plain, quiet, rawjson, tty) [buildx]"),
+    opt("--provenance", takes_value=True, value_optional=True, value_name="mode", doc_ref=DOCKER_BUILDX_DOC,
+        description="Shorthand for --attest=type=provenance [buildx]"),
+    opt("--push", doc_ref=DOCKER_BUILDX_DOC, description="Shorthand for --output=type=registry [buildx]"),
+    opt("--resource", takes_value=True, value_name="type=value", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Resource limits for build containers (format: memory=2g,cpu-quota=50000) [buildx]"),
+    opt("--sbom", takes_value=True, value_optional=True, value_name="mode", doc_ref=DOCKER_BUILDX_DOC,
+        description="Shorthand for --attest=type=sbom [buildx]"),
+    opt("--secret", takes_value=True, value_name="id=...", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="Secret to expose to the build (format: id=mysecret[,src=/local/secret]) [buildx]"),
+    opt("--ssh", takes_value=True, value_name="default|id=...", repeatable=True, doc_ref=DOCKER_BUILDX_DOC,
+        description="SSH agent socket or keys to expose to the build [buildx]"),
+]
+
+# Hidden/deprecated flags still accepted by `docker compose build` in Compose
+# v5.8.1 (docker/compose cmd/compose/build.go: flags.MarkHidden("force-rm"),
+# flags.MarkHidden("no-rm")).
+DOCKER_COMPOSE_SOURCE = "https://github.com/docker/compose/blob/main/cmd/compose/build.go"
+DOCKER_COMPOSE_HIDDEN_BUILD_OPTIONS: list[dict] = [
+    opt("--force-rm", accepts_bool_literal=True, deprecated=True,
+        deprecated_message="Always remove intermediate containers. DEPRECATED",
+        doc_ref=DOCKER_COMPOSE_SOURCE, description="Always remove intermediate containers. DEPRECATED [hidden]"),
+    opt("--no-rm", accepts_bool_literal=True, deprecated=True,
+        deprecated_message="Do not remove intermediate containers after a successful build. DEPRECATED",
+        doc_ref=DOCKER_COMPOSE_SOURCE, description="Do not remove intermediate containers after a successful build. DEPRECATED [hidden]"),
+]
 
 DOCKER_POSITIONALS: dict[str, list[dict]] = {
     "run": [opt_args("image", 1, 1), opt_args("command", 0, None, pass_through_rest=True)],
@@ -1261,7 +1438,7 @@ DOCKER_POSITIONALS: dict[str, list[dict]] = {
     "wait": [opt_args("container", 1, None)],
     "attach": [opt_args("container", 1, 1)],
     "diff": [opt_args("container", 1, 1)],
-    "port": [opt_args("container", 1, 1)],
+    "port": [opt_args("container", 1, 1), opt_args("private_port", 0, 1)],
     "export": [opt_args("container", 1, 1)],
     "import": [opt_args("source", 1, 1), opt_args("destination", 0, 1)],
     "commit": [opt_args("container", 1, 1), opt_args("repository", 0, 1)],
@@ -1339,8 +1516,9 @@ def build_kubectl() -> CommandSpec:
         version_raw="kubectl v1.38.0",
         version_range=">=1.28,<2",
         description="Kubernetes command-line tool",
-        notes="Subcommand and option tables generated from `kubectl <cmd> --help`; global options from `kubectl options` (kubectl v1.38.0). Resource subcommands of `kubectl top` carry the kubectl resource aliases (`pod`/`pods`, `node`/`nodes`).",
+        notes="Subcommand and option tables generated from `kubectl <cmd> --help`; global options from `kubectl options` (kubectl v1.38.0). Subcommand aliases (e.g. `kubectl create deploy` for `deployment`) are parsed from each command's `Aliases:` block. Resource subcommands of `kubectl top` carry the kubectl resource aliases (`pod`/`pods`, `node`/`nodes`).",
         snapshot_root="_root",
+        parse_aliases=parse_kubectl_aliases,
     )
     data = spec.model_dump(exclude_none=True)
     top_subs = data.get("subcommands", {}).get("top", {}).get("subcommands", {})
@@ -1418,8 +1596,61 @@ def build_gh() -> CommandSpec:
         "subcommands": subs,
         "unknown_option_policy": "closed",
         "unknown_subcommand_policy": "open",
-        "notes": "gh supports extensions and aliases (`gh extension`, `gh alias`), so unknown subcommands are reported as UNVERIFIED unless they are a close typo of a known subcommand.",
+        "external_subcommands": True,
+        "notes": "gh supports extensions (`gh extension`) and aliases (`gh alias`); unknown top-level subcommands are always reported as UNVERIFIED (external subcommands are recognised as an extension mechanism, with suggestions shown only as hints). Nested command groups keep strict typo detection. Inherited flags from parent command groups (e.g. `-R, --repo` from `gh pr`) are accepted after leaf subcommands.",
     })
+
+
+# Extension option profiles for widely used pytest plugins. These are written
+# by the plugins themselves via pytest_addoption; they are not part of the
+# pytest built-in help snapshot. Provenance: upstream plugin sources at the
+# commits pinned below (verified 2026-12-31).
+PYTEST_XDIST_DOC = "https://github.com/pytest-dev/pytest-xdist/blob/e9e1e421f50a1fddd9b64e231278ae62404df46f/src/xdist/plugin.py"
+PYTEST_COV_DOC = "https://github.com/pytest-dev/pytest-cov/blob/a8cb1260170754f2aff9022cfd252c488098e813/src/pytest_cov/plugin.py"
+PYTEST_EXTENSION_OPTIONS: list[dict] = [
+    opt("--numprocesses", "-n", takes_value=True, value_name="numprocesses", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Shortcut for '--dist=load --tx=NUM*popen' (auto, logical or a number)"),
+    opt("--maxprocesses", takes_value=True, value_name="maxprocesses", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Cap the worker count selected by --numprocesses"),
+    opt("--max-worker-restart", takes_value=True, value_name="n", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Maximum number of workers that can be restarted when crashed"),
+    opt("--ramp", takes_value=True, value_name="DURATION", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Gradually start worker test execution over the given duration"),
+    opt("--dist", takes_value=True, value_name="distmode", value_choices=["each", "load", "loadscope", "loadfile", "loadgroup", "worksteal", "no"],
+        doc_ref=PYTEST_XDIST_DOC, description="[pytest-xdist] Set mode for distributing tests to exec environments"),
+    opt("--loadscope-reorder", doc_ref=PYTEST_XDIST_DOC, description="[pytest-xdist] Reorder tests by scope with --dist=loadscope"),
+    opt("--no-loadscope-reorder", doc_ref=PYTEST_XDIST_DOC, description="[pytest-xdist] Disable loadscope reordering"),
+    opt("--tx", takes_value=True, value_name="xspec", repeatable=True, doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Add a test execution environment"),
+    opt("--px", takes_value=True, value_name="xspec", repeatable=True, doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Load a plugin packaged as an executable"),
+    opt(None, "-d", doc_ref=PYTEST_XDIST_DOC, description="[pytest-xdist] Enable distributed testing loop on failures"),
+    opt("--rsyncdir", takes_value=True, value_name="DIR", repeatable=True, doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Add a directory to be rsynced to remote exec environments"),
+    opt("--rsyncignore", takes_value=True, value_name="GLOB", repeatable=True, doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Add a glob pattern to exclude from rsync"),
+    opt("--testrunuid", takes_value=True, value_name="uid", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Provide an explicit testrun UID"),
+    opt("--maxschedchunk", takes_value=True, value_name="n", doc_ref=PYTEST_XDIST_DOC,
+        description="[pytest-xdist] Maximum number of tests scheduled in one step"),
+    opt("--cov", takes_value=True, value_optional=True, value_name="SOURCE", repeatable=True, doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Measure coverage for SOURCE (package or directory name)"),
+    opt("--cov-reset", doc_ref=PYTEST_COV_DOC, description="[pytest-cov] Reset cov sources accumulated in options so far"),
+    opt("--cov-report", takes_value=True, value_name="TYPE", repeatable=True, doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Type of report to generate (term, term-missing, annotate, html, xml, json, markdown, lcov)"),
+    opt("--cov-config", takes_value=True, value_name="PATH", doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Config file for coverage (default: .coveragerc)"),
+    opt("--no-cov-on-fail", doc_ref=PYTEST_COV_DOC, description="[pytest-cov] Do not report coverage if test run fails"),
+    opt("--no-cov", doc_ref=PYTEST_COV_DOC, description="[pytest-cov] Disable coverage report completely"),
+    opt("--cov-fail-under", takes_value=True, value_name="MIN", doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Fail if the total coverage is less than MIN"),
+    opt("--cov-append", doc_ref=PYTEST_COV_DOC, description="[pytest-cov] Append coverage data instead of replacing it"),
+    opt("--cov-branch", doc_ref=PYTEST_COV_DOC, description="[pytest-cov] Enable branch coverage"),
+    opt("--cov-precision", takes_value=True, value_name="int", doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Override the reporting precision"),
+    opt("--cov-context", takes_value=True, value_name="CONTEXT", doc_ref=PYTEST_COV_DOC,
+        description="[pytest-cov] Dynamic contexts to use"),
+]
 
 
 def build_pytest() -> CommandSpec:
@@ -1453,6 +1684,21 @@ def build_pytest() -> CommandSpec:
     for o in opts:
         if o.get("long") in ("--ignore", "--ignore-glob", "--deselect", "--override-ini", "--durations"):
             o["repeatable"] = True
+    # Merge shipped extension profiles (pytest-xdist, pytest-cov) unless a
+    # built-in option already uses the same name.
+    existing_long = {o.get("long") for o in opts if o.get("long")}
+    existing_short = {o.get("short") for o in opts if o.get("short")}
+    for eo in PYTEST_EXTENSION_OPTIONS:
+        if eo.get("long") in existing_long:
+            continue
+        entry = dict(eo)
+        if entry.get("short") and entry["short"] in existing_short:
+            entry.pop("short", None)
+        opts.append(entry)
+        if entry.get("long"):
+            existing_long.add(entry["long"])
+        if entry.get("short"):
+            existing_short.add(entry["short"])
     return CommandSpec.model_validate({
         "name": "pytest",
         "executable": "pytest",
@@ -1463,11 +1709,15 @@ def build_pytest() -> CommandSpec:
         "platforms": ["cross-platform"],
         "source": {
             "type": "local-help-snapshot",
-            "references": ["https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags"],
+            "references": [
+                "https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags",
+                "https://pytest-xdist.readthedocs.io/en/stable/",
+                "https://pytest-cov.readthedocs.io/en/latest/config.html",
+            ],
             "snapshot": snap.rel("_root"),
             "verified_at": CAPTURE_DATE,
             "verified_version": "pytest 9.0.2",
-            "notes": "Option table generated from `pytest --help` (pytest 9.0.2). Closed value choices for --tb, --color, --pastebin, --capture, --assert and log levels are curated from the same help text.",
+            "notes": "Built-in option table generated from `pytest --help` (pytest 9.0.2). Closed value choices for --tb, --color, --pastebin, --capture, --assert and log levels are curated from the same help text. Extension option profiles for pytest-xdist and pytest-cov are transcribed from their upstream plugin sources at pinned commits (see doc_ref on each option). pytest supports project/plugin-defined options via pytest_addoption; when a repository's conftest/plugins/docs declare plugin options, CmdProof reports unknown pytest options as UNVERIFIED instead of INVALID (extension_context), except options in the shipped profiles above.",
         },
         "confidence": "high",
         "global_options": opts,
@@ -1475,7 +1725,8 @@ def build_pytest() -> CommandSpec:
         "positionals": [opt_args("file_or_dir")],
         "unknown_option_policy": "closed",
         "unknown_subcommand_policy": "closed",
-        "notes": "pytest options can also be supplied through addopts/ini files; CmdProof only validates the command line.",
+        "plugin_capable": True,
+        "notes": "pytest options can also be supplied through addopts/ini files; CmdProof only validates the command line. Shipped extension profiles cover common pytest-xdist and pytest-cov options; arbitrary project-defined plugin options are classified as UNVERIFIED when repository plugin context is detected.",
     })
 
 
@@ -1588,6 +1839,76 @@ def build_npm() -> CommandSpec:
             *all_opts,
         ]
     )
+    # npm config shorthands (npm docs "using-npm/config", verified against the
+    # installed npm 11.21.3 @npmcli/config definitions). Long-name shorthands
+    # become aliases; fixed-value loglevel shorthands are standalone flags
+    # (e.g. `-d` means `--loglevel info` and takes no argument).
+    npm_doc = "https://github.com/npm/cli/blob/7acc37758c66bd6c7fb04d80e21b61c2e886a71a/docs/lib/content/using-npm/config.md"
+    by_long = {o.get("long"): o for o in global_opts if o.get("long")}
+    used_names = {o.get("long") for o in global_opts} | {o.get("short") for o in global_opts} | {
+        a for o in global_opts for a in (o.get("aliases") or [])
+    }
+    for target_long, alias in (
+        ("--workspaces", "--ws"),
+        ("--parseable", "--porcelain"),
+        ("--description", "--desc"),
+        ("--registry", "--reg"),
+        ("--include-workspace-root", "--iwr"),
+    ):
+        target = by_long.get(target_long)
+        if target is not None and alias not in used_names:
+            target.setdefault("aliases", []).append(alias)
+            target["doc_ref"] = npm_doc
+            used_names.add(alias)
+    if "--loglevel" not in used_names:
+        global_opts.append(
+            opt(
+                "--loglevel",
+                takes_value=True,
+                value_name="level",
+                value_choices=["silent", "error", "warn", "notice", "http", "info", "verbose", "silly"],
+                doc_ref=npm_doc,
+                description="What level of logs to report (silent, error, warn, notice, http, info, verbose, silly)",
+            )
+        )
+        used_names.add("--loglevel")
+    for flag_long, flag_short, desc in (
+        (None, "-d", "Shorthand for --loglevel info"),
+        (None, "-q", "Shorthand for --loglevel warn"),
+        (None, "-s", "Shorthand for --loglevel silent"),
+        ("--quiet", None, "Shorthand for --loglevel warn"),
+        ("--silent", None, "Shorthand for --loglevel silent"),
+        ("--verbose", None, "Shorthand for --loglevel verbose"),
+    ):
+        key = flag_long or flag_short
+        if key and key not in used_names:
+            global_opts.append(opt(flag_long, flag_short, doc_ref=npm_doc, description=desc))
+            used_names.add(key)
+    if "--message" not in used_names and "-m" not in used_names:
+        global_opts.append(
+            opt(
+                "--message",
+                "-m",
+                takes_value=True,
+                value_name="message",
+                doc_ref=npm_doc,
+                description="Message for the version commit; %s is replaced with the new version",
+            )
+        )
+        used_names.add("--message")
+        used_names.add("-m")
+    if "--prefix" not in used_names:
+        global_opts.append(
+            opt(
+                "--prefix",
+                takes_value=True,
+                value_name="dir",
+                doc_ref=npm_doc,
+                description="Location to install global items / directory to run the command against (npm config prefix); accepted before the subcommand",
+            )
+        )
+        used_names.add("--prefix")
+    global_opts = dedupe_options(global_opts)
     return CommandSpec.model_validate({
         "name": "npm",
         "executable": "npm",
@@ -1646,6 +1967,28 @@ def build_pnpm() -> CommandSpec:
         if not opts:
             sub["unknown_option_policy"] = "open"
         subs[cname] = sub
+    # Boolean flags: pnpm docs "Boolean flags" (pnpm-cli.md) allow --flag,
+    # --no-flag and explicit --flag=true|false values (since v12.4.0).
+    for o in root_opts:
+        if not o.get("takes_value"):
+            o["accepts_bool_literal"] = True
+            if o.get("long"):
+                o["negatable"] = True
+    for sub in subs.values():
+        for o in sub.get("options", []):
+            if not o.get("takes_value"):
+                o["accepts_bool_literal"] = True
+                if o.get("long"):
+                    o["negatable"] = True
+    # `pnpm pm <command>` forces the built-in command, bypassing package.json scripts.
+    # https://github.com/pnpm/pnpm/blob/v12.19.0/pnpm/docs/cli/pm.md
+    subs["pm"] = {
+        "name": "pm",
+        "description": "Always run the built-in pnpm command, bypassing any same-named script in package.json",
+        "options": [],
+        "positionals": [opt_args("command", 1, None, pass_through_rest=True)],
+        "doc_ref": "https://github.com/pnpm/pnpm/blob/v12.19.0/pnpm/docs/cli/pm.md",
+    }
     return CommandSpec.model_validate({
         "name": "pnpm",
         "executable": "pnpm",
@@ -1656,18 +1999,22 @@ def build_pnpm() -> CommandSpec:
         "platforms": ["cross-platform"],
         "source": {
             "type": "local-help-snapshot",
-            "references": ["https://pnpm.io/cli/"],
+            "references": [
+                "https://pnpm.io/cli/",
+                "https://github.com/pnpm/pnpm/blob/v12.19.0/pnpm/docs/pnpm-cli.md",
+                "https://github.com/pnpm/pnpm/blob/v12.19.0/pnpm/docs/cli/pm.md",
+            ],
             "snapshot": snap.rel("_root"),
             "verified_at": CAPTURE_DATE,
             "verified_version": "pnpm 12.19.0",
-            "notes": "Commands, aliases and options generated from `pnpm --help` and `pnpm <command> --help` output captured on the maintainer's machine.",
+            "notes": "Commands, aliases and options generated from `pnpm --help` and `pnpm <command> --help` output captured on the maintainer's machine. Boolean flags accept --flag=true|false and the --no-flag form (pnpm-cli.md, since v12.4.0). The `pm` escape-hatch subcommand is curated from docs/cli/pm.md (v12.19.0).",
         },
         "confidence": "high",
         "global_options": root_opts,
         "subcommands": subs,
         "unknown_option_policy": "open",
         "unknown_subcommand_policy": "open",
-        "notes": "pnpm accepts universal rc-options on every command and runs package scripts via `pnpm <script>`, so unknown options and unknown subcommands are reported as UNVERIFIED unless they are a close typo of a known option or command.",
+        "notes": "pnpm accepts universal rc-options on every command and runs package scripts via `pnpm <script>`, so unknown options and unknown subcommands are reported as UNVERIFIED unless they are a close typo of a known option or command. `pnpm pm <command>` runs built-in commands even when a same-named script exists.",
     })
 
 
@@ -1704,6 +2051,126 @@ def build_uv() -> CommandSpec:
         return None
 
     subs = nodes_to_subcommands(nodes, parse_options, parse_children=parse_children, force_positionals=positionals)
+
+    # Hidden flags and aliases from uv's clap definitions (crates/uv-cli/src/
+    # lib.rs at tag 0.14.0). Hidden flags are accepted by the CLI but omitted
+    # from `--help` output, so they are curated from the upstream source.
+    uv_source = "https://github.com/astral-sh/uv/blob/0.14.0/crates/uv-cli/src/lib.rs"
+
+    def _iter_uv_nodes(nodes_dict: dict) -> list[dict]:
+        acc: list[dict] = []
+        for n in nodes_dict.values():
+            acc.append(n)
+            acc.extend(_iter_uv_nodes(n.get("subcommands") or {}))
+        return acc
+
+    existing_root = {o.get("long") for o in root_opts if o.get("long")} | {
+        o.get("short") for o in root_opts if o.get("short")
+    } | {a for o in root_opts for a in (o.get("aliases") or [])}
+    for o in root_opts:
+        if o.get("long") == "--allow-insecure-host":
+            o.setdefault("aliases", [])
+            if "--trusted-host" not in o["aliases"]:
+                o["aliases"].append("--trusted-host")
+            o["doc_ref"] = uv_source
+            existing_root.add("--trusted-host")
+    hidden_globals = [
+        opt("--preview", accepts_bool_literal=True, negatable=True, doc_ref=uv_source,
+            description="Enable all experimental preview features [hidden; env: UV_PREVIEW]"),
+        opt("--preview-features", takes_value=True, value_name="PREVIEW_FEATURES", repeatable=True,
+            aliases=["--preview-feature"], doc_ref=uv_source,
+            description="Enable experimental preview features (repeatable or comma-separated) [hidden]"),
+        opt("--show-settings", doc_ref=uv_source, description="Show the resolved settings for the current command [hidden]"),
+        opt("--no-installer-metadata", accepts_bool_literal=True, doc_ref=uv_source,
+            description="Skip writing uv installer metadata files (INSTALLER, REQUESTED, direct_url.json) [hidden]"),
+        opt("--allow-python-downloads", doc_ref=uv_source,
+            description="Allow Python downloads (hidden override of --no-python-downloads)"),
+        opt("--no-color", doc_ref=uv_source, description="Disable colors in output [hidden]"),
+        opt("--no-system-certs", doc_ref=uv_source, description="Disable use of system certificates [hidden]"),
+        opt("--no-offline", doc_ref=uv_source, description="Disable offline mode [hidden]"),
+    ]
+    for ho in hidden_globals:
+        if ho.get("long") not in existing_root:
+            root_opts.append(dict(ho))
+            existing_root.add(ho.get("long"))
+            for a in ho.get("aliases", []):
+                existing_root.add(a)
+    for node in _iter_uv_nodes(subs):
+        node_longs = {o.get("long") for o in node.get("options", [])}
+        for o in node.get("options", []):
+            long_name = o.get("long")
+            if long_name in ("--constraints", "--build-constraints", "--overrides"):
+                alias = long_name[:-1]  # clamp: --constraints -> --constraint
+                o.setdefault("aliases", [])
+                if alias not in o["aliases"]:
+                    o["aliases"].append(alias)
+                o["doc_ref"] = uv_source
+            elif long_name == "--compile-bytecode":
+                o["negatable"] = True
+                o.setdefault("aliases", [])
+                if "--compile" not in o["aliases"]:
+                    o["aliases"].append("--compile")
+                o["doc_ref"] = uv_source
+            elif long_name == "--editable" and not o.get("takes_value"):
+                # uv add: --no-editable is the hidden counterpart of --editable
+                o["negatable"] = True
+                o["doc_ref"] = uv_source
+            elif long_name == "--reinstall" and not o.get("takes_value"):
+                # ReinstallArgs: clap alias "force-reinstall" is hidden from --help
+                o.setdefault("aliases", [])
+                if "--force-reinstall" not in o["aliases"]:
+                    o["aliases"].append("--force-reinstall")
+                o["doc_ref"] = uv_source
+        if "--prerelease" in node_longs and "--pre" not in node_longs:
+            # VersionSelectionArgs: hidden legacy `--pre` flag
+            node.setdefault("options", []).append(
+                opt("--pre", doc_ref=uv_source, description="Include pre-release and development versions (hidden alias of --prerelease)")
+            )
+        if "--group" in node_longs and "--no-dev" in node_longs and "--dev" not in node_longs:
+            # ProjectDependencyGroupsArgs: hidden `--dev` flag (alias for --group dev)
+            node.setdefault("options", []).append(
+                opt("--dev", accepts_bool_literal=True, negatable=True, doc_ref=uv_source,
+                    description="Include the development dependency group (hidden alias for --group dev)")
+            )
+    init_node = subs.get("init")
+    if init_node is not None:
+        names = {o.get("long") for o in init_node.get("options", [])} | {
+            a for o in init_node.get("options", []) for a in (o.get("aliases") or [])
+        }
+        if "--pin-python" not in names:
+            init_node.setdefault("options", []).append(
+                opt("--pin-python", doc_ref=uv_source,
+                    description="Create a .python-version file for the project (default; hidden positive flag)")
+            )
+    upgrade_node = (subs.get("tool", {}).get("subcommands") or {}).get("upgrade")
+    if upgrade_node is not None:
+        names = {o.get("long") for o in upgrade_node.get("options", [])}
+        if "--upgrade-package" not in names:
+            upgrade_node.setdefault("options", []).append(
+                opt("--upgrade-package", "-P", takes_value=True, value_name="PACKAGE", repeatable=True,
+                    doc_ref=uv_source,
+                    description="Allow upgrades for a specific package, ignoring pinned versions in existing output [hidden]")
+            )
+    tool_install_node = (subs.get("tool", {}).get("subcommands") or {}).get("install")
+    if tool_install_node is not None:
+        names = {o.get("long") for o in tool_install_node.get("options", [])}
+        if "--from" not in names:
+            tool_install_node.setdefault("options", []).append(
+                opt("--from", takes_value=True, value_name="FROM", doc_ref=uv_source,
+                    description="Use a specific source specifier for the package to install [hidden]")
+            )
+    version_node = subs.get("version")
+    if version_node is not None:
+        for o in version_node.get("options", []):
+            if o.get("long") == "--bump":
+                o["repeatable"] = True
+                o.pop("value_choices", None)
+                o["value_name"] = "BUMP[=VALUE]"
+                o["doc_ref"] = uv_source
+                o["description"] = (
+                    "Update the project version using the given semantics (major, minor, patch, stable, alpha, beta, "
+                    "rc, post, dev or dev=<number>); may be passed multiple times"
+                )
     return CommandSpec.model_validate({
         "name": "uv",
         "executable": "uv",
@@ -1714,11 +2181,11 @@ def build_uv() -> CommandSpec:
         "platforms": ["cross-platform"],
         "source": {
             "type": "local-help-snapshot",
-            "references": ["https://docs.astral.sh/uv/reference/cli/"],
+            "references": ["https://docs.astral.sh/uv/reference/cli/", uv_source],
             "snapshot": snap.rel("_root"),
             "verified_at": CAPTURE_DATE,
             "verified_version": f"uv {version}",
-            "notes": "Commands and options generated from `uv --help` and `uv <command> --help` output captured on the maintainer's machine. Arguments after the COMMAND of `uv run` / `uv tool run` are passed through without validation.",
+            "notes": "Commands and options generated from `uv --help` and `uv <command> --help` output captured on the maintainer's machine. Hidden global flags/aliases (--preview, --preview-features, --no-installer-metadata, --constraint/--override/--build-constraint aliases, --no-editable, --pin-python, --upgrade-package) are curated from uv-cli's clap definitions at tag 0.14.0 (crates/uv-cli/src/lib.rs). Arguments after the COMMAND of `uv run` / `uv tool run` are passed through without validation.",
         },
         "confidence": "high",
         "global_options": root_opts,
