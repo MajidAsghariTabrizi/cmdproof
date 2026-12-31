@@ -5,7 +5,7 @@
 .pg-form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--text)}
 .pg-input-row{display:flex;gap:10px;flex-wrap:wrap}
 .pg-input-row input{flex:1 1 320px;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:16px;line-height:1.4;padding:11px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
-.pg-input-row input::placeholder{color:#6e7681}
+.pg-input-row input::placeholder{color:#8b949e}
 .pg-input-row input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .pg-btn-primary{flex:0 0 auto;min-height:46px;padding:11px 22px;border-radius:8px;border:1px solid #1f6feb;background:#1f6feb;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .pg-btn-primary:hover{background:#388bfd;border-color:#388bfd}
@@ -66,7 +66,8 @@
   .pg-app{padding:14px}
   .pg-input-row input{flex-basis:100%}
   .pg-btn-primary{width:100%}
-  .pg-chip{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+  .pg-chip{font-size:12px;max-width:100%;overflow-wrap:anywhere;min-height:44px}
+  .pg-apply{min-height:44px}
   .pg-card{padding:13px}
   .pg-actions-grid{grid-template-columns:1fr}
 }

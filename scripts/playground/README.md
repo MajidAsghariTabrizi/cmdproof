@@ -79,7 +79,7 @@ curl -fsSL -o "dist/cmdproof-${VERSION}-py3-none-any.whl" \
 - Shareable fixed preset links: `/playground/?try=<preset-id>` (or
   `#try=<preset-id>`), where `preset-id` is one of the fixed `data-preset-id`
   values in `content.html` (`ai-typo`, `ai-flag`, `ai-subcommand`, `valid`,
-  `docker-docs`, `docker-plugin`, `kubectl-valid`, `docker-mistake`,
+  `docker-plugin`, `kubectl-valid`, `docker-mistake`, `docker-fixed`,
   `docker-compose-bad`, `unknown`, `unsupported`). Only these fixed IDs are read
   from the URL; user-entered command text is never read from or written to it.
 

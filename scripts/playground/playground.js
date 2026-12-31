@@ -37,6 +37,7 @@
   var pendingCommand = null;
   var requestSeq = 0;
   var activeRequest = 0;
+  var focusResultAfterRender = false;
 
   var STATUS_NOTES = {
     VALID: "Matches the verified specification. VALID is not execution approval, and the command was not executed.",
@@ -138,9 +139,22 @@
 
   function correctedCommand(command, finding) {
     if (!finding || !finding.suggestion || !finding.token) return null;
-    var idx = command.indexOf(finding.token);
+    var token = String(finding.token);
+    var idx = -1;
+    var from = 0;
+    while (true) {
+      var at = command.indexOf(token, from);
+      if (at < 0) break;
+      var before = at === 0 ? "" : command.charAt(at - 1);
+      var after = command.charAt(at + token.length);
+      var boundaryBefore = at === 0 || /[\s"'=]/.test(before);
+      var boundaryAfter = after === "" || /[\s"'=]/.test(after);
+      if (boundaryBefore && boundaryAfter) { idx = at; break; }
+      from = at + 1;
+    }
+    if (idx < 0) idx = command.indexOf(token);
     if (idx < 0) return null;
-    return command.slice(0, idx) + finding.suggestion + command.slice(idx + finding.token.length);
+    return command.slice(0, idx) + finding.suggestion + command.slice(idx + token.length);
   }
 
   function renderFinding(finding, originalCommand) {
@@ -178,6 +192,7 @@
       var apply = el("button", "pg-apply", "Apply correction: use " + finding.suggestion);
       apply.type = "button";
       apply.addEventListener("click", function () {
+        focusResultAfterRender = true;
         input.value = corrected;
         validate(corrected);
       });
@@ -270,6 +285,17 @@
     card.appendChild(raw);
 
     resultEl.appendChild(card);
+    if (focusResultAfterRender) {
+      focusResultAfterRender = false;
+      try { resultEl.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function shortDetail(message) {
+    if (!message) return "";
+    var s = String(message).replace(/\s+/g, " ").trim();
+    if (s.length > 220) s = s.slice(0, 217) + "…";
+    return s;
   }
 
   function initWorker() {
@@ -302,7 +328,11 @@
           pendingCommand = null;
           button.textContent = "Validate";
           if (worker) { worker.terminate(); worker = null; }
-          renderError("The browser validation engine could not load.", msg.message, true, null);
+          var detail = shortDetail(msg.message);
+          renderError("The browser validation engine could not load.",
+            "This usually means cdn.jsdelivr.net or the CmdProof wheel could not be downloaded (network or content blocker). Check your connection and press Validate to retry." + (detail ? " Technical detail: " + detail : ""),
+            true,
+            [{ href: "https://pypi.org/project/cmdproof/", label: "Install from PyPI" }, { href: releasesUrl, label: "GitHub Releases" }]);
         } else if (msg.id === undefined || msg.id === activeRequest) {
           button.textContent = "Validate";
           renderError("Validation failed inside the browser engine.", msg.message, false, null);
@@ -315,7 +345,9 @@
       button.textContent = "Validate";
       if (worker) { worker.terminate(); worker = null; }
       renderError("The browser validation engine could not load.",
-        (event && event.message) ? event.message : "Worker failed to start.", true, null);
+        "The browser worker failed to start. Check your connection or content blocker, then press Validate to retry." + ((event && event.message) ? " Technical detail: " + shortDetail(event.message) : ""),
+        true,
+        [{ href: "https://pypi.org/project/cmdproof/", label: "Install from PyPI" }, { href: releasesUrl, label: "GitHub Releases" }]);
     };
     return worker;
   }

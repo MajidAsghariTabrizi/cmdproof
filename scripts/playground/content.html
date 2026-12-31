@@ -35,16 +35,17 @@
     <fieldset class="pg-presets">
       <legend>Journey 2 — catch a broken documentation command</legend>
       <div class="pg-chips">
-        <button type="button" class="pg-chip" data-preset-id="docker-docs" data-preset="docker image --platform=linux/amd64 --force alpine">docker image --platform=linux/amd64 --force alpine</button>
         <button type="button" class="pg-chip" data-preset-id="docker-plugin" data-preset="docker plugins set myplugin mymount.source=/bar">docker plugins set myplugin mymount.source=/bar</button>
-        <button type="button" class="pg-chip" data-preset-id="kubectl-valid" data-preset="kubectl get pods --namespace prod">kubectl get pods --namespace prod (valid)</button>
+        <button type="button" class="pg-chip" data-preset-id="kubectl-valid" data-preset="kubectl get pods --namespace prod">kubectl get pods --namespace prod (valid control)</button>
       </div>
+      <p class="pg-hint">A copy-pasted docs example: the command is <code>docker plugin set</code> (singular), not <code>docker plugins set</code> — reproduced from real upstream documentation.</p>
     </fieldset>
 
     <fieldset class="pg-presets">
       <legend>Journey 3 — understand a real Docker mistake</legend>
       <div class="pg-chips">
         <button type="button" class="pg-chip" data-preset-id="docker-mistake" data-preset="docker image --platform=linux/amd64 --force alpine">docker image --platform=linux/amd64 --force alpine</button>
+        <button type="button" class="pg-chip" data-preset-id="docker-fixed" data-preset="docker image rm --platform=linux/amd64 alpine">docker image rm --platform=linux/amd64 alpine (fixed)</button>
         <button type="button" class="pg-chip" data-preset-id="docker-compose-bad" data-preset="docker compose up --invalid-flag">docker compose up --invalid-flag</button>
       </div>
       <p class="pg-hint">A real documentation bug: <code>--platform</code> is an option of <code>docker image</code> subcommands, not of the <code>image</code> group itself. <a href="{{DOCKER_CASE_STUDY_URL}}">{{DOCKER_CASE_STUDY_LABEL}}</a> for the full case study and the upstream docs fix.</p>
@@ -57,10 +58,10 @@
         <button type="button" class="pg-chip" data-preset-id="unsupported" data-preset="pytest --verbose &amp;&amp; echo done">pytest --verbose &amp;&amp; echo done (compound shell → UNSUPPORTED)</button>
       </div>
     </fieldset>
-    <p class="pg-hint">Share a fixed example with a link like <code>?try=ai-typo</code> or <code>?try=docker-docs</code> — only these fixed preset IDs are read from the link; <strong>your own command text is never placed in the URL</strong>.</p>
+    <p class="pg-hint">Share a fixed example with a link like <code>?try=ai-typo</code> or <code>?try=docker-mistake</code> — only these fixed preset IDs are read from the link; <strong>your own command text is never placed in the URL</strong>.</p>
   </div>
 
-  <div id="pg-result" class="pg-result" role="region" aria-label="Validation result" aria-live="polite" aria-atomic="true" aria-busy="false">
+  <div id="pg-result" class="pg-result" role="region" tabindex="-1" aria-label="Validation result" aria-live="polite" aria-atomic="true" aria-busy="false">
     <p class="pg-placeholder">Choose a preset or type a command, then press <strong>Validate</strong>. Your command stays in this browser tab.</p>
   </div>
   <noscript><p class="pg-hint"><strong>JavaScript is required</strong> to run the CmdProof engine in your browser. You can still install CmdProof from the links below.</p></noscript>
