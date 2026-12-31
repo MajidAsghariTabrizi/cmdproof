@@ -7,6 +7,50 @@ output schema as versioned separately (`schema_version: "1"`).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+Pull request validation and reporting.
+
+### Added
+
+- **GitHub pull request reporting**
+  - `cmdproof scan --github-annotations` emits GitHub Actions workflow
+    annotations (`::error` / `::warning` / `::notice`) with file, line, command,
+    problem, suggested correction and evidence.
+  - `cmdproof scan --github-summary` appends a Markdown report to
+    `$GITHUB_STEP_SUMMARY`.
+  - `cmdproof scan --github-comment` (opt-in) creates or updates a single pull
+    request comment using a hidden `<!-- cmdproof:pr-summary -->` dedupe marker.
+    Read-only tokens (fork pull requests, missing `pull-requests: write`) are
+    skipped with a warning and never change the scan verdict.
+  - `cmdproof scan --diff-file PATH` (or `-` for stdin) parses a unified diff
+    (`git diff --unified=0`) and reports only occurrences on added lines
+    (`filtered_out_not_changed` in JSON counts). Renames use the new path;
+    deleted files are ignored.
+  - `cmdproof scan --exclude GLOB` (repeatable) skips gitignore-like path globs
+    (`docs/`, `**/guide.md`, `*.generated.md`).
+  - `cmdproof scan --severity-threshold info|warning|error` controls which
+    findings count toward blocking and GitHub reports (default `info` preserves
+    v0.1 behavior).
+  - Untrusted command text and file paths are escaped before being embedded in
+    workflow commands or Markdown; scanned content cannot break out of code
+    fences or reproduce the dedupe marker.
+- **GitHub Action inputs** — `exclude`, `changed-only`, `severity-threshold`,
+  `annotations`, `summary`, `comment`; action logic moved to
+  `scripts/action_scan.sh` and covered by automated tests (including changed-only
+  against a real temporary git repository).
+- **Docs and integrations** — `docs/GITHUB_ACTIONS.md`,
+  `docs/integrations/*` pages, `docs/COMPARISON.md`, integration configs for
+  OpenCode and Cline, GitHub PR workflow `.github/workflows/cmdproof-pr.yml`.
+- **Packaging** — `publish-pypi.yml` Trusted Publishing workflow
+  (workflow_dispatch, OIDC, environment `pypi`), version single-source test.
+
+### Changed
+
+- Release workflow uses tag-specific notes when present and otherwise GitHub's
+  generated release notes (no hardcoded version notes).
+- Version bumped to 0.2.0.
+
 ## [0.1.0] - 2026-12-31
 
 First public alpha release.

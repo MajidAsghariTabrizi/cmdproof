@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cmdproof": {
+        "type": "local",
+        "command": ["cmdproof", "mcp", "serve", "--transport", "stdio"]
+      }
+    }
+  }
+}

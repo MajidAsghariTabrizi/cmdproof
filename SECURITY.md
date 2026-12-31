@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---|---|
-| 0.1.x (latest) | Yes (alpha) |
-| < 0.1.0 | Not released |
+| 0.2.x (latest) | Yes (alpha) |
+| < 0.2.0 | No (superseded) |
 
 ## Reporting a vulnerability
 

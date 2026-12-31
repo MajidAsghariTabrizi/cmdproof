@@ -7,16 +7,28 @@ permissions:
   contents: read
 
 jobs:
-  command-validation:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate commands
-        uses: MajidAsghariTabrizi/cmdproof@v0.1.0
+      - uses: actions/checkout@v7
+      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
         with:
-          paths: |
-            README.md
-            docs/
-            scripts/
-            .github/workflows/
+          paths: .
           policy: block-invalid
+
+# Opt-in pull request reporting (annotations + job summary are on by default):
+#
+# permissions:
+#   contents: read
+#   pull-requests: write   # only needed for comment: true
+#
+# steps:
+#   - uses: actions/checkout@v7
+#   - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+#     with:
+#       paths: .
+#       policy: block-invalid
+#       changed-only: true
+#       exclude: |
+#         vendor/
+#       comment: true

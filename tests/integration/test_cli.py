@@ -372,4 +372,4 @@ def test_init_list_and_version(tmp_path) -> None:
         assert h in p.stdout
     v = run_cli("version")
     assert v.returncode == 0
-    assert v.stdout.startswith("cmdproof 0.1.0")
+    assert v.stdout.startswith("cmdproof 0.2.0")

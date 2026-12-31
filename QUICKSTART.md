@@ -33,7 +33,7 @@ cmdproof list
 
 ```bash
 $ cmdproof check "pytest --verbsoe"
-CmdProof 0.1.0
+CmdProof 0.2.0
 
 INVALID COMMAND
 

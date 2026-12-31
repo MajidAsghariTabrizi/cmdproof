@@ -1,0 +1,31 @@
+name: CmdProof PR validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write   # only used by the opt-in PR summary comment
+
+jobs:
+  validate-changed-commands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate CLI commands added in this pull request
+        uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+        with:
+          paths: .
+          policy: block-invalid
+          changed-only: true
+          # Documentation that intentionally contains invalid examples, plus the
+          # test/benchmark fixtures, are excluded from the self-check.
+          exclude: |
+            README.md
+            QUICKSTART.md
+            docs/
+            tests/
+            benchmarks/
+            research/
+          comment: true

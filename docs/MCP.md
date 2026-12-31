@@ -44,7 +44,7 @@ Output (structured content, also serialized as a JSON text block):
 ```json
 {
   "schema_version": "1",
-  "tool_version": "0.1.0",
+  "tool_version": "0.2.0",
   "status": "INVALID",
   "original_command": "docker compose up --invalid-flag",
   "executable": "docker",
@@ -93,7 +93,7 @@ Input: `{}`. Returns the registry:
 ```json
 {
   "schema_version": "1",
-  "tool_version": "0.1.0",
+  "tool_version": "0.2.0",
   "commands": [
     {
       "name": "docker",

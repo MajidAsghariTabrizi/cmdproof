@@ -1,26 +1,47 @@
 # CmdProof
 
-[![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-
 ### A type checker for terminal commands.
 
-Validate CLI commands before your agents execute them.
+**Catch invalid CLI commands before your AI agent runs them.**
 
-**Catch invalid flags, unsupported subcommands and version mismatches before they become failed tool calls.**
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-CmdProof-blue?logo=github)](https://github.com/marketplace/actions/cmdproof)
+[![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MajidAsghariTabrizi/cmdproof)](https://github.com/MajidAsghariTabrizi/cmdproof/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](pyproject.toml)
 
-[Quick Start](#30-second-installation) · [MCP Integration](#mcp-integration) · [Agent Hooks](#claude-code-native-hook) · [GitHub Repository](https://github.com/MajidAsghariTabrizi/cmdproof)
+CmdProof validates a proposed CLI command — flags, subcommands, option values and
+version compatibility — against evidence-backed command specifications. It
+returns `VALID`, `INVALID`, `UNVERIFIED` or `UNSUPPORTED` with findings, evidence
+and suggested corrections. **It never executes the command it validates and
+never approves execution.**
+
+[Quick start](#installation) · [GitHub Actions](#github-actions) · [MCP server](#mcp-server) · [AI coding agents](#ai-coding-agent-integration) · [Supported CLIs](#supported-clis) · [Benchmarks](#benchmarks)
+
+![CmdProof terminal demo — real captured CLI output](docs/assets/demo.gif)
+
+<p align="center"><sub>Real CLI output captured by <code>scripts/render_docs_assets.py</code> (13-second loop). Also available as a static <a href="docs/assets/demo.svg">SVG</a>.</sub></p>
+
+---
+
+## Catch a real mistake in one second
+
+An AI agent proposes a command with a plausible-sounding but nonexistent flag:
+
+```bash
+cmdproof check "pytest --verbsoe"
+```
 
 ```console
 $ cmdproof check "pytest --verbsoe"
-CmdProof 0.1.0
+CmdProof 0.2.0
 
 INVALID COMMAND
 
 Command: pytest --verbsoe
 Executable: pytest
 Specification: pytest 9.0.2 (range >=8.0,<10, source: builtin, confidence: high)
+Summary: INVALID: 1 error(s) found in 'pytest'.
 
 Finding 1/1:
   UNKNOWN_OPTION
@@ -33,102 +54,258 @@ Finding 1/1:
     Built-in command specification (pytest 9.0.2, specs/pytest/spec.json)
   Confidence:
     HIGH (definitive)
+  Docs: https://docs.pytest.org/en/stable/reference/reference.html#command-line-flags
 
 Original command was NOT executed.
 ```
 
-`VALID` · `INVALID` · `UNVERIFIED` · `UNSUPPORTED` — every finding carries a
-reason, an evidence source and a confidence.
+The corrected command validates cleanly:
 
----
+```console
+$ cmdproof check "pytest --verbose"
+CmdProof 0.2.0
 
-## The problem
+VALID COMMAND
 
-AI coding agents and developers continuously generate and execute terminal
-commands. Commands can look perfectly plausible and still fail:
+Command: pytest --verbose
+Executable: pytest
+Specification: pytest 9.0.2 (range >=8.0,<10, source: builtin, confidence: high)
+Summary: VALID: matches the verified pytest 9.0.2 specification.
 
-- non-existent flags (`pytest --verbsoe`, `kubectl get pods --namespce prod`);
-- wrong or missing subcommands (`git comit`, `docker compose upp`);
-- missing or invalid option values (`--tb=wrong`, `git commit -m`);
-- deprecated arguments and version-specific options;
-- wrong argument counts (`docker run` without an image);
-- shell syntax outside the simple command form (`&&`, pipes, substitutions).
-
-Shell linters check the *shell language*; completion systems suggest tokens;
-man pages need a human. **CmdProof checks the CLI contract of the command you
-are about to run against evidence for the actual installed CLI — before
-execution — and never runs the command to find out.**
-
-## A real-world failure, caught before execution
-
-An agent proposes:
-
-```bash
-docker compose up --invalid-flag
+No findings.
+Original command was NOT executed.
 ```
 
-ShellCheck is happy (valid shell). The shell would run it and fail after
-connecting to Docker. CmdProof answers:
+Other examples CmdProof catches without running anything:
 
-```json
-{
-  "status": "INVALID",
-  "executable": "docker",
-  "subcommand": ["compose", "up"],
-  "findings": [
-    {
-      "code": "UNKNOWN_OPTION",
-      "severity": "error",
-      "message": "unknown option '--invalid-flag' for 'docker compose up'",
-      "token": "--invalid-flag",
-      "confidence": "high",
-      "definitive": true,
-      "evidence": {
-        "source": "builtin-spec",
-        "reference": "specs/docker/spec.json",
-        "spec_name": "docker",
-        "spec_version": "29.10.2"
-      }
-    }
-  ],
-  "original_command_executed": false
-}
-```
+| Proposed command | Result |
+|---|---|
+| `kubectl get pods --namespce prod -n prod` | `INVALID` · `UNKNOWN_OPTION` · suggested correction `--namespace` |
+| `git comit -m 'fix'` | `INVALID` · `UNKNOWN_SUBCOMMAND` · suggested correction `commit` |
+| `docker compose up --invalid-flag` | `INVALID` · `UNKNOWN_OPTION` |
+| `pytest --verbose` with `--target-version 10.0.0` | `UNVERIFIED` · `VERSION_MISMATCH` |
+| `pip install requests` or any CLI without a spec | `UNVERIFIED` (never a fake `VALID`) |
+| `git status && git add .` | `UNSUPPORTED` (validate each simple command separately) |
 
-## Before / After
+Why not just lint the shell? Shell linters check the *shell language*; CmdProof
+checks the **CLI contract** of the command against version-aware, evidence-backed
+specifications before execution.
 
-| | Without CmdProof | With CmdProof |
-|---|---|---|
-| Agent generates a command | Runs it; failure arrives as a tool error after side effects may have started | Runs `validate_command` / `cmdproof check` first |
-| Typo in a flag | `pytest --verbsoe` → process exits with usage error | `INVALID · UNKNOWN_OPTION · --verbsoe → --verbose` |
-| Unknown subcommand | `git comit -m x` → git suggests something generic | `INVALID · UNKNOWN_SUBCOMMAND · comit → commit` |
-| Version drift | Flag from a newer/older CLI fails at runtime | `UNVERIFIED · VERSION_MISMATCH` for out-of-range versions |
-| Tool not covered | — | `UNVERIFIED`, never a fake `VALID` |
-| Pipelines / `&&` | Silently guessed | Explicit `UNSUPPORTED` (validate each simple command) |
-| Execution approval | — | Unchanged: CmdProof never approves; the host's permission flow stays in charge |
+## Installation
 
-## 30-second installation
-
-Requires Python 3.11+. v0.1 is installed from GitHub (not yet published to
-PyPI/npm):
+Requires **Python 3.11+**. CmdProof is not yet published on PyPI — install it
+from GitHub or from a [release](https://github.com/MajidAsghariTabrizi/cmdproof/releases) artifact:
 
 ```bash
+# recommended: isolated CLI tool with MCP support
 uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
-# or
+
+# or with pipx
 pipx install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
-# or
+
+# or with pip
 pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"
 ```
 
-Then:
+Or from a downloaded release wheel:
 
 ```bash
-cmdproof check "pytest --verbsoe"
-cmdproof list
+pip install "cmdproof-0.2.0-py3-none-any.whl[mcp]"
 ```
 
-The `[mcp]` extra adds the MCP server (`mcp>=2.4,<3`). Everything else needs
-only `pydantic` and `packaging`. No API keys, no LLM, no telemetry, no network.
+Verify the install:
+
+```bash
+cmdproof version
+cmdproof check "pytest --verbsoe"   # exit code 1, INVALID, suggests --verbose
+cmdproof list                       # 9 built-in command specifications
+```
+
+The `[mcp]` extra adds the MCP server (`mcp>=2.4,<3`). Everything else needs only
+`pydantic` and `packaging`. No API keys, no LLM, no telemetry, no network calls
+during validation.
+
+> **PyPI status:** the package name `cmdproof` was available at the time of the
+> v0.2.0 release preparation. Publishing is pending owner account setup; install
+> commands above are the verified ones until then.
+
+## GitHub Actions
+
+Add CmdProof to any workflow — `permissions: contents: read` is all it needs:
+
+```yaml
+name: CmdProof
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+        with:
+          paths: .
+          policy: block-invalid
+```
+
+Invalid commands produce **inline GitHub annotations** (file, line, problem,
+suggested correction and evidence) and a **Markdown job summary**; blocking
+findings fail the job. For pull requests you can opt in to:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write   # only needed for comment: true
+
+steps:
+  - uses: actions/checkout@v7
+  - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+    with:
+      paths: .
+      policy: block-invalid
+      changed-only: true      # only lines added relative to the PR base
+      exclude: |
+        vendor/
+        *.generated.md
+      severity-threshold: info # info | warning | error
+      comment: true            # one deduplicated PR summary comment (skipped on fork PRs)
+```
+
+| Input | Default | Purpose |
+|---|---|---|
+| `paths` | `.` | Files/directories to scan |
+| `policy` | `block-invalid` | `off`, `warn` (report-only), `block-invalid`, `block-unverified` |
+| `format` | `text` | `text`, `json` or `sarif` |
+| `target-version` | — | Target CLI version for version-range checks |
+| `exclude` | — | Gitignore-like path globs to skip |
+| `changed-only` | `false` | Scan only lines added relative to the PR/push base |
+| `severity-threshold` | `info` | Minimum severity that blocks or appears in GitHub reports |
+| `annotations` | `true` | Inline workflow annotations |
+| `summary` | `true` | Markdown job summary |
+| `comment` | `false` | Opt-in single PR comment (needs `pull-requests: write`) |
+
+[Marketplace listing](https://github.com/marketplace/actions/cmdproof) ·
+[Full input reference, fork-PR behavior and local equivalents](docs/GITHUB_ACTIONS.md) ·
+[integration notes](integrations/github-action/README.md)
+
+## MCP server
+
+```bash
+cmdproof mcp serve --transport stdio
+```
+
+Built on the official MCP Python SDK (`mcp>=2.4,<3`, local stdio transport).
+Five tools let any MCP host validate commands *before* calling a shell:
+
+| Tool | Purpose |
+|---|---|
+| `validate_command` | Validate a command string (`{"command": "...", "shell": "posix"}`) |
+| `validate_argv` | Validate a structured argv vector |
+| `scan_script` | Statically scan one file inside the configured workspace root |
+| `list_supported_commands` | Supported tools, versions and provenance |
+| `get_validation_explanation` | Explain finding codes and evidence |
+
+Add it to any `mcpServers`-style host (Claude Code, Cursor, Gemini CLI, Cline,
+Roo Code, OpenCode, …):
+
+```json
+{
+  "mcpServers": {
+    "cmdproof": {
+      "command": "cmdproof",
+      "args": ["mcp", "serve", "--transport", "stdio"]
+    }
+  }
+}
+```
+
+VS Code uses `"servers"` with `"type": "stdio"`: see
+[`integrations/vscode/mcp.json`](integrations/vscode/mcp.json). Full details:
+[docs/MCP.md](docs/MCP.md), configs in [`integrations/mcp/`](integrations/mcp/).
+
+## AI coding agent integration
+
+CmdProof meets agents where they run commands. Each integration is labelled
+honestly by mechanism:
+
+| Agent / framework | Mechanism | Getting started |
+|---|---|---|
+| **Claude Code** | Native `PreToolUse` hook (deny with reason; fail-open; never approves) + MCP + skill | [docs/integrations/claude-code.md](docs/integrations/claude-code.md) · `cmdproof init --harness claude-code` |
+| **OpenAI Codex** | Native hook + MCP + `AGENTS.md` instructions + plugin bundle | [docs/integrations/codex.md](docs/integrations/codex.md) · `cmdproof init --harness codex` |
+| **OpenCode** | MCP server configuration + `AGENTS.md` validation instructions | [docs/integrations/opencode.md](docs/integrations/opencode.md) |
+| **Cline** | MCP server configuration + custom instructions | [docs/integrations/cline.md](docs/integrations/cline.md) |
+| **OpenAI Agents SDK** | Native Python tool wrapper (verified with `openai-agents 0.30.0`) | [docs/integrations/openai-agents.md](docs/integrations/openai-agents.md) |
+| **LangChain / LangGraph** | Native tool wrapper (`langchain-core 1.9.8` verified) | [docs/integrations/langchain.md](docs/integrations/langchain.md) |
+| **CrewAI** | Native tool + MCP client (`crewai 1.15.56` verified) | [docs/integrations/crewai.md](docs/integrations/crewai.md) |
+| **Google ADK** | Function tool + `McpToolset` (`google-adk 2.17.1` verified) | [docs/integrations/google-adk.md](docs/integrations/google-adk.md) |
+| **Cursor / Gemini CLI / VS Code** | MCP configuration + instruction files (agent-invoked; no pre-execution hook claimed) | [Cursor](docs/integrations/cursor.md) · [Gemini CLI](docs/integrations/gemini-cli.md) · [VS Code](docs/integrations/vscode.md) |
+| **GitHub Actions** | Composite action with annotations, summary, opt-in PR comment | [docs/integrations/github-actions.md](docs/integrations/github-actions.md) |
+
+**Claude Code hook** (`.claude/settings.json` or `cmdproof init --harness claude-code`):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "cmdproof hook claude-code", "timeout": 15 }]
+      }
+    ]
+  }
+}
+```
+
+The hook reads the `PreToolUse` payload on stdin, validates `tool_input.command`
+and returns `permissionDecision: "deny"` with a reason for blocked commands. It
+prints nothing for valid commands, **never returns `"allow"`**, never rewrites
+commands, and fails open on malformed input. **Codex** works the same way with
+`.codex/hooks.json` (`cmdproof hook codex`); Codex requires you to trust
+non-managed hooks via `/hooks`.
+
+**OpenAI Agents SDK** example:
+
+```python
+from agents import Agent, Runner
+from cmdproof.integrations.openai_agents import cmdproof_tool
+
+agent = Agent(
+    name="Engineering Agent",
+    instructions="Before executing a shell command, validate it with CmdProof. Validation is not execution approval.",
+    tools=[cmdproof_tool()],
+)
+```
+
+**LangChain** example (the same tool works as a LangGraph tool node):
+
+```python
+from cmdproof.integrations.langchain import cmdproof_validate_tool
+
+tools = [cmdproof_validate_tool()]
+result = tools[0].invoke({"command": "pytest --verbsoe"})
+```
+
+**CrewAI**, **Google ADK**, and framework-specific MCP variants are documented in
+their integration pages and in [`integrations/`](integrations/). See
+[docs/HARNESS_INTEGRATIONS.md](docs/HARNESS_INTEGRATIONS.md) for the full matrix.
+
+### Pre-commit
+
+`.pre-commit-hooks.yaml` provides `cmdproof-scan` (`block-invalid`) and
+`cmdproof-scan-strict` (`block-unverified`):
+
+```yaml
+repos:
+  - repo: https://github.com/MajidAsghariTabrizi/cmdproof
+    rev: v0.2.0
+    hooks:
+      - id: cmdproof-scan
+```
 
 ## CLI quickstart
 
@@ -150,265 +327,28 @@ cmdproof check --target-version 10.0.0 "pytest --verbose"
 cmdproof scan .
 cmdproof scan --policy block-invalid --format sarif README.md .github/workflows/
 
-# Registry and adapter inspection
+# Scope a scan to a git diff (same logic as the GitHub Action's changed-only mode)
+git diff --unified=0 origin/main...HEAD -- > pr.diff
+cmdproof scan --diff-file pr.diff --exclude 'tests/' --severity-threshold warning .
+
+# Registry, inspection and explanations
 cmdproof list
 cmdproof inspect docker
-
-# Explain a finding code, optionally with a command for context
 cmdproof explain UNKNOWN_OPTION --command "pytest --verbsoe"
 
 # Opt-in help probe (explicit; allowlisted tools only)
 cmdproof specs refresh pytest --allow-help-probe
-
-# Cache management
-cmdproof cache info
-cmdproof cache clear
 
 # Guided setup for agent harnesses (diff + backup + confirmation)
 cmdproof init --list
 cmdproof init --harness claude-code --dry-run
 ```
 
-Exit codes: `0` VALID · `1` INVALID · `2` UNVERIFIED/UNSUPPORTED (or blocked
-under `block-unverified`) · `3` internal error/usage. JSON output is independent
-of terminal formatting; diagnostics go to stderr. See [QUICKSTART.md](QUICKSTART.md).
-
-Policies: `off`, `warn`, `block-invalid` (default), `block-unverified`.
-
-## MCP integration
-
-```bash
-cmdproof mcp serve --transport stdio
-```
-
-Built on the official MCP Python SDK (`mcp>=2.4,<3`, `MCPServer` API, local
-stdio transport only). Five tools:
-
-| Tool | Purpose |
-|---|---|
-| `validate_command` | Validate `{ "command": "...", "shell": "posix" }` |
-| `validate_argv` | Validate `{ "argv": ["docker", "compose", "up", "--invalid-flag"] }` |
-| `scan_script` | Statically scan one file inside the configured workspace root |
-| `list_supported_commands` | Supported tools, versions, provenance |
-| `get_validation_explanation` | Explain finding codes and evidence behind findings |
-
-Configuration (`mcpServers` format, for Claude Code / Cursor / Gemini CLI /
-Cline / Roo Code and other MCP hosts):
-
-```json
-{
-  "mcpServers": {
-    "cmdproof": {
-      "command": "cmdproof",
-      "args": ["mcp", "serve", "--transport", "stdio"]
-    }
-  }
-}
-```
-
-VS Code `.vscode/mcp.json` uses `"servers"` + `"type": "stdio"` (see
-[`integrations/vscode/mcp.json`](integrations/vscode/mcp.json)). Full details:
-[docs/MCP.md](docs/MCP.md). Configs: [`integrations/mcp/`](integrations/mcp/).
-
-## Claude Code native hook
-
-Claude Code integration is a **native `PreToolUse` hook** (documented at
-<https://code.claude.com/docs/en/hooks>) plus optional MCP and a reusable skill.
-
-`.claude/settings.json`:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          { "type": "command", "command": "cmdproof hook claude-code", "timeout": 15 }
-        ]
-      }
-    ]
-  }
-}
-```
-
-or run `cmdproof init --harness claude-code`.
-
-The hook reads the `PreToolUse` payload on stdin, extracts
-`tool_input.command`, validates it and:
-
-- blocked: prints `{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"CmdProof: INVALID command ..."}}` (exit 0);
-- valid: prints **nothing** — the normal Claude Code permission flow continues;
-- never returns `"allow"`, never rewrites the command, never bypasses approvals;
-- `--policy block-invalid` (default) blocks definitive errors only;
-  `--policy block-unverified` also blocks UNVERIFIED/UNSUPPORTED;
-- malformed input or internal error: no output, exit 0 (fail-open).
-
-Configs, skill install and limitations: [`integrations/claude-code/`](integrations/claude-code/)
-and [`skills/cmdproof/SKILL.md`](skills/cmdproof/SKILL.md).
-
-## OpenAI Codex native hook
-
-Follows the current Codex hooks documentation
-(<https://developers.openai.com/codex/hooks>). `.codex/hooks.json`:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cmdproof hook codex",
-            "timeout": 15,
-            "statusMessage": "Validating command with CmdProof"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-or run `cmdproof init --harness codex`. The handler returns the documented
-`hookSpecificOutput` `permissionDecision: "deny"` shape for blocked commands and
-no output for allowed ones. Codex requires you to review/trust non-managed
-hooks via `/hooks`; CmdProof never bypasses that. MCP (`[mcp_servers.cmdproof]`),
-`AGENTS.md` instructions and a local plugin bundle
-(`.codex-plugin/plugin.json` + `hooks/hooks.json`) live in
-[`integrations/codex/`](integrations/codex/).
-
-## Cursor and Gemini CLI
-
-Both are **MCP-based** (agent-invoked tools + instruction files). Neither
-exposes a documented pre-execution hook used here, so CmdProof does not claim
-guaranteed interception for them.
-
-- **Cursor**: `.cursor/mcp.json` + `.cursor/rules/cmdproof.mdc` —
-  [`integrations/cursor/`](integrations/cursor/)
-- **Gemini CLI**: `.gemini/settings.json` (`mcpServers`) + `GEMINI.md` —
-  [`integrations/gemini-cli/`](integrations/gemini-cli/)
-- **VS Code / GitHub Copilot Agent Mode**: `.vscode/mcp.json` (`servers`) +
-  `.github/copilot-instructions.md` — [`integrations/vscode/`](integrations/vscode/)
-
-`cmdproof init --harness cursor --harness gemini-cli --harness vscode` merges
-the configs after showing a diff and backing up existing files.
-
-## OpenAI Agents SDK
-
-```python
-from agents import Agent, Runner
-from cmdproof.integrations.openai_agents import cmdproof_tool
-
-agent = Agent(
-    name="Engineering Agent",
-    instructions="""
-    Before executing a proposed shell command,
-    validate its CLI syntax with CmdProof.
-    Never treat validation as execution approval.
-    """,
-    tools=[cmdproof_tool()],
-)
-```
-
-Native wrapper returning a `FunctionTool` named `cmdproof_validate_command`.
-Verified with `openai-agents 0.30.0`. Details:
-[`integrations/openai-agents/`](integrations/openai-agents/).
-
-## LangChain and CrewAI
-
-```python
-# LangChain (langchain-core 1.9.8 verified)
-from cmdproof.integrations.langchain import cmdproof_validate_tool
-
-tools = [cmdproof_validate_tool()]
-result = tools[0].invoke({"command": "pytest --verbsoe"})
-```
-
-```python
-# CrewAI (crewai 1.15.56 verified) — native tool + MCP config
-from crewai import Agent
-from crewai.mcp import MCPServerStdio
-from cmdproof.integrations.crewai import cmdproof_validate_tool
-
-agent = Agent(
-    role="Software Engineer",
-    goal="Implement reliable software changes",
-    backstory="An engineering agent that validates commands.",
-    tools=[cmdproof_validate_tool()],
-    mcps=[MCPServerStdio(command="cmdproof", args=["mcp", "serve", "--transport", "stdio"], cache_tools_list=True)],
-)
-```
-
-The CrewAI MCP client (`crewai.mcp.client.MCPClient` + `StdioTransport`) was
-connected to `cmdproof mcp serve` in tests and listed/called the tools. See
-[`integrations/langchain/`](integrations/langchain/),
-[`integrations/crewai/`](integrations/crewai/).
-
-## Google ADK
-
-```python
-from google.adk.agents import Agent
-from cmdproof.integrations.google_adk import cmdproof_function_tool
-
-root_agent = Agent(
-    name="engineering_agent",
-    model="gemini-2.5-flash",
-    instruction="Validate proposed shell commands with CmdProof before executing them.",
-    tools=[cmdproof_function_tool()],
-)
-```
-
-MCP variant with `McpToolset(connection_params=StdioConnectionParams(...))`.
-Verified with `google-adk 2.17.1` (FunctionTool accepted by `Agent`, McpToolset
-listed all five tools). See [`integrations/google-adk/`](integrations/google-adk/).
-
-## GitHub Actions
-
-```yaml
-name: CmdProof
-
-on:
-  pull_request:
-
-jobs:
-  command-validation:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Validate commands
-        uses: MajidAsghariTabrizi/cmdproof@v0.1.0
-        with:
-          paths: |
-            README.md
-            scripts/
-            .github/workflows/
-```
-
-The composite action (`action.yml` at the repository root) installs CmdProof
-from the action path and runs `cmdproof scan`; non-zero exit fails the job.
-Inputs: `paths`, `policy`, `format`, `target-version`, `python-version`.
-See [`integrations/github-action/`](integrations/github-action/).
-
-## Pre-commit
-
-`.pre-commit-hooks.yaml` provides `cmdproof-scan` (policy `block-invalid`) and
-`cmdproof-scan-strict` (`block-unverified`):
-
-```yaml
-repos:
-  - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.1.0
-    hooks:
-      - id: cmdproof-scan
-```
-
-Staged files are passed to `cmdproof scan`; unsupported files are ignored;
-scanned files are never executed. See
-[`integrations/pre-commit/`](integrations/pre-commit/).
+Exit codes: `0` VALID · `1` INVALID (or blocking findings) · `2` UNVERIFIED /
+UNSUPPORTED (or blocked under `block-unverified`) · `3` internal error / usage.
+Policies: `off`, `warn`, `block-invalid` (default), `block-unverified`. JSON and
+SARIF output are independent of terminal formatting; diagnostics go to stderr.
+See [QUICKSTART.md](QUICKSTART.md).
 
 ## Supported CLIs
 
@@ -429,81 +369,28 @@ Nine built-in, version-aware specifications (plus wrapper handling for `env`,
 
 Every option comes from captured `--help` output (snapshots in
 `specs/<tool>/help/`) or curated official documentation recorded in the spec's
-`source`. Details and honesty rules: [docs/COMMAND_SPECIFICATIONS.md](docs/COMMAND_SPECIFICATIONS.md).
+`source`. Unknown executables and out-of-range versions return `UNVERIFIED`
+rather than a guess. Details and honesty rules:
+[docs/COMMAND_SPECIFICATIONS.md](docs/COMMAND_SPECIFICATIONS.md).
 
-## Validation architecture
+## Benchmarks
 
-```text
-                 AI agents / developers
-                          |
-     +--------------------+--------------------+
-     |                    |                    |
-    MCP             Native hooks         CLI / SDK / CI
-     |                    |                    |
-     +--------------------+--------------------+
-                          |
-                   CmdProof Core
-          parse -> wrappers -> resolve -> version gate
-                          |
-     +--------------------+--------------------+
-     |                    |                    |
-   Parser             Resolver            Validator
-     |                    |                    |
-     +--------------------+--------------------+
-                          |
-                  Command Registry
-        +-----------------+-----------------+
-        |                 |                 |
-  Built-in specs    Version cache    Explicit help probe
-                          |
-                 Structured findings
-                          |
-              +-----------+-----------+
-              |           |           |
-             Text        JSON        SARIF
-```
+The benchmark corpus and harness live in [`benchmarks/`](benchmarks/); the report
+[`benchmarks/reports/REPORT.md`](benchmarks/reports/REPORT.md) is regenerated
+from real runs with `python scripts/run_benchmarks.py` — no number in it is
+hand-written.
 
-One deterministic engine (`src/cmdproof/validator/engine.py`) is shared by the
-CLI, MCP server, hooks, scanner, Python API and framework wrappers. Specs live
-in `specs/<tool>/spec.json` with `version_tested`, `version_range`, `source`
-(references, snapshot, verified date/version) and confidence. Findings carry
-`code`, `severity`, `message`, `token`, optional `suggestion`, `confidence`,
-`definitive` and `evidence`. See [ARCHITECTURE.md](ARCHITECTURE.md) and
-[`assets/architecture.svg`](assets/architecture.svg).
+**Methodology.** The dataset contains **247 curated cases**: 142 valid (including
+argv entries and warning cases), 55 invalid, 9 unverified, 18 version-mismatch
+and 22 unsupported-syntax cases. Each case declares an input and the expected
+status plus finding codes; the harness compares the engine's actual output
+exactly, records false positives/negatives and suggestion accuracy, and measures
+latency. The corpus is maintained in this repository by the project maintainer,
+so it measures agreement with the curated expectations, **not** universal
+accuracy or accuracy on naturally occurring agent output.
 
-## Safety model
-
-- **Validation never executes the command** — no subprocess, no shell, no eval,
-  no expansion, no network. Enforced by sentinel fake-executable tests and a
-  source test forbidding `shell=True`, `os.system`, `os.popen`.
-- **Static by default (Mode A).** Unknown executables return `UNVERIFIED`, not
-  `VALID`. Complex shell syntax returns `UNSUPPORTED`, not `VALID`.
-- **Explicit help probe only (Mode B)**: `cmdproof specs refresh <tool>
-  --allow-help-probe` runs `<tool> --version/--help` for allowlisted tool names
-  with argv arrays, `shell=False`, `stdin=DEVNULL`, sanitised environment,
-  temporary cwd, timeout with process-tree kill and bounded output. Hooks, MCP
-  and CI never trigger it.
-- **Never approves execution.** Hooks only deny or say nothing; `VALID` is not a
-  permission decision and does not bypass host sandboxes, approvals or policies.
-- **Not a sandbox or security boundary.** A valid command is not necessarily a
-  safe command; a syntactically valid command is not necessarily semantically
-  correct.
-- **`scan_script` confinement**: workspace-root containment, symlink rejection,
-  sensitive-file refusal, 1 MiB / 5000-file limits, supported formats only.
-
-Full details: [SECURITY.md](SECURITY.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
-
-## Benchmark results
-
-The benchmark lives in [`benchmarks/`](benchmarks/) and regenerates
-[`benchmarks/reports/REPORT.md`](benchmarks/reports/REPORT.md) from
-`python scripts/run_benchmarks.py`. No number in the report is hand-written.
-
-Curated dataset: **247 cases** (142 valid incl. argv/warning, 55 invalid,
-9 unverified, 18 version-mismatch, 22 unsupported-syntax).
-
-Latest recorded run (v0.1.0, Python 3.14.3 on Windows; see REPORT.md for exact
-environment and raw numbers):
+Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
+[REPORT.md](benchmarks/reports/REPORT.md) for environment and raw numbers):
 
 | Metric | Result |
 |---|---|
@@ -511,29 +398,75 @@ environment and raw numbers):
 | Invalid-detection precision / recall | 100% / 100% |
 | False positives / false negatives on this curated dataset | 0 / 0 |
 | Suggestion accuracy (19 cases with an expected correction) | 100% |
-| In-process validation, warm store | mean **0.47 ms**, median 0.34 ms, p95 1.39 ms |
-| First validation, fresh store (spec load + parse) | mean 7.9 ms |
-| `cmdproof check` as a new process (incl. Python startup) | mean ~282 ms |
-| Repository scan of benchmark fixture (7 files, 22 commands) | ~24 ms |
+| In-process validation, warm store | mean **0.447 ms**, median 0.307 ms, p95 1.377 ms |
+| First validation, fresh store (spec load + parse) | mean 8.4 ms (warm second: 0.59 ms, 14.3×) |
+| `cmdproof check` as a new process (incl. Python startup) | mean ~334 ms |
+| Repository scan of benchmark fixture (7 files, 22 commands) | ~26 ms |
 
-Interpretation: these numbers describe agreement with the curated corpus on one
-machine — **not universal accuracy**. The report lists false positives and
-false negatives explicitly rather than hiding them behind one aggregate number.
+Also see [docs/BENCHMARK.md](docs/BENCHMARK.md) and the public
+[comparison with adjacent tools](docs/COMPARISON.md).
 
-## Roadmap
+## Limitations
 
-See [ROADMAP.md](ROADMAP.md). Highlights: PowerShell/Bash compound-command
-segmentation, more built-in specs and community adapter tooling, deeper harness
-integrations, remote MCP transport with authentication (only when properly
-hardened), stable v1 schema. Out of scope: executing, rewriting or approving
-commands; acting as a sandbox or security scanner.
+CmdProof is deliberately conservative and small. Know what it does **not** do:
+
+- **Not a sandbox, security scanner or authorization system.** `VALID` means the
+  command matches the verified specification; it does not mean the command is
+  safe, and it never approves or bypasses host permissions or approvals.
+- **Not a shell interpreter.** Only simple POSIX-style commands are parsed;
+  pipelines, `&&`/`||` lists, redirections, substitutions, expansions, multi-line
+  shell and PowerShell return `UNSUPPORTED` (validate each simple command
+  separately).
+- **Coverage is evidence-backed, not exhaustive.** Nine CLIs are built in.
+  Pass-through regions (`docker run IMAGE COMMAND...`, `docker exec`,
+  `python -c/-m/script`, `uv run`, `pnpm dlx` …), open policies (git aliases and
+  external commands, gh extensions, npm/pnpm config keys and scripts) and opaque
+  nodes (`docker buildx`) return `UNVERIFIED`. Unknown CLIs return `UNVERIFIED`;
+  CmdProof never guesses.
+- **Version ranges are bounded.** A command may be valid in another CLI version;
+  out-of-range targets return `UNVERIFIED` + `VERSION_MISMATCH` unless the
+  relevant spec range covers the requested version.
+- **Help snapshots were captured on Windows** for the versions listed in the
+  table; platform-specific flags on other operating systems may differ.
+- **Hooks are guardrails, not sandboxes.** Claude Code and Codex hook handlers
+  implement the documented `PreToolUse` schemas and pass automated tests; they
+  were not exercised inside a live Claude Code or Codex binary in this
+  environment. Codex requires you to trust hooks via `/hooks`. Only `Bash` tool
+  calls are validated.
+- **Cursor / Gemini CLI / VS Code integrations are MCP-based**: the agent must
+  invoke the tool; no pre-execution interception is claimed.
+- **MCP transport is local stdio only.** No remote HTTP transport.
+- **GitHub Action changed-line filtering** uses each command's starting line; a
+  multi-line command whose start line is unchanged is not reported in
+  `changed-only` mode. PR comments are opt-in and skipped on fork PRs where the
+  token is read-only.
+- **Benchmark accuracy is corpus-specific** (247 curated cases on one machine),
+  not a guarantee on natural agent traffic.
+- **Not published on PyPI/npm** at the time of writing; install from GitHub or
+  release artifacts.
+
+Full security details: [SECURITY.md](SECURITY.md),
+[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+
+## Architecture and safety model
+
+One deterministic engine (`src/cmdproof/validator/engine.py`) is shared by the
+CLI, MCP server, hooks, scanner, Python API and framework wrappers. Validation
+never spawns the validated executable; enforced by sentinel fake-executable tests
+and a source-level test forbidding `shell=True`, `os.system` and `os.popen` in
+package source. The explicit opt-in help probe (`cmdproof specs refresh <tool>
+--allow-help-probe`) is restricted to an allowlist and never triggered by hooks,
+MCP or CI. See [ARCHITECTURE.md](ARCHITECTURE.md),
+[`assets/architecture.svg`](assets/architecture.svg) and
+[docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
 ## Contributing
 
-Contributions welcome — especially evidence-backed spec coverage, false
-positive/negative reports with real help output, and tests. Read
-[CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and
-[SECURITY.md](SECURITY.md) first.
+Contributions are welcome — especially evidence-backed spec coverage,
+reproducible false-positive/negative reports with real help output, tests, and
+integration improvements. Read [CONTRIBUTING.md](CONTRIBUTING.md),
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) first.
+Good starting points are issues labelled `good first issue` and `help wanted`.
 
 ```bash
 git clone https://github.com/MajidAsghariTabrizi/cmdproof && cd cmdproof
@@ -543,11 +476,28 @@ python -m pytest -q
 python scripts/run_benchmarks.py
 ```
 
-More docs: [QUICKSTART.md](QUICKSTART.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
+If CmdProof saved you a failed tool call, the most useful contribution is a
+minimal reproduction: the command, the CLI version and the expected result.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md). Highlights: PowerShell/Bash compound-command
+segmentation, more built-in specs and community adapter tooling, deeper harness
+integrations, remote MCP transport with authentication (only when properly
+hardened), a curated public command-reliability study, and a stable v1 schema.
+Out of scope: executing, rewriting or approving commands; acting as a sandbox or
+security scanner.
+
+## Documentation
+
+[QUICKSTART.md](QUICKSTART.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
 [docs/BENCHMARK.md](docs/BENCHMARK.md) · [docs/MCP.md](docs/MCP.md) ·
 [docs/HARNESS_INTEGRATIONS.md](docs/HARNESS_INTEGRATIONS.md) ·
 [docs/COMMAND_SPECIFICATIONS.md](docs/COMMAND_SPECIFICATIONS.md) ·
-[docs/FAQ.md](docs/FAQ.md) · [SUPPORT.md](SUPPORT.md) · [CHANGELOG.md](CHANGELOG.md).
+[docs/GITHUB_ACTIONS.md](docs/GITHUB_ACTIONS.md) ·
+[docs/COMPARISON.md](docs/COMPARISON.md) · [docs/FAQ.md](docs/FAQ.md) ·
+[docs/integrations/](docs/integrations/) · [SUPPORT.md](SUPPORT.md) ·
+[CHANGELOG.md](CHANGELOG.md)
 
 ## License
 

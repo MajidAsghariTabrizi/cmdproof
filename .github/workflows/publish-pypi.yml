@@ -1,0 +1,77 @@
+name: Publish to PyPI
+
+# Owner action required before the first run:
+#   1. Create/verify the PyPI account that owns the `cmdproof` project.
+#   2. On https://pypi.org/manage/account/publishing/ add a pending Trusted
+#      Publisher with: owner MajidAsghariTabrizi, repository cmdproof, workflow
+#      publish-pypi.yml, environment `pypi`.
+#   3. Run this workflow manually (Actions -> Publish to PyPI -> Run workflow).
+# No long-lived PyPI token is stored in this repository.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install, test and benchmark
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build
+          python -m pip install -e ".[dev]"
+          python -m pytest -q
+          python scripts/run_benchmarks.py
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Smoke-test the wheel in a clean virtual environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/cmdproof-pypi-venv
+          PY=/tmp/cmdproof-pypi-venv/bin/python
+          "$PY" -m pip install --quiet dist/*.whl
+          "$PY" -m cmdproof.cli version
+          set +e
+          "$PY" -m cmdproof.cli check "pytest --verbsoe" > /dev/null
+          invalid_code=$?
+          set -e
+          test "$invalid_code" -eq 1
+          "$PY" -m cmdproof.cli check "pytest --verbose" > /dev/null
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/cmdproof
+    permissions:
+      id-token: write   # OIDC token for PyPI Trusted Publishing
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

@@ -1,5 +1,8 @@
 name: CmdProof
-description: Catch invalid CLI flags, subcommands and version mismatches in docs, scripts and CI without running the commands.
+description: >-
+  Validate CLI commands found in documentation, scripts and CI files against
+  version-aware command specifications without executing them. Fails the job on
+  blocking findings according to the configured policy.
 author: Majid Asghari Tabrizi
 branding:
   icon: shield
@@ -28,6 +31,43 @@ inputs:
     description: "Python version used to install and run CmdProof"
     required: false
     default: "3.12"
+  exclude:
+    description: >-
+      Whitespace/newline separated gitignore-like path globs to skip
+      (for example: "docs/generated/ *.generated.md").
+    required: false
+    default: ""
+  changed-only:
+    description: >-
+      When "true", scan only lines added relative to the pull request base
+      (or the push base commit). Falls back to scanning all paths with a
+      warning when the base cannot be resolved.
+    required: false
+    default: "false"
+  severity-threshold:
+    description: >-
+      Minimum finding severity that counts toward blocking and GitHub reports:
+      info | warning | error (default: info, the v0.1 behavior).
+    required: false
+    default: "info"
+  annotations:
+    description: >-
+      Emit GitHub workflow annotations for findings (file, line, problem and
+      suggested correction). Default: true.
+    required: false
+    default: "true"
+  summary:
+    description: >-
+      Append a Markdown summary to the job's GITHUB_STEP_SUMMARY. Default: true.
+    required: false
+    default: "true"
+  comment:
+    description: >-
+      Opt-in: create or update a single pull request summary comment. Requires
+      pull-requests: write; skipped gracefully when the token is read-only
+      (for example fork pull requests).
+    required: false
+    default: "false"
 
 runs:
   using: composite
@@ -44,27 +84,18 @@ runs:
     - name: Scan commands with CmdProof
       shell: bash
       env:
+        CMDPROOF_PYTHON: python
         CMDPROOF_INPUT_PATHS: ${{ inputs.paths }}
         CMDPROOF_INPUT_POLICY: ${{ inputs.policy }}
         CMDPROOF_INPUT_FORMAT: ${{ inputs.format }}
         CMDPROOF_INPUT_TARGET_VERSION: ${{ inputs.target-version }}
-      run: |
-        set -euo pipefail
-        mapfile -t paths < <(printf '%s\n' "$CMDPROOF_INPUT_PATHS" | tr -s '[:space:]' '\n' | sed '/^$/d')
-        if [ "${#paths[@]}" -eq 0 ]; then
-          echo "CmdProof: no paths provided" >&2
-          exit 3
-        fi
-        args=(scan --policy "$CMDPROOF_INPUT_POLICY" --format "$CMDPROOF_INPUT_FORMAT")
-        if [ -n "$CMDPROOF_INPUT_TARGET_VERSION" ]; then
-          args+=(--target-version "$CMDPROOF_INPUT_TARGET_VERSION")
-        fi
-        for p in "${paths[@]}"; do
-          if [ -e "$p" ]; then
-            args+=("$p")
-          else
-            echo "CmdProof: path not found: $p" >&2
-            exit 3
-          fi
-        done
-        cmdproof "${args[@]}"
+        CMDPROOF_INPUT_EXCLUDE: ${{ inputs.exclude }}
+        CMDPROOF_INPUT_CHANGED_ONLY: ${{ inputs.changed-only }}
+        CMDPROOF_INPUT_SEVERITY_THRESHOLD: ${{ inputs.severity-threshold }}
+        CMDPROOF_INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        CMDPROOF_INPUT_SUMMARY: ${{ inputs.summary }}
+        CMDPROOF_INPUT_COMMENT: ${{ inputs.comment }}
+        CMDPROOF_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        CMDPROOF_PR_NUMBER: ${{ github.event.pull_request.number }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: bash "${{ github.action_path }}/scripts/action_scan.sh"

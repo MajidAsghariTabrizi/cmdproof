@@ -18,6 +18,15 @@ from typing import Any, Sequence
 
 from cmdproof._version import __version__
 from cmdproof.api import explain_finding, list_supported_commands, scan_paths, validate_argv, validate_command
+from cmdproof.changed import parse_added_lines
+from cmdproof.github_report import (
+    append_job_summary,
+    github_pr_number,
+    post_or_update_pr_comment,
+    render_annotations,
+    render_job_summary,
+    render_pr_comment,
+)
 from cmdproof.models import ADAPTER_VERSION, Status, ValidationResult
 from cmdproof.output import (
     render_json,
@@ -106,6 +115,41 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--root", default=None, help="Workspace root; paths outside it are skipped")
     p.add_argument("--target-version", default=os.environ.get("CMDPROOF_TARGET_VERSION"))
     p.add_argument("--include-builtins", action="store_true", help="List skipped shell builtins/utilities")
+    p.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="GLOB",
+        help="Exclude repo-relative paths matching this gitignore-like glob (repeatable)",
+    )
+    p.add_argument(
+        "--diff-file",
+        default=None,
+        metavar="PATH",
+        help="Unified diff (e.g. git diff --unified=0) limiting the scan to added lines; use '-' for stdin",
+    )
+    p.add_argument(
+        "--severity-threshold",
+        choices=["info", "warning", "error"],
+        default="info",
+        help="Minimum finding severity that counts toward blocking and GitHub reports (default: info)",
+    )
+    p.add_argument(
+        "--github-annotations",
+        action="store_true",
+        help="Emit GitHub Actions workflow annotations (printed to stderr when --format is not text)",
+    )
+    p.add_argument(
+        "--github-summary",
+        action="store_true",
+        help="Append a Markdown job summary to $GITHUB_STEP_SUMMARY",
+    )
+    p.add_argument(
+        "--github-comment",
+        action="store_true",
+        help="Opt-in: create/update a pull request comment using GITHUB_TOKEN and GITHUB_REPOSITORY",
+    )
+    p.add_argument("--pr", type=int, default=None, help="Pull request number for --github-comment (default: from GITHUB_EVENT_PATH)")
     p.add_argument("--no-color", action="store_true")
 
     # list ------------------------------------------------------------------
@@ -203,19 +247,62 @@ def _cmd_check_argv(args: argparse.Namespace) -> int:
 
 
 def _cmd_scan(args: argparse.Namespace) -> int:
-    result = scan_paths(
-        args.paths,
-        root=args.root,
-        policy=args.policy,
-        target_version=args.target_version,
-        include_builtins=args.include_builtins,
-    )
+    changed_lines: dict[str, set[int]] | None = None
+    if args.diff_file:
+        try:
+            if args.diff_file == "-":
+                diff_text = sys.stdin.read()
+            else:
+                diff_text = Path(args.diff_file).read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            print(f"cmdproof scan: cannot read diff file: {exc}", file=sys.stderr)
+            return EXIT_INTERNAL
+        changed_lines = parse_added_lines(diff_text)
+    try:
+        result = scan_paths(
+            args.paths,
+            root=args.root,
+            policy=args.policy,
+            target_version=args.target_version,
+            include_builtins=args.include_builtins,
+            exclude=args.exclude,
+            diff_lines=changed_lines,
+            severity_threshold=args.severity_threshold,
+        )
+    except ValueError as exc:
+        print(f"cmdproof scan: {exc}", file=sys.stderr)
+        return EXIT_INTERNAL
     if args.format == "json":
         print(render_json(result))
     elif args.format == "sarif":
         print(render_sarif_scan(result))
     else:
         print(render_scan_text(result, color=_color_enabled(args)))
+
+    if args.github_annotations:
+        annotations = render_annotations(result, threshold=args.severity_threshold)
+        stream = sys.stdout if args.format == "text" else sys.stderr
+        for line in annotations:
+            print(line, file=stream)
+    if args.github_summary:
+        summary = render_job_summary(result, threshold=args.severity_threshold)
+        if append_job_summary(summary):
+            print("CmdProof: job summary appended to GITHUB_STEP_SUMMARY", file=sys.stderr)
+        else:
+            print("CmdProof: --github-summary requested but GITHUB_STEP_SUMMARY is not set; summary skipped", file=sys.stderr)
+    if args.github_comment:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        pr_number = args.pr if args.pr is not None else github_pr_number()
+        body = render_pr_comment(result, threshold=args.severity_threshold)
+        outcome = post_or_update_pr_comment(
+            body,
+            token=token,
+            repo=repo,
+            pr_number=pr_number if pr_number is not None else 0,
+            api_url=os.environ.get("GITHUB_API_URL", "https://api.github.com"),
+        )
+        print(f"CmdProof: PR comment {outcome.action}: {outcome.detail}", file=sys.stderr)
     return result.exit_code
 
 

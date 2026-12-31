@@ -18,6 +18,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify tag matches package version
+        run: |
+          python - <<'PY'
+          import os, tomllib
+          tag = os.environ["GITHUB_REF_NAME"]
+          with open("pyproject.toml", "rb") as fh:
+              version = tomllib.load(fh)["project"]["version"]
+          if tag != f"v{version}":
+              raise SystemExit(f"tag {tag} does not match package version {version}")
+          print(f"tag {tag} matches package version {version}")
+          PY
+
       - name: Install and test before publishing a release
         run: |
           python -m pip install --upgrade pip
@@ -34,8 +46,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "CmdProof ${GITHUB_REF_NAME}" \
-            --notes-file .github/RELEASE_NOTES_v0.1.0.md \
-            --verify-tag
-        # Package registry publication (PyPI/npm) is intentionally not automated.
+          set -euo pipefail
+          notes_file=".github/RELEASE_NOTES_${GITHUB_REF_NAME}.md"
+          if [ -f "$notes_file" ]; then
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "CmdProof ${GITHUB_REF_NAME}" \
+              --notes-file "$notes_file" \
+              --verify-tag
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "CmdProof ${GITHUB_REF_NAME}" \
+              --generate-notes \
+              --verify-tag
+          fi
+        # Package registry publication is handled separately by publish-pypi.yml
+        # (PyPI Trusted Publishing, manual workflow_dispatch).

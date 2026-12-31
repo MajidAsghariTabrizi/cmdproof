@@ -48,15 +48,26 @@ def scan_paths(
     policy: str = "block-invalid",
     target_version: str | None = None,
     include_builtins: bool = False,
+    exclude: Sequence[str] | None = None,
+    diff_lines: dict[str, set[int]] | None = None,
+    severity_threshold: str = "info",
     store: SpecStore | None = None,
 ) -> ScanResult:
-    """Scan files or directories for CLI commands. Nothing is executed."""
+    """Scan files or directories for CLI commands. Nothing is executed.
+
+    Optional ``exclude`` globs, ``diff_lines`` (from
+    :func:`cmdproof.changed.parse_added_lines`) and ``severity_threshold``
+    support pull request validation workflows.
+    """
     return _scan_paths(
         paths,
         root=root,
         policy=policy,
         target_version=target_version,
         include_builtins=include_builtins,
+        exclude=exclude,
+        diff_lines=diff_lines,
+        severity_threshold=severity_threshold,
         store=store or get_default_store(),
     )
 

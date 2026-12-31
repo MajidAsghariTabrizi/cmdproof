@@ -1,7 +1,7 @@
 # CmdProof benchmark report
 
-- Generated: 2026-12-31T13:44:35+00:00
-- CmdProof version: 0.1.0
+- Generated: 2026-12-31T15:03:40+00:00
+- CmdProof version: 0.2.0
 - Environment: Python 3.14.3 on Windows-11-10.0.22631-SP0
 - Dataset: 247 cases in `benchmarks/datasets/`
 
@@ -41,23 +41,23 @@
 
 | mean ms | median ms | p95 ms | max ms | samples |
 |---|---|---|---|---|
-| 0.47 | 0.335 | 1.387 | 9.933 | 3705 |
+| 0.447 | 0.307 | 1.377 | 7.889 | 3705 |
 
-Mean per tool (ms): docker=0.492, gh=0.379, git=0.443, kubectl=0.432, npm=0.605, pnpm=0.516, pytest=0.758, python=0.353, python3=0.291, shell=0.012, unknown=1.43, uv=0.467, wrapper=0.27
+Mean per tool (ms): docker=0.488, gh=0.367, git=0.409, kubectl=0.441, npm=0.55, pnpm=0.528, pytest=0.658, python=0.292, python3=0.429, shell=0.011, unknown=1.298, uv=0.463, wrapper=0.269
 
 ### Cache effect (fresh store vs warm store)
 
-- Cold first validation mean: 7.858 ms
-- Warm second validation mean: 0.594 ms
-- Speedup: 13.2x
+- Cold first validation mean: 8.411 ms
+- Warm second validation mean: 0.588 ms
+- Speedup: 14.3x
 
 ### CLI process wall time
 
-- `cmdproof check` as a new Python process: mean 281.9 ms (min 274.9 ms over 5 runs). Python interpreter startup dominates this number.
+- `cmdproof check` as a new Python process: mean 333.5 ms (min 323.0 ms over 5 runs). Python interpreter startup dominates this number.
 
 ### Repository scan
 
-- Fixture `benchmarks/fixtures/sample_repo`: 23.74 ms, files scanned 7, counts {'occurrences': 22, 'valid': 9, 'invalid': 9, 'unverified': 0, 'skipped_sensitive': 1, 'skipped_unsupported_syntax': 4, 'skipped_builtin': 4}
+- Fixture `benchmarks/fixtures/sample_repo`: 26.06 ms, files scanned 7, counts {'occurrences': 22, 'valid': 9, 'invalid': 9, 'unverified': 0, 'skipped_sensitive': 1, 'skipped_unsupported_syntax': 4, 'skipped_builtin': 4}
 
 ## Interpretation
 

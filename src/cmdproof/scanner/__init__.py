@@ -12,9 +12,10 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Iterable, Mapping, Sequence
 
 from cmdproof._version import __version__
+from cmdproof.github_report import normalize_threshold, occurrence_is_blocking
 from cmdproof.limits import MAX_SCAN_FILE_BYTES, MAX_SCAN_FILES
 from cmdproof.models import ScanOccurrence, ScanResult, Status, ValidationResult
 from cmdproof.parser import parse_command
@@ -60,6 +61,71 @@ SKIPPED_BUILTINS = {
     "pip", "pip3", "pipx", "make", "cmake", "ssh", "scp", "rsync", "openssl", "gpg",
     "echo.", "write-host", "write-output", "get-childitem", "get-content", "set-location",
 }
+
+
+def _glob_to_regex(pattern: str) -> re.Pattern[str]:
+    """Compile a gitignore-like glob (``*``, ``**``, ``?``, ``[...]``) for repo-relative POSIX paths."""
+    pat = pattern.strip().replace("\\", "/")
+    while pat.startswith("./"):
+        pat = pat[2:]
+    anchored = pat.startswith("/")
+    if anchored:
+        pat = pat[1:]
+    pat = pat.rstrip("/")
+    if not pat:
+        return re.compile(r"(?!x)x")
+    out: list[str] = []
+    i = 0
+    while i < len(pat):
+        ch = pat[i]
+        if ch == "*":
+            if i + 1 < len(pat) and pat[i + 1] == "*":
+                if i + 2 < len(pat) and pat[i + 2] == "/":
+                    out.append("(?:.*/)?")
+                    i += 3
+                    continue
+                out.append(".*")
+                i += 2
+                continue
+            out.append("[^/]*")
+            i += 1
+            continue
+        if ch == "?":
+            out.append("[^/]")
+            i += 1
+            continue
+        if ch == "[":
+            end = pat.find("]", i + 1)
+            if end != -1:
+                cls = pat[i + 1 : end]
+                if cls.startswith("!"):
+                    cls = "^" + cls[1:]
+                out.append("[" + cls + "]")
+                i = end + 1
+                continue
+        out.append(re.escape(ch))
+        i += 1
+    core = "".join(out)
+    prefix = r"(?:.*/)?" if (not anchored and "/" not in pat) else ""
+    return re.compile(rf"^{prefix}{core}(?:/.*)?$")
+
+
+def compile_excludes(patterns: Sequence[str] | None) -> list[re.Pattern[str]]:
+    if not patterns:
+        return []
+    if isinstance(patterns, str):
+        patterns = [patterns]
+    compiled: list[re.Pattern[str]] = []
+    for raw in patterns:
+        for piece in str(raw).splitlines():
+            piece = piece.strip()
+            if piece and not piece.startswith("#"):
+                compiled.append(_glob_to_regex(piece))
+    return compiled
+
+
+def path_is_excluded(rel: str, patterns: Sequence[re.Pattern[str]]) -> bool:
+    return any(rx.match(rel) for rx in patterns)
 
 
 @dataclass
@@ -572,11 +638,20 @@ def _scan_one_path(
     counts: dict[str, int],
     occurrences: list[ScanOccurrence],
     files_scanned: list[int],
+    excludes: Sequence[re.Pattern[str]] = (),
+    changed_files: set[str] | None = None,
 ) -> None:
     if base.is_symlink():
         counts["skipped_symlink"] = counts.get("skipped_symlink", 0) + 1
         return
     if base.is_file():
+        rel = base.relative_to(root).as_posix()
+        if path_is_excluded(rel, excludes):
+            counts["skipped_excluded"] = counts.get("skipped_excluded", 0) + 1
+            return
+        if changed_files is not None and rel not in changed_files:
+            counts["skipped_not_changed"] = counts.get("skipped_not_changed", 0) + 1
+            return
         rel_parts = base.relative_to(root).parts
         if _is_sensitive(rel_parts):
             counts["skipped_sensitive"] = counts.get("skipped_sensitive", 0) + 1
@@ -600,6 +675,13 @@ def _scan_one_path(
                 if p.is_symlink():
                     counts["skipped_symlink"] = counts.get("skipped_symlink", 0) + 1
                     continue
+                rel = p.relative_to(root).as_posix()
+                if path_is_excluded(rel, excludes):
+                    counts["skipped_excluded"] = counts.get("skipped_excluded", 0) + 1
+                    continue
+                if changed_files is not None and rel not in changed_files:
+                    counts["skipped_not_changed"] = counts.get("skipped_not_changed", 0) + 1
+                    continue
                 if files_scanned[0] >= MAX_SCAN_FILES:
                     counts["limit_reached"] = 1
                     return
@@ -616,7 +698,30 @@ def _scan_one_path(
                     counts[k] = counts.get(k, 0) + v
 
 
-def _aggregate(occurrences: Sequence[ScanOccurrence], counts: dict[str, int], policy: str, root_display: str) -> ScanResult:
+def _filter_changed_lines(
+    occurrences: Sequence[ScanOccurrence],
+    diff_lines: Mapping[str, set[int]],
+    counts: dict[str, int],
+) -> list[ScanOccurrence]:
+    """Keep only occurrences whose (start) line is an added line in the diff."""
+    kept: list[ScanOccurrence] = []
+    for occ in occurrences:
+        added = diff_lines.get(occ.file)
+        if added is not None and occ.line in added:
+            kept.append(occ)
+        else:
+            counts["filtered_out_not_changed"] = counts.get("filtered_out_not_changed", 0) + 1
+    return kept
+
+
+def _aggregate(
+    occurrences: Sequence[ScanOccurrence],
+    counts: dict[str, int],
+    policy: str,
+    root_display: str,
+    severity_threshold: str = "info",
+) -> ScanResult:
+    normalize_threshold(severity_threshold)
     invalid = sum(1 for o in occurrences if o.status == Status.INVALID)
     unverified = sum(1 for o in occurrences if o.status == Status.UNVERIFIED)
     valid = sum(1 for o in occurrences if o.status == Status.VALID)
@@ -626,10 +731,14 @@ def _aggregate(occurrences: Sequence[ScanOccurrence], counts: dict[str, int], po
         status = Status.UNVERIFIED
     else:
         status = Status.VALID
+    invalid_blocking = sum(1 for o in occurrences if o.status == Status.INVALID and occurrence_is_blocking(o, severity_threshold))
+    unverified_blocking = sum(
+        1 for o in occurrences if o.status == Status.UNVERIFIED and occurrence_is_blocking(o, severity_threshold)
+    )
     exit_code = 0
-    if policy in ("block-invalid", "block-unverified") and invalid:
+    if policy in ("block-invalid", "block-unverified") and invalid_blocking:
         exit_code = 1
-    elif policy == "block-unverified" and unverified:
+    elif policy == "block-unverified" and unverified_blocking:
         exit_code = 2
     final_counts = {
         "occurrences": len(occurrences),
@@ -657,11 +766,24 @@ def scan_paths(
     policy: str = "block-invalid",
     target_version: str | None = None,
     include_builtins: bool = False,
+    exclude: Sequence[str] | None = None,
+    diff_lines: Mapping[str, set[int]] | None = None,
+    severity_threshold: str = "info",
     store: SpecStore | None = None,
 ) -> ScanResult:
-    """Scan files or directories without executing anything."""
+    """Scan files or directories without executing anything.
+
+    ``exclude`` holds gitignore-like globs matched against repo-relative POSIX
+    paths. ``diff_lines`` (from :func:`cmdproof.changed.parse_added_lines`)
+    limits the scan to files and lines added in a diff. ``severity_threshold``
+    controls which findings contribute to blocking decisions under the active
+    policy (``info`` preserves the v0.1.0 behavior).
+    """
     if policy not in POLICIES:
         raise ValueError(f"unknown policy {policy!r}; expected one of {', '.join(POLICIES)}")
+    normalize_threshold(severity_threshold)
+    excludes = compile_excludes(exclude)
+    changed_files = set(diff_lines.keys()) if diff_lines is not None else None
     store = store or get_default_store()
     root_path = Path(root).resolve() if root is not None else Path.cwd().resolve()
     if root is None:
@@ -696,13 +818,17 @@ def scan_paths(
             counts=counts,
             occurrences=occurrences,
             files_scanned=files_scanned,
+            excludes=excludes,
+            changed_files=changed_files,
         )
+    if diff_lines is not None:
+        occurrences = _filter_changed_lines(occurrences, diff_lines, counts)
     counts["_files_scanned"] = files_scanned[0]
     try:
         display_root = root_path.relative_to(Path.cwd().resolve()).as_posix() or "."
     except Exception:
         display_root = str(root_path)
-    return _aggregate(occurrences, counts, policy, display_root)
+    return _aggregate(occurrences, counts, policy, display_root, severity_threshold=severity_threshold)
 
 
 def scan_script_file(

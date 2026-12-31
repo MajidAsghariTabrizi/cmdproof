@@ -70,7 +70,7 @@ JSON Schema: [`schemas/command-spec.schema.json`](../schemas/command-spec.schema
 | `verified_version` | Full version string reported by the tool (`Docker version 29.10.2`) |
 | `notes` | Curation notes and known limits |
 
-## Built-in coverage (v0.1.0)
+## Built-in coverage (v0.2.0)
 
 | Tool | Tested version | Version range | Root subcommands | Option entries | Source |
 |---|---|---|---|---|---|
