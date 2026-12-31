@@ -1,0 +1,21 @@
+{
+  "name": "cmdproof",
+  "version": "0.2.0",
+  "description": "Validate CLI commands before Gemini CLI executes them: static, version-aware checks against built-in specs for git, docker, kubectl, gh, npm, pnpm, pytest, uv and python.",
+  "mcpServers": {
+    "cmdproof": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.2.0",
+        "cmdproof",
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio"
+      ],
+      "timeout": 30000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

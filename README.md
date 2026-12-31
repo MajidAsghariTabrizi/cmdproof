@@ -246,7 +246,7 @@ honestly by mechanism:
 | **LangChain / LangGraph** | Native tool wrapper (`langchain-core 1.9.8` verified) | [docs/integrations/langchain.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/langchain.md) |
 | **CrewAI** | Native tool + MCP client (`crewai 1.15.56` verified) | [docs/integrations/crewai.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/crewai.md) |
 | **Google ADK** | Function tool + `McpToolset` (`google-adk 2.17.1` verified) | [docs/integrations/google-adk.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/google-adk.md) |
-| **Cursor / Gemini CLI / VS Code** | MCP configuration + instruction files (agent-invoked; no pre-execution hook claimed) | [Cursor](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/cursor.md) · [Gemini CLI](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/gemini-cli.md) · [VS Code](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/vscode.md) |
+| **Cursor / Gemini CLI / VS Code** | MCP configuration + instruction files (agent-invoked; no pre-execution hook claimed). Gemini CLI also ships an extension manifest (`gemini-extension.json`) → `gemini extensions install https://github.com/MajidAsghariTabrizi/cmdproof` | [Cursor](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/cursor.md) · [Gemini CLI](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/gemini-cli.md) · [VS Code](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/vscode.md) |
 | **GitHub Actions** | Composite action with annotations, summary, opt-in PR comment | [docs/integrations/github-actions.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/integrations/github-actions.md) |
 
 **Claude Code hook** (`.claude/settings.json` or `cmdproof init --harness claude-code`):
@@ -408,6 +408,10 @@ Latest recorded run (v0.2.0, Python 3.14.3 on Windows; see
 
 Also see [docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/BENCHMARK.md) and the public
 [comparison with adjacent tools](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md).
+
+**Case study — Docker CLI documentation:** [Two broken Docker CLI examples — and which one CmdProof actually caught](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/articles/05-two-broken-docker-cli-examples.md).
+CmdProof 0.2.0 flagged `docker plugins set` as `INVALID` (suggestion `plugin`); a second missing `rm` subcommand was surfaced as `UNVERIFIED` and confirmed by manual source review. Both were submitted as docs-only fixes
+([docker/cli#7670](https://github.com/docker/cli/pull/7670), [#7671](https://github.com/docker/cli/pull/7671)); both were open and unmerged at the time of writing, and Docker has not endorsed CmdProof.
 
 ## Limitations
 
