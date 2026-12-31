@@ -363,9 +363,10 @@ def _render_index(data: dict[str, Any]) -> dict[str, Any]:
 
     fp_ps = "".join(f"<p>{_rich(p)}</p>" for p in index.get("false_positive_intro", []))
     fp_cards = "".join(_case_card(c, show_outcome=True) for c in fps)
+    fp_heading = _esc(index.get("false_positive_heading", "CmdProof's own false positives"))
     fp_section = (
         '<section id="false-positives" aria-labelledby="fp-title">'
-        f'<h2 id="fp-title">{_esc(index.get("false_positive_heading", "CmdProof\'s own false positives"))} '
+        f'<h2 id="fp-title">{fp_heading} '
         f'<span class="autopsy-count">{len(fps)}</span></h2>'
         f"{fp_ps}"
         f'<div class="autopsy-grid">{fp_cards}</div>'
