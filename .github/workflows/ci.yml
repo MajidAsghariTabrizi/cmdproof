@@ -143,3 +143,16 @@ jobs:
 
       - name: Run OpenAI Agents SDK integration test
         run: python -m pytest tests/integration/test_frameworks.py::test_openai_agents_function_tool -q
+
+  release-consistency:
+    name: release and Marketplace metadata consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check version, action metadata and release references
+        run: python scripts/check_release_consistency.py

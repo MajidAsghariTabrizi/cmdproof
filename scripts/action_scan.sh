@@ -16,7 +16,7 @@ truthy() {
 mapfile -t paths < <(printf '%s\n' "$CMDPROOF_INPUT_PATHS" | tr -s '[:space:]' '\n' | sed '/^$/d') || true
 [ "${#paths[@]}" -gt 0 ] || die "no paths provided"
 
-args=(scan --policy "${CMDPROOF_INPUT_POLICY:-block-invalid}" --format "${CMDPROOF_INPUT_FORMAT:-text}")
+args=(scan --policy "${CMDPROOF_INPUT_POLICY:-warn}" --format "${CMDPROOF_INPUT_FORMAT:-text}")
 if [ -n "${CMDPROOF_INPUT_TARGET_VERSION:-}" ]; then
   args+=(--target-version "$CMDPROOF_INPUT_TARGET_VERSION")
 fi

@@ -1,0 +1,93 @@
+{
+  "schema_version": "1",
+  "version": "0.2.0",
+  "released_at": "2026-12-31",
+  "status": "immutable-baseline",
+  "curated_benchmark": {
+    "dataset_total": 247,
+    "status_and_codes_correct": 247,
+    "invalid_expected": 55,
+    "invalid_detected_correct": 55,
+    "false_invalid_on_non_invalid": 0,
+    "suggestion_expected": 19,
+    "suggestion_correct": 19
+  },
+  "historical_30_repos": {
+    "repositories": 30,
+    "occurrences": 28386,
+    "raw_counts": {
+      "VALID": 5643,
+      "INVALID": 122,
+      "UNVERIFIED": 14575,
+      "UNSUPPORTED": 8046
+    },
+    "reviewed_invalid": 122,
+    "confirmed_documentation_defects": 4,
+    "false_alerts": 118,
+    "blocking_precision": {
+      "numerator": 4,
+      "denominator": 122,
+      "value": 0.0328
+    },
+    "false_alerts_resolved": 0,
+    "false_alert_resolution_rate": 0.0,
+    "known_genuine_defects": 5,
+    "genuine_defects_detected": 4,
+    "note": "4 of 5 manually confirmed documentation defects were INVALID; the 5th (docker image --platform=... --force alpine) was UNVERIFIED."
+  },
+  "holdout_36_repos": {
+    "repositories": 36,
+    "files_scanned": 6786,
+    "occurrences": 28909,
+    "unique_commands": 21070,
+    "raw_counts": {
+      "VALID": 3330,
+      "INVALID": 22,
+      "UNVERIFIED": 14461,
+      "SKIPPED": 11096
+    },
+    "rates": {
+      "valid": 0.1152,
+      "blocking_invalid": 0.0008,
+      "abstention_unverified": 0.5002,
+      "unsupported_skipped": 0.3838
+    },
+    "supported_cli": {
+      "occurrences": 4068,
+      "VALID": 3318,
+      "INVALID": 21,
+      "UNVERIFIED": 130,
+      "SKIPPED": 599
+    },
+    "invalid_review": {
+      "reviewed": 22,
+      "confirmed_defects": 0,
+      "false_alerts": 22,
+      "precision": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.1487
+      ],
+      "false_discovery_proportion": 1.0,
+      "reviewer": "independent evaluator (Worker C), manual verification of 22/22 INVALID occurrences"
+    },
+    "missed_defect_review": {
+      "sample": 202,
+      "population_supported_unverified": 130,
+      "population_skipped_unsupported_supported_cli": 599,
+      "genuine_defects_found": 0,
+      "note": "non-random stratified review; not a population prevalence estimate"
+    },
+    "latency_seconds": {
+      "mean": 0.842,
+      "median": 0.633,
+      "p95": 2.341
+    }
+  },
+  "sources": [
+    "research/real-world/results.json",
+    ".handoff/growth/mission-03/REAL_WORLD_FINDINGS.csv",
+    ".handoff/growth/mission-04/HOLDOUT_EVALUATION.json (versions.v0.2.0)",
+    "benchmarks/reports/report.json"
+  ]
+}

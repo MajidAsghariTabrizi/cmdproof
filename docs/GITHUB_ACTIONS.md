@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid
@@ -33,7 +33,7 @@ non-zero exit that fails the job.
 | Input | Default | Description |
 |---|---|---|
 | `paths` | `.` | Whitespace/newline separated files or directories to scan (relative to the repository root). |
-| `policy` | `block-invalid` | `off`, `warn` (report-only), `block-invalid`, or `block-unverified`. |
+| `policy` | `warn` | `off`, `warn` (report-only, default since v0.3.0), `block-invalid`, or `block-unverified`. |
 | `format` | `text` | `text`, `json`, or `sarif`. Annotations are written to stderr for non-text formats so stdout stays machine-readable. |
 | `target-version` | *(empty)* | Optional target CLI version used for version-range checks. |
 | `python-version` | `3.12` | Python used to install and run CmdProof. |
@@ -43,6 +43,21 @@ non-zero exit that fails the job.
 | `annotations` | `true` | Emit GitHub workflow annotations (`::error` / `::warning` / `::notice`) with file, line, command, problem, suggested correction and evidence. |
 | `summary` | `true` | Append a Markdown report to `$GITHUB_STEP_SUMMARY`. |
 | `comment` | `false` | Opt-in: create or update **one** pull request summary comment. Requires `pull-requests: write`; skipped gracefully when the token is read-only. |
+
+### Migrating from v0.2.0: default policy is now `warn`
+
+The composite Action's default `policy` changed from `block-invalid` to `warn`
+(report-only onboarding) in v0.3.0. Workflows that set `policy` explicitly are
+unaffected. To keep failing jobs on `INVALID` commands, set it explicitly:
+
+```yaml
+- uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+  with:
+    paths: .
+    policy: block-invalid
+```
+
+See [`ADOPTION.md`](ADOPTION.md) for the staged evaluation checklist.
 
 ## Pull request validation
 
@@ -61,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid
@@ -102,7 +117,7 @@ What happens on a pull request:
 ### Report-only mode
 
 ```yaml
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: docs/
           policy: warn
@@ -127,7 +142,7 @@ controls which findings count toward blocking and GitHub reports:
 ### Uploading SARIF to GitHub code scanning
 
 ```yaml
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           format: sarif

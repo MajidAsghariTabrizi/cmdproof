@@ -1,0 +1,118 @@
+{
+  "schema_version": "1",
+  "version": "0.3.0",
+  "released_at": "2026-12-31",
+  "status": "current",
+  "curated_benchmark": {
+    "dataset_total": 247,
+    "status_and_codes_correct": 247,
+    "invalid_expected": 55,
+    "invalid_detected_correct": 55,
+    "false_invalid_on_non_invalid": 0,
+    "suggestion_expected": 19,
+    "suggestion_correct": 19
+  },
+  "historical_30_repos": {
+    "repositories": 30,
+    "occurrences": 23069,
+    "raw_counts": {
+      "VALID": 5171,
+      "INVALID": 19,
+      "UNVERIFIED": 10232,
+      "SKIPPED": 7647
+    },
+    "extraction_counts": {
+      "skipped_placeholder": 1740,
+      "skipped_unsupported_syntax": 5907,
+      "extension_context_pytest_repos_auto_detected": 2
+    },
+    "reviewed_invalid": 122,
+    "confirmed_documentation_defects_detected": 5,
+    "false_alerts_known": 118,
+    "false_alerts_resolved_default_strict": 104,
+    "false_alerts_resolved_default_strict_rate": 0.8814,
+    "false_alerts_resolved_with_plugin_context": 113,
+    "false_alerts_resolved_with_plugin_context_rate": 0.9576,
+    "context_adjustment": {
+      "pytest_docs_adapter_invalid_default": 9,
+      "pytest_docs_adapter_invalid_with_extension_context": 0,
+      "note": "pytest repository docs define custom options via pytest_addoption (verified in original doc/en sources); the adapted docs scan uses --extension-context."
+    },
+    "residual_false_alerts": {
+      "count": 5,
+      "items": [
+        "git imerge diagram / continue / finish (3): third-party git-imerge external subcommand, close typo-like suggestion",
+        "npm hook ls (1): command removed in npm 11 (docs target older npm)",
+        "docker inspect bare (1): editorially ambiguous help-only example, real docker exits with usage"
+      ]
+    },
+    "blocking_precision_context_adjusted": {
+      "numerator": 5,
+      "denominator": 10,
+      "value": 0.5,
+      "note": "5 genuine defects / (5 genuine + 5 residual trade-off false alerts); blocking mode remains opt-in"
+    },
+    "known_genuine_defects": 5,
+    "genuine_defects_detected": 5
+  },
+  "holdout_36_repos": {
+    "repositories": 36,
+    "files_scanned": 6786,
+    "occurrences": 15114,
+    "unique_commands": 10716,
+    "raw_counts": {
+      "VALID": 3341,
+      "INVALID": 0,
+      "UNVERIFIED": 5844,
+      "SKIPPED": 5929
+    },
+    "rates": {
+      "valid": 0.2211,
+      "blocking_invalid": 0.0,
+      "abstention_unverified": 0.3867,
+      "unsupported_skipped": 0.3923
+    },
+    "supported_cli": {
+      "occurrences": 4056,
+      "VALID": 3339,
+      "INVALID": 0,
+      "UNVERIFIED": 126,
+      "SKIPPED": 591
+    },
+    "invalid_review": {
+      "reviewed": 0,
+      "confirmed_defects": 0,
+      "false_alerts": 0,
+      "precision": null,
+      "note": "Zero INVALID findings on the rescan; precision of blocking findings is undefined (0/0) and no >=90% precision claim is made from zero events."
+    },
+    "baseline_ledger_replay": {
+      "total": 22,
+      "changed_standalone_check": 21,
+      "transitions": {
+        "INVALID_to_VALID": 18,
+        "INVALID_to_UNVERIFIED": 3,
+        "INVALID_to_INVALID": 1
+      },
+      "not_extracted_in_rescan": 1,
+      "note": "The remaining standalone INVALID (M04-021) is an indented captured help line no longer extracted by the scanner."
+    },
+    "latency_seconds": {
+      "mean": 0.732,
+      "median": 0.552,
+      "p95": 1.573
+    },
+    "supported_coverage_change": {
+      "VALID": "+21",
+      "INVALID": "-21",
+      "UNVERIFIED": "-4",
+      "SKIPPED": "-8"
+    }
+  },
+  "sources": [
+    "research/reliability/evidence/30repo-rescan-summary.json",
+    ".handoff/growth/mission-04/HOLDOUT_EVALUATION.json (versions.v0.3.0)",
+    ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv",
+    "benchmarks/reports/report.json"
+  ]
+}

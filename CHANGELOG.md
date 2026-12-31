@@ -5,10 +5,79 @@ All notable changes to CmdProof are documented in this file. The format follows
 [Semantic Versioning](https://semver.org/) with 0.x releases treating the public
 output schema as versioned separately (`schema_version: "1"`).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-31
+
+Reliability, adoption-safe defaults and distribution.
 
 ### Added
 
+- **Command specification coverage** with upstream provenance:
+  - `git notes` subcommands (`add`, `append`, `copy`, `edit`, `list`, `merge`,
+    `prune`, `remove`, `show`, `get-ref`), shared `rev-list` revision options,
+    `gc --no-prune`, `ls-remote --heads`, `blame -C/-M` optional repeatable
+    values, `rev-parse` and `for-each-ref --sort -committerdate` dash values,
+    and a corrected `git remote set-url` positional arity.
+  - `docker build` documented buildx flags (`--load`, `--progress`, `--push`,
+    `--output`, `--secret`, `--ssh`, `--cache-to`, `--attest`, ...),
+    `docker run/create --net` hidden alias, `docker port` optional
+    `[PRIVATE_PORT[/PROTO]]`, and hidden deprecated
+    `docker compose build --force-rm/--no-rm` (Compose v5.8.1).
+  - `kubectl` subcommand aliases parsed from help (`kubectl create deploy`),
+    `proxy --accept-hosts` default values containing colons, and pflag
+    `--flag=true|false` boolean literals across docker/kubectl/gh.
+  - `npm` config shorthands (`--ws`, `-d`/`--verbose`/`--quiet`/`--silent`,
+    `--porcelain`, `--desc`, `--reg`, `--iwr`), `--prefix` global config
+    placement and `--message`/`-m`.
+  - `uv` hidden flags and aliases from uv 0.14.0 clap definitions
+    (`--preview`, `--preview-features`, `--no-installer-metadata`, `--pre`,
+    `--dev`, `--from`, `--upgrade-package`, `--pin-python`, `--no-editable`,
+    `--constraint`/`--override`/`--build-constraint`, `--force-reinstall`,
+    repeatable `--bump` with `component=value`).
+  - `pnpm` boolean `--flag=true|false` / `--no-flag` literals and the `pm`
+    built-in escape-hatch subcommand.
+- **Validation engine**
+  - Ancestor command-group options are inherited by leaf subcommands (e.g.
+    `gh pr create --repo`).
+  - `--help`/`-h` short-circuit help invocations without requiring positionals
+    (`docker run --help`, `kubectl explain --help`).
+  - Dash-leading option values for options declared with
+    `value_may_start_with_dash`, negation of optional-value options, and
+    open-policy short-option handling.
+  - `external_subcommands` spec flag: unknown top-level `gh` subcommands are
+    reported as UNVERIFIED (extensions) while nested groups stay strict.
+  - Unknown long/short options are never escalated by low-similarity
+    single-edit suggestions (e.g. `pnpm jest` vs `test`).
+  - Option-less command groups no longer receive an implicit open option
+    policy, so the documented `docker image --platform=... --force alpine`
+    error in docker/cli docs is now detected as INVALID.
+- **pytest plugin awareness**
+  - Shipped extension profiles for common `pytest-xdist` and `pytest-cov`
+    options (transcribed from upstream plugin sources at pinned commits).
+  - Repository-level plugin context detection (`pytest_addoption`,
+    `pytest_plugins = ...`, `[pytest11]`) makes unknown pytest options
+    UNVERIFIED instead of INVALID for plugin-using projects; override with
+    `cmdproof check --extension-context` or `cmdproof scan --extension-context`.
+- **Scanner and parser**
+  - Console snippets no longer extract program output (npm/pnpm/yarn log
+    prefixes, aligned `Key:   value` labels, column tables) or indented
+    captured help text as commands.
+  - Template placeholders (`{{...}}`) are skipped with an explicit
+    `placeholder-template` reason (`counts.skipped_placeholder`).
+  - PowerShell stop-parsing (`--%`) and template placeholders return
+    UNSUPPORTED instead of being validated as flags/args.
+  - `cmdproof scan` reports extension-context detection in `counts`.
+- **Adoption-safe defaults**
+  - The GitHub Action default `policy` is now `warn` (report-only onboarding)
+    for v0.3.0. Existing workflows that set `policy` explicitly are unchanged;
+    set `policy: block-invalid` to fail jobs on INVALID commands. See
+    `docs/ADOPTION.md`.
+- **Release consistency and reliability reporting**
+  - `scripts/check_release_consistency.py` validates version metadata across
+    `pyproject.toml`, `_version.py`, `server.json`, `gemini-extension.json`,
+    `CITATION.cff`, `action.yml`, `CHANGELOG.md`, release notes and workflows,
+    and runs in CI.
+  - Versioned reliability datasets and a public `/reliability/` dashboard on
+    the documentation site.
 - Regression tests for quoted Git paths, timestamped headers, CRLF hunks
   and binary sections in changed-line scans.
 - `cmdproof scan --format markdown` emits the existing bounded, escaped scan
@@ -27,8 +96,8 @@ output schema as versioned separately (`schema_version: "1"`).
   (`docs/articles/05-two-broken-docker-cli-examples.md`), command guides for
   Docker, kubectl, Git and pytest, and an articles index page.
 - Regression pins for the Docker `plugin set` subcommand mistake and the
-  `docker image --platform=...` open-policy behavior (the latter stays
-  `UNVERIFIED` by design).
+  `docker image --platform=... --force alpine` documentation error, which is
+  now detected as `INVALID` (previously `UNVERIFIED`).
 
 ## [0.2.0] - 2026-12-31
 

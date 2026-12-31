@@ -1,8 +1,6 @@
 name: CmdProof
-description: >-
-  Validate CLI commands found in documentation, scripts and CI files against
-  version-aware command specifications without executing them. Fails the job on
-  blocking findings according to the configured policy.
+# GitHub Marketplace rejects descriptions longer than 125 characters.
+description: "Static, version-aware CLI command validation for docs, scripts and CI. Catches invalid flags and subcommands."
 author: Majid Asghari Tabrizi
 branding:
   icon: shield
@@ -16,9 +14,12 @@ inputs:
     required: false
     default: "."
   policy:
-    description: "Validation policy: off | warn | block-invalid | block-unverified"
+    # v0.3.0 adoption-safe default: report-only onboarding (warn). Existing
+    # workflows that set policy explicitly keep their chosen behavior; to
+    # enforce blocking set policy: block-invalid (see docs/ADOPTION.md).
+    description: "Validation policy: off | warn | block-invalid | block-unverified (default: warn, report-only onboarding; set block-invalid to fail the job)"
     required: false
-    default: "block-invalid"
+    default: "warn"
   format:
     description: "Output format: text | json | sarif"
     required: false

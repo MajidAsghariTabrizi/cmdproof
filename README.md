@@ -36,7 +36,7 @@ cmdproof check "pytest --verbsoe"
 
 ```console
 $ cmdproof check "pytest --verbsoe"
-CmdProof 0.2.0
+CmdProof 0.3.0
 
 INVALID COMMAND
 
@@ -65,7 +65,7 @@ The corrected command validates cleanly:
 
 ```console
 $ cmdproof check "pytest --verbose"
-CmdProof 0.2.0
+CmdProof 0.3.0
 
 VALID COMMAND
 
@@ -112,7 +112,7 @@ pip install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof
 Or from a downloaded release wheel:
 
 ```bash
-pip install "cmdproof-0.2.0-py3-none-any.whl[mcp]"
+pip install "cmdproof-0.3.0-py3-none-any.whl[mcp]"
 ```
 
 Verify the install:
@@ -129,7 +129,7 @@ dependencies are `pydantic` and `packaging`. No API keys, no LLM, no telemetry,
 no network calls during validation.
 
 > **PyPI status:** the package name `cmdproof` was available at the time of the
-> v0.2.0 release preparation. Publishing is pending owner account setup; install
+> v0.3.0 release preparation. Publishing is pending owner account setup; install
 > commands above are the verified ones until then.
 
 ## GitHub Actions
@@ -150,7 +150,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid
@@ -167,7 +167,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+  - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
     with:
       paths: .
       policy: block-invalid
@@ -305,7 +305,7 @@ their integration pages and in [`integrations/`](https://github.com/MajidAsghari
 ```yaml
 repos:
   - repo: https://github.com/MajidAsghariTabrizi/cmdproof
-    rev: v0.2.0
+    rev: v0.3.0
     hooks:
       - id: cmdproof-scan
 ```
@@ -412,7 +412,7 @@ Also see [docs/BENCHMARK.md](https://github.com/MajidAsghariTabrizi/cmdproof/blo
 [comparison with adjacent tools](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/COMPARISON.md).
 
 **Case study — Docker CLI documentation:** [Two broken Docker CLI examples — and which one CmdProof actually caught](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/articles/05-two-broken-docker-cli-examples.md).
-CmdProof 0.2.0 flagged `docker plugins set` as `INVALID` (suggestion `plugin`); a second missing `rm` subcommand was surfaced as `UNVERIFIED` and confirmed by manual source review. Both were submitted as docs-only fixes
+CmdProof 0.3.0 flagged `docker plugins set` as `INVALID` (suggestion `plugin`); a second missing `rm` subcommand was surfaced as `UNVERIFIED` and confirmed by manual source review. Both were submitted as docs-only fixes
 ([docker/cli#7670](https://github.com/docker/cli/pull/7670), [#7671](https://github.com/docker/cli/pull/7671)); both were open and unmerged at the time of writing, and Docker has not endorsed CmdProof.
 
 ## Limitations

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "updated_at": "2026-12-31",
+  "latest": "0.3.0",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "path": "v0.2.0.json",
+      "label": "v0.2.0 immutable baseline"
+    },
+    {
+      "version": "0.3.0",
+      "path": "v0.3.0.json",
+      "label": "v0.3.0 reliability release"
+    }
+  ],
+  "metrics_note": "All percentages include explicit numerators and denominators; precision is only reported when a reviewed denominator exists; 'not measured' is never shown as 0%."
+}

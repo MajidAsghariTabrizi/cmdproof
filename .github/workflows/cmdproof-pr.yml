@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Validate CLI commands added in this pull request
-        uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+        uses: MajidAsghariTabrizi/cmdproof@v0.3.0
         with:
           paths: .
           policy: block-invalid

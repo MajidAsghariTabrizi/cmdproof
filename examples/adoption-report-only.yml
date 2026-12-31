@@ -1,0 +1,39 @@
+# Stage 1 of docs/ADOPTION.md: evaluate CmdProof in report-only mode.
+# Copy this file to .github/workflows/cmdproof-report-only.yml and adjust paths.
+name: CmdProof report-only evaluation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MajidAsghariTabrizi/cmdproof@v0.3.0
+        with:
+          paths: docs/ README.md CONTRIBUTING.md
+          # Explicit even though warn is the default since v0.3.0: no job will
+          # fail because of CmdProof while you evaluate its findings.
+          policy: warn
+          format: text
+          annotations: true
+          summary: true
+
+      # Machine-readable findings for triage (same report-only policy).
+      - name: Write JSON findings
+        if: always()
+        run: |
+          python -m pip install --quiet cmdproof || true
+          cmdproof scan --policy warn --format json docs README.md > cmdproof-report.json || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cmdproof-report
+          path: cmdproof-report.json
+          if-no-files-found: warn

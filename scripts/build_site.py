@@ -31,6 +31,10 @@ REPO_URL = "https://github.com/MajidAsghariTabrizi/cmdproof"
 GITHUB_BLOB = f"{REPO_URL}/blob/main/"
 GITHUB_TREE = f"{REPO_URL}/tree/main/"
 
+# Public reliability dashboard (/reliability/): generated from versioned JSON data.
+RELIABILITY_SLUG = "reliability"
+RELIABILITY_DIR = ROOT / "research" / "reliability"
+
 # Interactive playground (/playground/): real CmdProof Python engine via Pyodide.
 PLAYGROUND_SLUG = "playground"
 PLAYGROUND_SRC_DIR = ROOT / "scripts" / "playground"
@@ -93,6 +97,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
             ("supported-commands", "Supported commands", "The nine built-in version-aware CLI specifications"),
             ("comparison", "Comparison", "How CmdProof relates to ShellCheck, tldr, explainshell and other tools"),
             ("benchmarks", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
+            ("reliability", "Reliability dashboard", "Version-to-version reliability metrics from curated benchmarks, historical regression and independent holdout evaluation"),
             ("research", "Research", "How often do AI coding agents generate invalid CLI commands?"),
             ("research/real-world", "Real-world CLI docs study", "State of CLI Command Reliability in Open Source: 30 pinned repositories scanned with CmdProof 0.2.0"),
             ("limitations", "Limitations", "What CmdProof does not do"),
@@ -153,6 +158,7 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "supported-commands": ("docs/COMMAND_SPECIFICATIONS.md", "Supported commands", "The nine built-in version-aware CLI specifications and provenance rules"),
     "comparison": ("docs/COMPARISON.md", "Comparison with adjacent tools", "A factual comparison of CmdProof with ShellCheck, tldr, explainshell, shell linters and agent guardrails"),
     "benchmarks": ("docs/BENCHMARK.md", "Benchmarks", "Benchmark methodology and results on the curated 247-case corpus"),
+    "reliability": ("research/reliability/index.json", "Reliability dashboard", "Version-to-version reliability metrics from curated benchmarks, historical regression and independent holdout evaluation"),
     "research": ("research/report.md", "Command reliability research", "How often do AI coding agents generate invalid CLI commands? A reproducible research project"),
     "research/real-world": ("research/real-world/report.md", "State of CLI Command Reliability in Open Source", "A pinned-snapshot field study of documentation commands in 30 open-source repositories with CmdProof 0.2.0"),
     "research/real-world/methodology": ("research/real-world/methodology.md", "Real-world CLI docs study — methodology", "Sampling, classifier rules, verification protocol and threats to validity for the 30-repository field study"),
@@ -528,6 +534,164 @@ def inject_home_playground_cta(body: str) -> str:
     return body
 
 
+def _pct(num: int | float, den: int | float) -> str:
+    if not den:
+        return "not measured (0/0)"
+    return f"{num}/{den} ({100.0 * num / den:.2f}%)"
+
+
+def _rate(value: float | None) -> str:
+    return "not measured (0/0)" if value is None else f"{100.0 * value:.2f}%"
+
+
+def render_reliability_html() -> tuple[str, str]:
+    """Generate the /reliability/ dashboard from versioned JSON files."""
+    index = json.loads((RELIABILITY_DIR / "index.json").read_text(encoding="utf-8"))
+    data = {
+        entry["version"]: json.loads((RELIABILITY_DIR / entry["path"]).read_text(encoding="utf-8"))
+        for entry in index["versions"]
+    }
+    old = data["0.2.0"]
+    new = data[index["latest"]]
+    ho_old = old["holdout_36_repos"]
+    ho_new = new["holdout_36_repos"]
+    hi_old = old["historical_30_repos"]
+    hi_new = new["historical_30_repos"]
+    bm_old = old["curated_benchmark"]
+    bm_new = new["curated_benchmark"]
+
+    def esc(value: object) -> str:
+        return html.escape(str(value))
+
+    rows = [
+        ("Curated benchmark: exact status+codes", _pct(bm_old["status_and_codes_correct"], bm_old["dataset_total"]), _pct(bm_new["status_and_codes_correct"], bm_new["dataset_total"]), "247-case dataset preserved unchanged"),
+        ("Historical false alerts resolved", _pct(hi_old["false_alerts_resolved"], hi_old["false_alerts"]), _pct(hi_new["false_alerts_resolved_with_plugin_context"], hi_new["false_alerts_known"]), "Out of 118 manually reviewed false alerts from the 30-repo study; default strict mode resolves " + _pct(hi_new["false_alerts_resolved_default_strict"], hi_new["false_alerts_known"])),
+        ("Known genuine defects detected", _pct(hi_old["genuine_defects_detected"], hi_old["known_genuine_defects"]), _pct(hi_new["genuine_defects_detected"], hi_new["known_genuine_defects"]), "4 previously INVALID + 1 previously UNVERIFIED (docker image --platform=...)"),
+        ("Historical freshly-reviewed blocking precision", _pct(hi_old["blocking_precision"]["numerator"], hi_old["blocking_precision"]["denominator"]), _pct(hi_new["blocking_precision_context_adjusted"]["numerator"], hi_new["blocking_precision_context_adjusted"]["denominator"]), "v0.2.0: 4 genuine / 122 INVALID. v0.3.0 context-adjusted rescan: 5 genuine / 10 INVALID (5 residual trade-offs listed below)"),
+        ("Holdout blocking findings (INVALID occurrences)", _pct(ho_old["raw_counts"]["INVALID"], ho_old["occurrences"]), _pct(ho_new["raw_counts"]["INVALID"], ho_new["occurrences"]), "36 pinned repositories, 6,786 files in both scans"),
+        ("Holdout blocking precision (manual review)", _pct(ho_old["invalid_review"]["confirmed_defects"], ho_old["invalid_review"]["reviewed"]), "not measured (0 reviewed / 0 INVALID)", "v0.2.0: 0 confirmed defects / 22 reviewed INVALID (Wilson 95% CI 0.00%-14.87%). v0.3.0: zero INVALID findings; no precision claim is made from zero events"),
+        ("Holdout supported-CLI occurrences", _pct(ho_old["supported_cli"]["occurrences"], ho_old["occurrences"]), _pct(ho_new["supported_cli"]["occurrences"], ho_new["occurrences"]), "Supported CLIs: git, docker, kubectl, gh, npm, pnpm, pytest, uv, python"),
+        ("Holdout supported-CLI VALID findings", _pct(ho_old["supported_cli"]["VALID"], ho_old["supported_cli"]["occurrences"]), _pct(ho_new["supported_cli"]["VALID"], ho_new["supported_cli"]["occurrences"]), "Coverage preserved or improved (3318 to 3339 VALID supported-CLI occurrences)"),
+        ("Holdout abstention rate (UNVERIFIED)", _rate(ho_old["rates"]["abstention_unverified"]), _rate(ho_new["rates"]["abstention_unverified"]), "Lower is better; " + _pct(ho_old["raw_counts"]["UNVERIFIED"], ho_old["occurrences"]) + " vs " + _pct(ho_new["raw_counts"]["UNVERIFIED"], ho_new["occurrences"])),
+        ("Holdout unsupported/skipped rate", _rate(ho_old["rates"]["unsupported_skipped"]), _rate(ho_new["rates"]["unsupported_skipped"]), _pct(ho_old["raw_counts"]["SKIPPED"], ho_old["occurrences"]) + " vs " + _pct(ho_new["raw_counts"]["SKIPPED"], ho_new["occurrences"])),
+        ("Holdout extracted occurrences", f"{ho_old['occurrences']:,}", f"{ho_new['occurrences']:,}", "Output lines, captured help text and template placeholders are no longer extracted as commands; supported-CLI counts are preserved"),
+        ("Holdout mean scan latency", f"{ho_old['latency_seconds']['mean']:.3f} s", f"{ho_new['latency_seconds']['mean']:.3f} s", "36 repository scans, machine-specific"),
+    ]
+    table_rows = "\n".join(
+        f"<tr><td>{esc(name)}</td><td>{esc(before)}</td><td>{esc(after)}</td><td>{esc(note)}</td></tr>"
+        for name, before, after, note in rows
+    )
+    residual = "".join(f"<li>{esc(item)}</li>" for item in hi_new["residual_false_alerts"]["items"])
+    version_links = "".join(
+        f'<li><a href="data/{esc(entry["path"])}">data/{esc(entry["path"])}</a> — {esc(entry["label"])}</li>'
+        for entry in index["versions"]
+    )
+    body = f"""
+<h1>Reliability dashboard</h1>
+<p>CmdProof's reliability is measured on three separate corpora: the preserved
+247-case curated benchmark, the 30-repository real-world documentation study
+(historical regression), and a pre-registered independent holdout of 36 pinned
+repositories. Every number below carries its denominator; an empty denominator
+is reported as <em>not measured</em>, never as 0%.</p>
+<p>The v0.2.0 baseline is immutable and is never rewritten. Raw machine-readable
+data for each version is published alongside this page:
+<code>data/v0.2.0.json</code>, <code>data/{esc(index['latest'])}.json</code> and
+<code>data/index.json</code>.</p>
+
+<h2 id="comparison">Version-to-version comparison</h2>
+<table>
+<thead><tr><th>Metric</th><th>v0.2.0</th><th>v{esc(index['latest'])}</th><th>Notes</th></tr></thead>
+<tbody>
+{table_rows}
+</tbody>
+</table>
+
+<h2 id="historical">Historical 30-repository regression</h2>
+<p>The Mission 03 study scanned documentation commands in 30 pinned repositories
+with CmdProof 0.2.0: {hi_old['occurrences']:,} extracted occurrences, of which
+{hi_old['raw_counts']['INVALID']} were <code>INVALID</code>. Manual review found
+{hi_old['confirmed_documentation_defects']} confirmed documentation defects and
+{hi_old['false_alerts']} false alerts (blocking precision
+{_pct(hi_old['blocking_precision']['numerator'], hi_old['blocking_precision']['denominator'])}).</p>
+<p>The v{esc(index['latest'])} rescan extracts {hi_new['occurrences']:,} occurrences
+(placeholders are skipped with an explicit reason; captured help/output lines are
+no longer extracted). After repository plugin-context evaluation, {hi_new['false_alerts_resolved_with_plugin_context']}/{hi_new['false_alerts_known']}
+({100.0 * hi_new['false_alerts_resolved_with_plugin_context_rate']:.2f}%) of
+the historical false alerts are resolved, and all {hi_new['genuine_defects_detected']}/{hi_new['known_genuine_defects']}
+known genuine defects are detected. Default strict mode without plugin context
+resolves {hi_new['false_alerts_resolved_default_strict']}/{hi_new['false_alerts_known']}
+({100.0 * hi_new['false_alerts_resolved_default_strict_rate']:.2f}%).</p>
+<p>Residual known false alerts ({hi_new['residual_false_alerts']['count']}):</p>
+<ul>{residual}</ul>
+
+<h2 id="holdout">Independent holdout (36 pinned repositories)</h2>
+<p>The holdout was pinned before optimization. On the v0.2.0 baseline the
+independent evaluator manually reviewed all {ho_old['invalid_review']['reviewed']}
+<code>INVALID</code> occurrences and confirmed
+{ho_old['invalid_review']['confirmed_defects']} genuine defects: precision
+{_pct(ho_old['invalid_review']['confirmed_defects'], ho_old['invalid_review']['reviewed'])},
+false discovery proportion {_rate(ho_old['invalid_review']['false_discovery_proportion'])}
+(Wilson 95% CI {ho_old['invalid_review']['wilson_95_ci'][0] * 100:.2f}%-{ho_old['invalid_review']['wilson_95_ci'][1] * 100:.2f}%).
+A stratified review of {ho_old['missed_defect_review']['sample']} non-blocking
+occurrences found {ho_old['missed_defect_review']['genuine_defects_found']} additional genuine defects.</p>
+<p>The v{esc(index['latest'])} rescan of the same pinned clones produces
+{ho_new['raw_counts']['INVALID']} <code>INVALID</code> findings out of
+{ho_new['occurrences']:,} extracted occurrences. For the {ho_new['baseline_ledger_replay']['total']}
+previously reviewed baseline commands, {ho_new['baseline_ledger_replay']['changed_standalone_check']}
+change status under standalone <code>cmdproof check</code>
+({ho_new['baseline_ledger_replay']['transitions']['INVALID_to_VALID']} to VALID,
+{ho_new['baseline_ledger_replay']['transitions']['INVALID_to_UNVERIFIED']} to UNVERIFIED,
+{ho_new['baseline_ledger_replay']['transitions']['INVALID_to_INVALID']} remains strictly INVALID and
+{ho_new['baseline_ledger_replay']['not_extracted_in_rescan']} is no longer extracted by the scanner).
+Because there are zero blocking findings after the fix, blocking precision is
+<em>not measured (0/0)</em> and CmdProof does not claim a 90% blocking-precision
+result from zero events. Enforcement therefore stays opt-in: the GitHub Action
+default is report-only <code>warn</code> in v{esc(index['latest'])}.</p>
+
+<h2 id="benchmark">Preserved curated benchmark</h2>
+<p>{bm_new['status_and_codes_correct']}/{bm_new['dataset_total']} cases match the
+expected status and finding codes, including {bm_new['invalid_detected_correct']}/{bm_new['invalid_expected']}
+invalid cases and {bm_new['false_invalid_on_non_invalid']}/192 false INVALID
+results on non-invalid cases. The dataset files are unchanged from v0.2.0.</p>
+
+<h2 id="method">How to read these metrics</h2>
+<ul>
+<li><strong>Precision / false discovery proportion</strong> is only reported for
+manually reviewed blocking findings; a zero denominator is shown as not measured.</li>
+<li><strong>Abstention</strong> is the share of extracted occurrences reported as
+<code>UNVERIFIED</code>; <strong>unsupported</strong> is the share skipped as
+<code>UNSUPPORTED</code> shell syntax or placeholders. Neither is silently treated
+as valid.</li>
+<li><strong>Occurrence counts</strong> changed between versions because the
+extractor no longer treats captured help text, program output and documentation
+placeholders as commands; supported-CLI coverage is reported separately.</li>
+<li><strong>v0.2.0 is an immutable baseline</strong>; historical study results are
+not rewritten.</li>
+</ul>
+
+<h2 id="data">Machine-readable data</h2>
+<ul>
+{version_links}
+<li><a href="data/index.json">data/index.json</a> — version index</li>
+</ul>
+<p>Methodology for the 30-repository study:
+<a href="../research/real-world/methodology/">real-world study methodology</a>.
+Findings ledger and regression mapping are available in the repository's
+private research workspace.</p>
+"""
+    toc = (
+        '<details class="toc"><summary>On this page</summary><ul>'
+        '<li><a href="#comparison">Version-to-version comparison</a></li>'
+        '<li><a href="#historical">Historical 30-repository regression</a></li>'
+        '<li><a href="#holdout">Independent holdout</a></li>'
+        '<li><a href="#benchmark">Curated benchmark</a></li>'
+        '<li><a href="#method">How to read these metrics</a></li>'
+        '<li><a href="#data">Machine-readable data</a></li>'
+        "</ul></details>"
+    )
+    return body, toc
+
+
 def bundle_playground_assets(asset_dir: Path, wheel: Path | None, require_wheel: bool) -> tuple[bool, bool]:
     """Copy playground CSS/JS/worker and (when available) the cmdproof wheel. Returns (assets_ok, wheel_ok)."""
     for name in PLAYGROUND_STATIC_FILES:
@@ -594,6 +758,11 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
         assets_ok.add(f"assets/playground/{name}")
     if pg_wheel_ok:
         assets_ok.add(f"assets/playground/{playground_wheel_name()}")
+    rel_data_dir = out_dir / "reliability" / "data"
+    rel_data_dir.mkdir(parents=True, exist_ok=True)
+    for rel_file in sorted(RELIABILITY_DIR.glob("*.json")):
+        shutil.copy2(rel_file, rel_data_dir / rel_file.name)
+        assets_ok.add(f"reliability/data/{rel_file.name}")
 
     today = dt.date.today().isoformat()
     search_index: list[dict] = []
@@ -607,6 +776,8 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
         if slug == PLAYGROUND_SLUG:
             body = render_playground_html(src.read_text(encoding="utf-8"), wheel_ok=pg_wheel_ok)
             toc = PLAYGROUND_TOC
+        elif slug == RELIABILITY_SLUG:
+            body, toc = render_reliability_html()
         else:
             md = markdown.Markdown(
                 extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
