@@ -72,7 +72,8 @@ LIMITATIONS = [
 
 
 def _sha256_file(path: Path) -> str:
-    return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    # Normalize CRLF so the digest is identical on Windows and Linux checkouts.
+    return "sha256:" + hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _cmdproof_version() -> str:

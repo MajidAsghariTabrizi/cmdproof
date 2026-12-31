@@ -2,7 +2,7 @@
 
 > Independent evaluation harness and baseline for how accurately AI systems understand real CLI syntax and version-dependent command behavior.
 
-Generated: 2026-12-31T21:03:35Z · Harness v1.0.0 · Participant: `cmdproof` 0.3.1 (rule_based)
+Generated: 2026-12-31T21:19:44Z · Harness v1.0.0 · Participant: `cmdproof` 0.3.1 (rule_based)
 
 ## Research question
 

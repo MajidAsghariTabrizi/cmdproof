@@ -6,7 +6,7 @@
     "not_a_standard": true,
     "notice": "Experimental POC artifact from CmdProof Mission 07. This is not a proposed standard and carries no compatibility promise."
   },
-  "generated_at": "2026-12-31T21:02:39Z",
+  "generated_at": "2026-12-31T21:19:43Z",
   "tool_version": {
     "cmdproof": "0.3.1"
   },
@@ -18,7 +18,7 @@
       "contract_version": "cli-contract-poc-v0.1",
       "output_file": "research/contracts/poc/generated/uv-pip.contract.json",
       "source_spec": "specs/uv/spec.json",
-      "source_spec_sha256": "sha256:975720ce3888be505062a6886e3f207a16afd76a92e2eeb92a732156058ffaa1",
+      "source_spec_sha256": "sha256:0f2468e93fe52d1f3094beb272f6fb19292af5280c0f3cec2397011161b807d1",
       "contract_sha256": "sha256:51b2b9ff2e3d8a19423bb6ef7c228fd2a2ab6253b65757a6fa9bac45a6d49357",
       "release": {
         "version": "0.14.0",
@@ -82,7 +82,7 @@
       "contract_version": "cli-contract-poc-v0.1",
       "output_file": "research/contracts/poc/generated/pytest.contract.json",
       "source_spec": "specs/pytest/spec.json",
-      "source_spec_sha256": "sha256:3081a05edfac3baab0d8fde7ccc2b120c2f1c5523863f26293378b43978fb074",
+      "source_spec_sha256": "sha256:9cab064ba4dc1b5b6814411b1fc7f43e9cc018fd09625c7882c69a5a1b5f2eee",
       "contract_sha256": "sha256:f0f15f23d9f90313508cb8b2d4a6de872c2e53124fe2df24011a474b8bee5e53",
       "release": {
         "version": "9.0.2",

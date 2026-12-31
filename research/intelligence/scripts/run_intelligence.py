@@ -95,11 +95,8 @@ def utc_now() -> str:
 def sha256_file(path: Path) -> str | None:
     if not path.is_file():
         return None
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    # Normalize CRLF so manifest digests are identical on Windows and Linux checkouts.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def load_json(path: Path) -> Any:

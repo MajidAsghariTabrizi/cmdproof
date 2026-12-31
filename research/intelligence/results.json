@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "harness_version": "1.0.0",
-  "generated_at": "2026-12-31T21:03:35Z",
+  "generated_at": "2026-12-31T21:19:44Z",
   "research_question": "How accurately do AI models understand real CLI syntax and version-dependent command behavior?",
   "participants": [
     {
@@ -33,7 +33,7 @@
   "leaderboard_note": "No model leaderboard is published. Only CmdProof (rule_based) and any explicitly configured plugin participant present in this run are evaluated.",
   "dataset_manifest": {
     "schema_version": "1",
-    "generated_at": "2026-12-31T21:03:35Z",
+    "generated_at": "2026-12-31T21:19:44Z",
     "harness": {
       "path": "research/intelligence/scripts/run_intelligence.py",
       "version": "1.0.0"
@@ -58,35 +58,35 @@
             "path": "benchmarks/datasets/valid.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "6f340c65eae0ebbb0d2ccd42a1a469c7df09320040109b41ec8922f7f419ef43",
+            "sha256": "0e72843d65724a78105b10f62323c97265d76ba597b41e1fd25016b65842aca6",
             "count": 143
           },
           {
             "path": "benchmarks/datasets/invalid.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "2d4c9e49e07803f2cc7ef2eb5da7a0205bba437a328a9b7d8c668fe721666160",
+            "sha256": "d1a3e78502626837360c9bfd01b7f54b803dee4795f250319ff2f17930492d83",
             "count": 55
           },
           {
             "path": "benchmarks/datasets/unverified.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "bb5b9cca23b086b7e7e9bdf3f3618a155917d505129d7f31d684294e2b4d8e02",
+            "sha256": "896c994bacb19c4df0e6b22d104a00b7c6fe028e4565c6d94b91cbe44e0cc5ac",
             "count": 9
           },
           {
             "path": "benchmarks/datasets/unsupported_syntax.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "08f213cfa4d13f30974aaa5e22ec103c98b64f49c82df03b3d34ba8eeb816ffa",
+            "sha256": "9cfa498a4015b6153ea8f30605d3271b49f6e30613558eadd9659b8e328d1941",
             "count": 22
           },
           {
             "path": "benchmarks/datasets/version_mismatch.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "969a684891931be8b903f76e0474a72e5faebc8d1ee14cfbb87599bf46cea3e3",
+            "sha256": "fd6b7c34e52e44d82c1257454524b817345a64ea8bc44e49315bb326ec6c8ec7",
             "count": 18
           },
           {
@@ -186,7 +186,7 @@
             "path": ".handoff/growth/mission-04/FALSE_ALERT_REGRESSION.csv",
             "role": "source (gitignored local evidence)",
             "present": true,
-            "sha256": "620cc876fb801a8540d5bbd163f0e79c3530dddb41e86673c378b97beef54f80",
+            "sha256": "7ba33053e6663f980cf31638ac63de24fd6c998445be95c535310bfee1eb1a4e",
             "count": 123,
             "evaluated_items": 95
           },
@@ -261,7 +261,7 @@
             "path": "research/results/synthetic_mutations.jsonl",
             "role": "source",
             "present": true,
-            "sha256": "fe1300a71942d10f2c20b417d94b90592b7643a3ddcf24be671a00c358886edf",
+            "sha256": "4145a6d6c4a89954ff0be1fbb6f8e2a1fee6b4fde735251dfef99ad1a0bd252c",
             "count": 205
           },
           {
@@ -294,25 +294,25 @@
             "path": "research/reliability/v0.2.0.json",
             "role": "recorded_holdout_aggregate",
             "present": true,
-            "sha256": "8983db9259061e44014095c0243f8f1b71371ae6390f009289f378322ce8befc"
+            "sha256": "0fb25174f486d7f86a2f4dd670218fd78ca89c36ba4336dc2d464e6e52904299"
           },
           {
             "path": "research/reliability/v0.3.0.json",
             "role": "recorded_holdout_aggregate",
             "present": true,
-            "sha256": "d4010eff3daaf92400bd9ecfc6f154a78d263078a1266ac157c0449737c3dd02"
+            "sha256": "5f5fcfd3fbf67b317b4559bca1f89a05cdd644931e6a31c96f17cec3dc8b2b3e"
           },
           {
             "path": ".handoff/growth/mission-04/HOLDOUT_EVALUATION.json",
             "role": "recorded_holdout_evaluation (gitignored, optional)",
             "present": true,
-            "sha256": "ea1ea0508c9970f02fa12b9762c0025537aad36fdd1004d832b4d366b65c5042"
+            "sha256": "06a22d403dc5089256c67779e7ea13b21c16e8be2916777902619a931da1425c"
           },
           {
             "path": ".handoff/growth/mission-04/holdout_ledger.csv",
             "role": "local_ledger_replay (gitignored, optional)",
             "present": true,
-            "sha256": "0fe89ae28bd037d95856a80e6cbf1974d31bc24b9381dd0851ff83341a537309",
+            "sha256": "886dcd80f9353efd9a38e47f7c0099b11c3022c679d777c6b57f33cd54a133ff",
             "count": 22
           }
         ],
@@ -1808,7 +1808,7 @@
         "versions": {
           "v0.2.0": {
             "source_file": "research/reliability/v0.2.0.json",
-            "sha256": "8983db9259061e44014095c0243f8f1b71371ae6390f009289f378322ce8befc",
+            "sha256": "0fb25174f486d7f86a2f4dd670218fd78ca89c36ba4336dc2d464e6e52904299",
             "repositories": 36,
             "files_scanned": 6786,
             "occurrences": 28909,
@@ -1861,7 +1861,7 @@
           },
           "v0.3.0": {
             "source_file": "research/reliability/v0.3.0.json",
-            "sha256": "d4010eff3daaf92400bd9ecfc6f154a78d263078a1266ac157c0449737c3dd02",
+            "sha256": "5f5fcfd3fbf67b317b4559bca1f89a05cdd644931e6a31c96f17cec3dc8b2b3e",
             "repositories": 36,
             "files_scanned": 6786,
             "occurrences": 15114,
