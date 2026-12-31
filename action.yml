@@ -1,8 +1,5 @@
 name: CmdProof
-description: >-
-  Validate CLI commands found in documentation, scripts and CI files against
-  version-aware command specifications without executing them. Fails the job on
-  blocking findings according to the configured policy.
+description: Catch invalid CLI flags, subcommands and version mismatches in docs, scripts and CI without running the commands.
 author: Majid Asghari Tabrizi
 branding:
   icon: shield
