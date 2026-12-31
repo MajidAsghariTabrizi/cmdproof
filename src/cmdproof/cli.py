@@ -106,7 +106,7 @@ def _build_parser() -> argparse.ArgumentParser:
     # scan ------------------------------------------------------------------
     p = sub.add_parser("scan", help="Scan files/directories for CLI commands without executing them")
     p.add_argument("paths", nargs="*", default=["."], help="Files or directories to scan (default: .)")
-    p.add_argument("--format", choices=["text", "json", "sarif"], default="text")
+    p.add_argument("--format", choices=["text", "json", "sarif", "markdown"], default="text")
     p.add_argument(
         "--policy",
         choices=["off", "warn", "block-invalid", "block-unverified"],
@@ -276,6 +276,8 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         print(render_json(result))
     elif args.format == "sarif":
         print(render_sarif_scan(result))
+    elif args.format == "markdown":
+        print(render_job_summary(result, threshold=args.severity_threshold), end="")
     else:
         print(render_scan_text(result, color=_color_enabled(args)))
 
