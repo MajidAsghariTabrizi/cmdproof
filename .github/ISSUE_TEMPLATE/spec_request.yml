@@ -1,0 +1,66 @@
+name: New CLI specification request
+description: Request support for a CLI tool, or volunteer to contribute a spec
+title: "[spec] "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CmdProof ships version-pinned, evidence-backed specs for git, docker, kubectl, gh, npm, pnpm, pytest, uv and python.
+        Use this form to request another CLI or to volunteer a spec contribution.
+        Specs are generated from captured `--help` snapshots or official documentation — never from memory. See `docs/ADDING_A_SPEC.md`.
+  - type: input
+    id: cli
+    attributes:
+      label: CLI name and executable
+      placeholder: "helm (executable: helm)"
+    validations:
+      required: true
+  - type: input
+    id: cli_version
+    attributes:
+      label: Version to target
+      description: The exact version whose help/docs you want to model.
+      placeholder: "helm 3.16.1"
+    validations:
+      required: true
+  - type: input
+    id: docs_url
+    attributes:
+      label: Official documentation or help source
+      description: Public URL(s) for the command reference or the source you captured `--help` from.
+      placeholder: "https://helm.sh/docs/helm/"
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Example commands
+      description: 2–5 real commands you want validated: at least one valid command and one common mistake (typo'd flag/subcommand, wrong value, version drift).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: pain
+    attributes:
+      label: Why this CLI matters in your workflow
+      description: How are commands authored (docs, scripts, CI, AI agents)? What wrong commands reach execution today?
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to contribute the spec?
+      options:
+        - "Yes — I can capture help snapshots and open a PR with guidance"
+        - "Yes — with pairing/review from a maintainer"
+        - "No — requesting only"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked `specs/index.json` / README and this CLI is not already supported.
+          required: true
+        - label: I included public evidence (help output or docs URL), not flags from memory.
+          required: true

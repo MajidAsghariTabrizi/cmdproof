@@ -1,0 +1,67 @@
+name: False positive / wrong validation
+description: A valid command was reported as INVALID, or CmdProof misclassified a command
+title: "[false-positive] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a wrong validation result. **Do not include secrets, tokens or private data.**
+        Please include the real CLI version and a public source URL (official docs or captured `--help`) so we can fix the specification or engine rule rather than the single example.
+        Security issues must be reported privately (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: CmdProof version
+      description: Output of `cmdproof version`
+      placeholder: "cmdproof 0.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - CLI check / check-argv
+        - CLI scan
+        - MCP server
+        - Claude Code hook / Codex hook
+        - Python SDK / framework wrapper
+        - GitHub Action / pre-commit
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command that was misclassified
+      description: The exact command whose result you believe is wrong (remove secrets/personal data).
+      placeholder: "pytest --cov=src -n auto"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Paste the finding output (plain text or `--format json`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and evidence
+      description: What should CmdProof return (VALID / UNVERIFIED / other) and why? Paste the relevant `--help` lines or link the official documentation / upstream source.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: cli_version
+    attributes:
+      label: Real CLI version
+      description: Output of `<tool> --version` (or the version you target)
+      placeholder: "pytest 9.0.2"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Project layout or plugin context (for example `pytest_addoption` in conftest.py), related findings, or suggested fix area.

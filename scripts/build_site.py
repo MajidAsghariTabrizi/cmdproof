@@ -120,6 +120,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
         "Community",
         [
             ("contributing", "Contributing", "How to contribute tests, specs, fixes and integration improvements"),
+            ("adding-a-spec", "Adding a CLI specification", "Step-by-step contributor path for adding an evidence-backed CLI spec"),
             ("changelog", "Changelog", "Release history"),
             ("roadmap", "Roadmap", "Planned work and out-of-scope areas"),
             ("support", "Support", "Where to get help and report issues"),
@@ -166,6 +167,7 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "architecture": ("ARCHITECTURE.md", "Architecture", "How the parser, specification registry, validator and outputs fit together"),
     "security": ("SECURITY.md", "Security", "Security policy, supported versions and vulnerability reporting"),
     "contributing": ("CONTRIBUTING.md", "Contributing", "How to contribute tests, specs, fixes and integration improvements"),
+    "adding-a-spec": ("docs/ADDING_A_SPEC.md", "Adding a CLI specification", "Step-by-step contributor path for adding an evidence-backed CLI spec"),
     "changelog": ("CHANGELOG.md", "Changelog", "CmdProof release history"),
     "roadmap": ("ROADMAP.md", "Roadmap", "Planned work and out-of-scope areas"),
     "support": ("SUPPORT.md", "Support", "Where to get help and report issues"),

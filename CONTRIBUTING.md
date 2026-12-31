@@ -53,6 +53,10 @@ Requires Python ≥ 3.11. Runtime dependencies are `pydantic` and `packaging`.
 
 ## Changing command specifications
 
+> Adding a new CLI end-to-end? Start with the step-by-step contributor guide:
+> [docs/ADDING_A_SPEC.md](docs/ADDING_A_SPEC.md). For a request first, use the
+> "New CLI specification request" issue template.
+
 Built-in specs are generated from captured help output, not hand-written from
 memory:
 
