@@ -68,11 +68,18 @@ jobs:
       - name: Verify wheel in a clean virtual environment
         shell: bash
         run: |
+          set -euo pipefail
           python -m venv /tmp/cmdproof-wheel-venv
           if [ -x /tmp/cmdproof-wheel-venv/bin/python ]; then PY=/tmp/cmdproof-wheel-venv/bin/python; else PY=/tmp/cmdproof-wheel-venv/Scripts/python.exe; fi
           "$PY" -m pip install --quiet dist/*.whl
           "$PY" -m cmdproof.cli version
-          "$PY" -m cmdproof.cli check "pytest --verbsoe" > /dev/null; test $? -eq 1
+          # Invalid commands return 1: capture under `set +e` before asserting.
+          set +e
+          "$PY" -m cmdproof.cli check "pytest --verbsoe" > /dev/null
+          invalid_code=$?
+          set -e
+          echo "invalid command exit code: $invalid_code"
+          test "$invalid_code" -eq 1
           "$PY" -m cmdproof.cli check "pytest --verbose" > /dev/null
 
       - name: Upload build artifacts
