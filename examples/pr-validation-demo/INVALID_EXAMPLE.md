@@ -5,6 +5,6 @@ This file intentionally contains one invalid CLI command so that the
 inline annotations, job summary and the opt-in pull request comment.
 
 ```bash
-pytest --verbsoe
+pytest --verbose
 pytest --verbose
 ```
