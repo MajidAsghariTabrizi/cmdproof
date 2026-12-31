@@ -10,6 +10,7 @@
 [![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MajidAsghariTabrizi/cmdproof)](https://github.com/MajidAsghariTabrizi/cmdproof/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Glama MCP listing](https://img.shields.io/badge/Glama-MCP%20listing-5b5bd6)](https://glama.ai/mcp/servers/MajidAsghariTabrizi/cmdproof)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](pyproject.toml)
 
 CmdProof validates a proposed CLI command — flags, subcommands, option values and
