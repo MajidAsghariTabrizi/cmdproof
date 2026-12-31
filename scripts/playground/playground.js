@@ -253,7 +253,7 @@
 
     var section = el("section", "pg-correction");
     section.setAttribute("aria-label", "Correction plan");
-    section.appendChild(el("h3", "pg-correction-title", "Correction plan"));
+    section.appendChild(el("h2", "pg-correction-title", "Correction plan"));
 
     if (!correction.changed) {
       section.appendChild(el("p", "pg-status-note",

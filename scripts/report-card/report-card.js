@@ -1644,6 +1644,9 @@
     var maxRows = 25;
     var rows = analysis.byCli.slice(0, maxRows);
     var wrap = el("div", "rc-table-wrap");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Counts per CLI family table");
     var table = el("table", "rc-table");
     var caption = el("caption", "rc-sr", "Counts per CLI family");
     table.appendChild(caption);
@@ -1913,6 +1916,9 @@
     }
     var maxRows = 100;
     var wrap = el("div", "rc-table-wrap");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Per-file counts table");
     var table = el("table", "rc-table");
     table.appendChild(el("caption", "rc-sr", "Per-file counts"));
     var thead = el("thead");
@@ -2192,6 +2198,9 @@
     actionCard.appendChild(el("h5", null, "Report-only GitHub Action"));
     actionCard.appendChild(el("p", null, "A pull-request workflow using the default safe onboarding policy (warn, report-only) and changed-only scanning. Uses the same CmdProof version as this page."));
     var actionPre = el("pre", "rc-snippet");
+    actionPre.setAttribute("tabindex", "0");
+    actionPre.setAttribute("role", "region");
+    actionPre.setAttribute("aria-label", "Report-only GitHub Action workflow YAML");
     var actionCode = el("code");
     actionPre.appendChild(actionCode);
     var actionControls = el("div", "rc-snippet-controls");
@@ -2237,6 +2246,9 @@
     repoCard.appendChild(repoNote);
     var repoComment = checkboxControl("rc-repo-comment", "Include opt-in PR comment (adds pull-requests: write and comment: true)");
     var repoPre = el("pre", "rc-snippet");
+    repoPre.setAttribute("tabindex", "0");
+    repoPre.setAttribute("role", "region");
+    repoPre.setAttribute("aria-label", "Repository workflow YAML");
     var repoCode = el("code");
     repoPre.appendChild(repoCode);
     var repoButtons = el("div", "rc-btn-row");

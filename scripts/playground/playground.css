@@ -8,7 +8,7 @@
 .pg-input-row input::placeholder{color:#8b949e}
 .pg-input-row input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .pg-btn-primary{flex:0 0 auto;min-height:46px;padding:11px 22px;border-radius:8px;border:1px solid #1f6feb;background:#1f6feb;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-.pg-btn-primary:hover{background:#388bfd;border-color:#388bfd}
+.pg-btn-primary:hover{background:#1a5fd6;border-color:#1a5fd6}
 .pg-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pg-btn-primary:disabled{opacity:.7;cursor:progress}
 .pg-hint{margin:.55em 0 0;color:var(--muted);font-size:13.5px}

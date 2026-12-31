@@ -342,6 +342,7 @@ SITE_CSS = """
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+main p a:not([class]),main li a:not([class]),main dd a:not([class]),main blockquote a:not([class]),main table a:not([class]){text-decoration:underline;text-underline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#000;padding:8px 12px;z-index:100}.skip:focus{left:8px}
 header.top{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--border);background:rgba(13,17,23,.95);position:sticky;top:0;z-index:50;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text)}
