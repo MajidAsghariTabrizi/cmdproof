@@ -4,7 +4,9 @@ import json
 
 import pytest
 
-from cmdproof.models import CommandSpec, OptionSpec, PositionalSpec, SpecSource, SubcommandSpec
+from cmdproof import validate_command
+from cmdproof.evidence import CATALOG
+from cmdproof.models import CommandSpec, FindingCode, OptionSpec, PositionalSpec, SpecSource, Status, SubcommandSpec
 from cmdproof.registry import (
     SpecStore,
     cache_info,
@@ -15,6 +17,24 @@ from cmdproof.registry import (
     write_cached_spec,
     write_cached_version,
 )
+
+
+@pytest.mark.parametrize("code", list(CATALOG), ids=lambda code: code.value)
+def test_catalog_examples(code: FindingCode, store: SpecStore) -> None:
+    entry = CATALOG[code]
+    if entry.example_invalid is None:
+        # Unknown executables emit UNVERIFIED_COMMAND. VERSION_MISMATCH needs a target version.
+        assert code in {FindingCode.UNKNOWN_COMMAND, FindingCode.VERSION_MISMATCH}
+    else:
+        result = validate_command(entry.example_invalid, store=store)
+        assert code in [finding.code for finding in result.findings]
+
+    if entry.example_valid is None:
+        assert code == FindingCode.VERSION_MISMATCH
+    else:
+        result = validate_command(entry.example_valid, store=store)
+        assert result.status == Status.VALID
+        assert result.findings == []
 
 
 def test_extract_version_variants() -> None:
