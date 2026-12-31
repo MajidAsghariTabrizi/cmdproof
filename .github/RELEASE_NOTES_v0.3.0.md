@@ -6,16 +6,19 @@ Reliability, adoption-safe defaults and distribution.
 
 - **Fewer false alerts.** Mission 04 replayed the 118 historical false alerts
   from the 30-repository study and resolved 113/118 (95.8%) with generalized
-  engine, scanner, parser and specification fixes; all 4 previously confirmed
-  documentation errors remain detected, and the 5th (previously `UNVERIFIED`)
-  `docker image --platform=... --force alpine` error is now detected as
-  `INVALID`.
+  engine, scanner, parser and specification fixes (104/118, 88.1%, in default
+  strict mode without repository plugin context). All 5 known genuine defects
+  are detected: the 4 previously confirmed documentation errors remain
+  `INVALID`, and the 5th (previously `UNVERIFIED`)
+  `docker image --platform=... --force alpine` error is now `INVALID`.
 - **Independent holdout.** On the pinned 36-repository holdout, the v0.2.0
   baseline produced 22 `INVALID` findings (0 confirmed defects, reviewed
   manually); after the fixes the same scan produces 0 `INVALID` findings while
   supported-tool occurrence coverage is preserved (docker 519→518, gh 32→31,
   git 289→286, kubectl 92→91, npm 1033→1033, pnpm 712→712, pytest 18→18,
-  python 788→782, uv 585→585).
+  python 788→782, uv 585→585). With zero `INVALID` findings, blocking precision
+  is not measurable from this holdout (0/0) and no precision improvement is
+  claimed; enforcement therefore remains opt-in (`warn` default).
 - **Curated benchmark preserved:** 247/247 cases still pass unchanged.
 - **Adoption-safe default:** the GitHub Action's default `policy` is now
   `warn` (report-only onboarding). Set `policy: block-invalid` explicitly to
