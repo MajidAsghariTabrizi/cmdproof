@@ -12,6 +12,21 @@ output schema as versioned separately (`schema_version: "1"`).
 - `cmdproof scan --format markdown` emits the existing bounded, escaped scan
   summary to stdout for any CI platform, without requiring GitHub settings or
   changing policy exit codes.
+- **Browser playground** at the documentation site (`/playground/`): runs the
+  real CmdProof `validate_command` engine via Pyodide in a Web Worker, with no
+  install, no command retention and no execution. Includes presets, suggested
+  corrections and conversion links.
+- **Gemini CLI extension**: `gemini-extension.json` at the repository root plus
+  `GEMINI.md` validation instructions, so the repository can be installed with
+  `gemini extensions install https://github.com/MajidAsghariTabrizi/cmdproof`.
+  Not live-tested inside the Gemini CLI binary in this environment; the MCP
+  command it launches was verified locally over stdio.
+- **Documentation**: Docker CLI documentation case study
+  (`docs/articles/05-two-broken-docker-cli-examples.md`), command guides for
+  Docker, kubectl, Git and pytest, and an articles index page.
+- Regression pins for the Docker `plugin set` subcommand mistake and the
+  `docker image --platform=...` open-policy behavior (the latter stays
+  `UNVERIFIED` by design).
 
 ## [0.2.0] - 2026-12-31
 

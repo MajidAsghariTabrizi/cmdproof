@@ -31,12 +31,27 @@ REPO_URL = "https://github.com/MajidAsghariTabrizi/cmdproof"
 GITHUB_BLOB = f"{REPO_URL}/blob/main/"
 GITHUB_TREE = f"{REPO_URL}/tree/main/"
 
+# Interactive playground (/playground/): real CmdProof Python engine via Pyodide.
+PLAYGROUND_SLUG = "playground"
+PLAYGROUND_SRC_DIR = ROOT / "scripts" / "playground"
+PLAYGROUND_STATIC_FILES = ("playground.css", "playground.js", "worker.js")
+PLAYGROUND_PYODIDE_VERSION = "314.0.8"
+PLAYGROUND_PYODIDE_BASE = f"https://cdn.jsdelivr.net/pyodide/v{PLAYGROUND_PYODIDE_VERSION}/full/"
+PLAYGROUND_TOC = (
+    '<details class="toc"><summary>On this page</summary><ul>'
+    '<li><a href="#try-it">Try it</a></li>'
+    '<li><a href="#install">Take CmdProof with you</a></li>'
+    '<li><a href="#how-it-works">How it works, privacy and limits</a></li>'
+    "</ul></details>"
+)
+
 NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
     (
         "Getting started",
         [
             ("index", "Home", "CmdProof — a type checker for terminal commands"),
             ("quickstart", "Quick start", "Install CmdProof and validate your first command"),
+            ("playground", "Playground", "Try CmdProof in your browser — no install, commands stay local"),
             ("examples", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
             ("faq", "FAQ", "Frequently asked questions about CmdProof"),
         ],
@@ -62,6 +77,15 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
         ],
     ),
     (
+        "Command guides",
+        [
+            ("validate-docker-commands", "Validate Docker commands", "Check Docker and Docker Compose commands statically without running them"),
+            ("validate-kubectl-commands", "Validate kubectl commands", "Catch misspelled kubectl flags and subcommands before they reach the cluster"),
+            ("validate-git-commands", "Validate Git commands", "Catch misspelled git subcommands and options without executing them"),
+            ("validate-pytest-commands", "Validate pytest commands", "Check pytest invocations before starting your test suite"),
+        ],
+    ),
+    (
         "Reference",
         [
             ("cli-reference", "CLI reference", "Every CmdProof command, option and exit code"),
@@ -78,10 +102,12 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
     (
         "Articles",
         [
+            ("articles", "All articles", "Every CmdProof technical article in one place"),
             ("articles/01-why-agents-hallucinate-cli-commands", "Why agents hallucinate CLI commands", "The command-contract failure mode and how static validation catches it before execution"),
             ("articles/02-validate-commands-in-docs-and-ci", "Validate commands in docs and CI", "A GitHub Actions walkthrough for validating CLI commands in documentation and scripts"),
             ("articles/03-what-247-curated-cases-tell-us", "What 247 validation cases tell us", "Benchmark methodology, synthetic mutation study and honest limits"),
             ("articles/04-static-command-validation-with-mcp", "Static command validation with MCP", "Serving CmdProof validation tools to AI coding agents over MCP"),
+            ("articles/05-two-broken-docker-cli-examples", "Two broken Docker CLI examples", "What CmdProof caught in Docker's documentation — and which finding needed human review"),
         ],
     ),
     (
@@ -99,6 +125,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
 PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "index": ("site-src/index.md", None, None),
     "quickstart": ("QUICKSTART.md", "Quick start", "Install CmdProof and validate your first command"),
+    "playground": ("scripts/playground/content.html", "Playground", "Try CmdProof in your browser — no install, commands stay local"),
     "examples": ("site-src/examples.md", "Examples", "Real CmdProof CLI, scan, MCP and GitHub Actions examples"),
     "faq": ("docs/FAQ.md", "FAQ", "Frequently asked questions about CmdProof"),
     "github-actions": ("docs/GITHUB_ACTIONS.md", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in PR comments"),
@@ -116,6 +143,10 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "integrations/cursor": ("docs/integrations/cursor.md", "Cursor integration", "Cursor MCP configuration and project rules"),
     "integrations/gemini-cli": ("docs/integrations/gemini-cli.md", "Gemini CLI integration", "Gemini CLI MCP configuration and GEMINI.md instructions"),
     "integrations/vscode": ("docs/integrations/vscode.md", "VS Code / Copilot integration", "VS Code MCP configuration and Copilot instructions"),
+    "validate-docker-commands": ("docs/guides/validate-docker-commands.md", "Validate Docker commands without running them", "Check Docker and Docker Compose commands statically without running them"),
+    "validate-kubectl-commands": ("docs/guides/validate-kubectl-commands.md", "Validate kubectl commands before they reach the cluster", "Catch misspelled kubectl flags and subcommands before they reach the cluster"),
+    "validate-git-commands": ("docs/guides/validate-git-commands.md", "Validate git commands without running them", "Catch misspelled git subcommands and options without executing them"),
+    "validate-pytest-commands": ("docs/guides/validate-pytest-commands.md", "Validate pytest commands without running your test suite", "Check pytest invocations before starting your test suite"),
     "cli-reference": ("site-src/cli-reference.md", "CLI reference", "Every CmdProof command, option and exit code"),
     "configuration": ("site-src/configuration.md", "Configuration", "Policies, severity thresholds, exclusions, changed-line filtering and GitHub reporting"),
     "supported-commands": ("docs/COMMAND_SPECIFICATIONS.md", "Supported commands", "The nine built-in version-aware CLI specifications and provenance rules"),
@@ -129,10 +160,12 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "changelog": ("CHANGELOG.md", "Changelog", "CmdProof release history"),
     "roadmap": ("ROADMAP.md", "Roadmap", "Planned work and out-of-scope areas"),
     "support": ("SUPPORT.md", "Support", "Where to get help and report issues"),
+    "articles": ("docs/articles/README.md", "Articles", "CmdProof technical articles on CLI command reliability"),
     "articles/01-why-agents-hallucinate-cli-commands": ("docs/articles/01-why-agents-hallucinate-cli-commands.md", "Why AI agents hallucinate CLI commands", "The command-contract failure mode and how static validation catches it before execution"),
     "articles/02-validate-commands-in-docs-and-ci": ("docs/articles/02-validate-commands-in-docs-and-ci.md", "Validate CLI commands in docs and CI", "A GitHub Actions walkthrough for validating CLI commands in documentation and scripts"),
     "articles/03-what-247-curated-cases-tell-us": ("docs/articles/03-what-247-curated-cases-tell-us.md", "What 247 curated validation cases actually tell us", "Benchmark methodology, synthetic mutation study and honest limits"),
     "articles/04-static-command-validation-with-mcp": ("docs/articles/04-static-command-validation-with-mcp.md", "Static command validation with MCP", "Serving CmdProof validation tools to AI coding agents over MCP"),
+    "articles/05-two-broken-docker-cli-examples": ("docs/articles/05-two-broken-docker-cli-examples.md", "Two broken Docker CLI examples — and which one CmdProof actually caught", "What CmdProof caught in Docker's documentation — and which finding needed human review"),
 }
 
 NAV_TITLES = {slug: title for _, items in NAV for slug, title, _ in items}
@@ -372,6 +405,7 @@ PAGE_TEMPLATE = """<!doctype html>
 <meta name="twitter:image" content="{site_base}assets/social-preview.png">
 <link rel="icon" href="{root}/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}/assets/site.css">
+{extra_head}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -426,7 +460,103 @@ def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def build(out_dir: Path) -> int:
+def read_package_version() -> str:
+    text = (ROOT / "src" / "cmdproof" / "_version.py").read_text(encoding="utf-8")
+    match = re.search(r'__version__\s*=\s*["\']([^"\']+)["\']', text)
+    if not match:
+        raise RuntimeError("Could not read __version__ from src/cmdproof/_version.py")
+    return match.group(1)
+
+
+def playground_wheel_name() -> str:
+    return f"cmdproof-{read_package_version()}-py3-none-any.whl"
+
+
+def docker_case_study_link() -> tuple[str, str]:
+    """Point the playground CTA at a Docker/case-study article when one exists, else the articles index."""
+    for slug, (_src, title, desc) in PAGE_SOURCES.items():
+        if not slug.startswith("articles/"):
+            continue
+        hay = f"{slug} {title or ''} {desc or ''}".lower()
+        if "docker" in hay or "case study" in hay or "case-study" in hay:
+            label = "Read the Docker case study" if "docker" in hay else "Read the case study"
+            return rel_link(PLAYGROUND_SLUG, slug), label
+    if "articles" in PAGE_SOURCES:
+        return rel_link(PLAYGROUND_SLUG, "articles"), "Browse the CmdProof technical articles"
+    return rel_link(PLAYGROUND_SLUG, "examples"), "Browse CmdProof examples"
+
+
+def render_playground_html(template: str, wheel_ok: bool) -> str:
+    root = asset_prefix(PLAYGROUND_SLUG).rstrip("/") or "."
+    case_url, case_label = docker_case_study_link()
+    replacements = {
+        "{{ROOT}}": root,
+        "{{VERSION}}": read_package_version(),
+        "{{PYODIDE_VERSION}}": PLAYGROUND_PYODIDE_VERSION,
+        "{{PYODIDE_BASE}}": PLAYGROUND_PYODIDE_BASE,
+        "{{WHEEL_URL}}": f"{root}/assets/playground/{playground_wheel_name()}",
+        "{{WHEEL_AVAILABLE}}": "true" if wheel_ok else "false",
+        "{{DOCKER_CASE_STUDY_URL}}": case_url,
+        "{{DOCKER_CASE_STUDY_LABEL}}": html.escape(case_label),
+    }
+    rendered = template
+    for key, value in replacements.items():
+        rendered = rendered.replace(key, value)
+    if "{{" in rendered:
+        raise RuntimeError("Unreplaced placeholder in playground content")
+    return rendered
+
+
+def inject_home_playground_cta(body: str) -> str:
+    marker = '<p class="hero-actions">'
+    if marker not in body:
+        print("warning: home hero-actions block not found; playground CTA not injected", file=sys.stderr)
+        return body
+    href = rel_link("index", PLAYGROUND_SLUG)
+    cta = f'{marker}\n<a class="btn primary" href="{href}">Try the live playground — no install</a>'
+    body = body.replace(marker, cta, 1)
+    # Keep a single primary action in the hero: the previous lead button becomes secondary.
+    body = body.replace('<a class="btn primary" href="github-actions/">', '<a class="btn" href="github-actions/">', 1)
+    return body
+
+
+def bundle_playground_assets(asset_dir: Path, wheel: Path | None, require_wheel: bool) -> tuple[bool, bool]:
+    """Copy playground CSS/JS/worker and (when available) the cmdproof wheel. Returns (assets_ok, wheel_ok)."""
+    for name in PLAYGROUND_STATIC_FILES:
+        src = PLAYGROUND_SRC_DIR / name
+        if not src.is_file():
+            print(f"Missing playground asset: {src}", file=sys.stderr)
+            return False, False
+        shutil.copy2(src, asset_dir / name)
+    wheel_name = playground_wheel_name()
+    wheel_source = wheel
+    if wheel_source is None:
+        for candidate in (ROOT / "dist" / wheel_name, PLAYGROUND_SRC_DIR / wheel_name):
+            if candidate.is_file():
+                wheel_source = candidate
+                break
+    wheel_ok = False
+    if wheel_source is not None:
+        wheel_source = Path(wheel_source)
+        if not wheel_source.is_file():
+            print(f"Playground wheel not found: {wheel_source}", file=sys.stderr)
+        elif wheel_source.name != wheel_name:
+            print(f"Playground wheel filename {wheel_source.name!r} does not match expected {wheel_name!r}", file=sys.stderr)
+        else:
+            shutil.copy2(wheel_source, asset_dir / wheel_name)
+            wheel_ok = True
+    if not wheel_ok:
+        print(
+            f"warning: playground wheel not bundled ({wheel_name}); /{PLAYGROUND_SLUG}/ will show an engine-unavailable notice. "
+            "Pass --playground-wheel PATH or place the wheel in dist/.",
+            file=sys.stderr,
+        )
+    if require_wheel and not wheel_ok:
+        print("error: --require-playground-wheel was set but no valid wheel was bundled", file=sys.stderr)
+    return True, wheel_ok
+
+
+def build(out_dir: Path, playground_wheel: Path | None = None, require_playground_wheel: bool = False) -> int:
     try:
         import markdown
         from markdown.extensions.toc import slugify
@@ -443,6 +573,17 @@ def build(out_dir: Path) -> int:
     (out_dir / "assets" / "site.css").write_text(SITE_CSS, encoding="utf-8")
     (out_dir / "assets" / "site.js").write_text(SITE_JS, encoding="utf-8")
     assets_ok.update({"assets/site.css", "assets/site.js"})
+    playground_asset_dir = out_dir / "assets" / "playground"
+    playground_asset_dir.mkdir(parents=True, exist_ok=True)
+    pg_assets_ok, pg_wheel_ok = bundle_playground_assets(
+        playground_asset_dir, playground_wheel, require_playground_wheel
+    )
+    if not pg_assets_ok or (require_playground_wheel and not pg_wheel_ok):
+        return 1
+    for name in PLAYGROUND_STATIC_FILES:
+        assets_ok.add(f"assets/playground/{name}")
+    if pg_wheel_ok:
+        assets_ok.add(f"assets/playground/{playground_wheel_name()}")
 
     today = dt.date.today().isoformat()
     search_index: list[dict] = []
@@ -453,20 +594,32 @@ def build(out_dir: Path) -> int:
         if not src.is_file():
             missing_sources.append(src_rel)
             continue
-        md = markdown.Markdown(
-            extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
-            extension_configs={"toc": {"permalink": False}},
-        )
-        body = md.convert(src.read_text(encoding="utf-8"))
-        toc = md.toc or ""
-        body = rewrite_html_links(body, src_rel, slug)
-        toc = rewrite_html_links(toc, src_rel, slug)
-        if toc:
-            toc = '<details class="toc"><summary>On this page</summary>' + toc + "</details>"
+        if slug == PLAYGROUND_SLUG:
+            body = render_playground_html(src.read_text(encoding="utf-8"), wheel_ok=pg_wheel_ok)
+            toc = PLAYGROUND_TOC
+        else:
+            md = markdown.Markdown(
+                extensions=["fenced_code", "tables", "toc", "attr_list", "sane_lists"],
+                extension_configs={"toc": {"permalink": False}},
+            )
+            body = md.convert(src.read_text(encoding="utf-8"))
+            toc = md.toc or ""
+            body = rewrite_html_links(body, src_rel, slug)
+            toc = rewrite_html_links(toc, src_rel, slug)
+            if toc:
+                toc = '<details class="toc"><summary>On this page</summary>' + toc + "</details>"
         title = title_override or NAV_TITLES.get(slug) or slug
         description = desc_override or f"CmdProof documentation: {title}"
         canonical = SITE_BASE + ("" if slug == "index" else slug + "/")
         root_prefix = asset_prefix(slug).rstrip("/") or "."
+        if slug == "index":
+            body = inject_home_playground_cta(body)
+        extra_head = ""
+        if slug == PLAYGROUND_SLUG:
+            extra_head = (
+                f'<link rel="stylesheet" href="{root_prefix}/assets/playground/playground.css">\n'
+                f'<script defer src="{root_prefix}/assets/playground/playground.js"></script>'
+            )
         nav = build_nav(slug)
         page_html = PAGE_TEMPLATE.format(
             root=root_prefix,
@@ -478,6 +631,7 @@ def build(out_dir: Path) -> int:
             nav=nav,
             toc=toc,
             body=body,
+            extra_head=extra_head,
         )
         target = out_dir / (page_dir(slug) if slug != "index" else "") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -514,6 +668,7 @@ def build(out_dir: Path) -> int:
         .replace("{canonical}", SITE_BASE + "404.html")
         .replace("{site_base}", SITE_BASE)
         .replace("{nav}", build_nav("index"))
+        .replace("{extra_head}", "")
     )
     (out_dir / "404.html").write_text(not_found, encoding="utf-8")
 
@@ -536,7 +691,10 @@ def build(out_dir: Path) -> int:
                 ok = candidate.exists()
             if not ok:
                 broken.append((pf.relative_to(out_dir).as_posix(), href))
-    print(f"built {len(page_files)} pages into {out_dir} ({len(search_index)} search entries, {len(ASSET_MAP)} assets)")
+    print(
+        f"built {len(page_files)} pages into {out_dir} ({len(search_index)} search entries, {len(assets_ok)} assets, "
+        f"playground wheel: {'bundled' if pg_wheel_ok else 'MISSING'})"
+    )
     if broken:
         for page, href in broken:
             print(f"BROKEN LINK {page} -> {href}", file=sys.stderr)
@@ -548,8 +706,22 @@ def build(out_dir: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=str(ROOT / "site"))
+    parser.add_argument(
+        "--playground-wheel",
+        default=None,
+        help="Path to cmdproof-<version>-py3-none-any.whl to bundle for the browser playground",
+    )
+    parser.add_argument(
+        "--require-playground-wheel",
+        action="store_true",
+        help="Fail the build if the playground wheel is not bundled (used by the docs workflow)",
+    )
     args = parser.parse_args()
-    return build(Path(args.out))
+    return build(
+        Path(args.out),
+        playground_wheel=Path(args.playground_wheel) if args.playground_wheel else None,
+        require_playground_wheel=args.require_playground_wheel,
+    )
 
 
 if __name__ == "__main__":

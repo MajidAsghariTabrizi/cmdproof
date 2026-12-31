@@ -17,6 +17,9 @@ on:
       - "research/report.md"
       - "research/methodology.md"
       - "scripts/build_site.py"
+      - "scripts/playground/**"
+      - "src/cmdproof/_version.py"
+      - "pyproject.toml"
       - "scripts/render_docs_assets.py"
       - "assets/**"
       - ".github/workflows/docs.yml"
@@ -44,8 +47,19 @@ jobs:
       - name: Install site builder dependency
         run: python -m pip install --quiet "markdown>=3.6,<4"
 
+      - name: Fetch CmdProof wheel for the browser playground
+        run: |
+          mkdir -p dist
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          curl -fsSL --retry 3 -o "dist/cmdproof-${VERSION}-py3-none-any.whl" \
+            "https://github.com/MajidAsghariTabrizi/cmdproof/releases/download/v${VERSION}/cmdproof-${VERSION}-py3-none-any.whl"
+
       - name: Build documentation website
-        run: python scripts/build_site.py --out site
+        run: |
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          python scripts/build_site.py --out site \
+            --playground-wheel "dist/cmdproof-${VERSION}-py3-none-any.whl" \
+            --require-playground-wheel
 
       - uses: actions/configure-pages@v6
 

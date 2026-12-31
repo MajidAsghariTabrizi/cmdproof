@@ -1,0 +1,108 @@
+<h1 id="pg-title">CmdProof Playground</h1>
+<p class="pg-lead">Type a simple CLI command and see what CmdProof says — <strong>VALID</strong>, <strong>INVALID</strong>, <strong>UNVERIFIED</strong> or <strong>UNSUPPORTED</strong> — with findings, suggested corrections and the specification version. The real CmdProof {{VERSION}} engine runs locally in your browser: the command is never executed and never sent to a server.</p>
+
+<p class="pg-privacy" role="note"><strong>Private by design:</strong> commands stay in your browser; nothing is sent to a server. No accounts, cookies, local storage or analytics.</p>
+
+<section id="try-it" class="pg-app" aria-label="CmdProof browser playground"
+  data-wheel-url="{{WHEEL_URL}}"
+  data-wheel-available="{{WHEEL_AVAILABLE}}"
+  data-worker-url="{{ROOT}}/assets/playground/worker.js"
+  data-pyodide-base="{{PYODIDE_BASE}}"
+  data-pyodide-version="{{PYODIDE_VERSION}}"
+  data-wheel-version="{{VERSION}}">
+
+  <form id="pg-form" class="pg-form">
+    <label for="pg-command">Command to validate</label>
+    <div class="pg-input-row">
+      <input id="pg-command" name="command" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="pytest --verbsoe" aria-describedby="pg-hint">
+      <button id="pg-validate" type="submit" class="pg-btn-primary">Validate</button>
+    </div>
+    <p id="pg-hint" class="pg-hint">Simple POSIX commands only. Pipelines (<code>|</code>), <code>&amp;&amp;</code>, <code>||</code>, redirections and command substitution are <strong>UNSUPPORTED</strong> — validate one simple command at a time.</p>
+  </form>
+
+  <fieldset class="pg-presets">
+    <legend>Try a preset</legend>
+    <div class="pg-chips">
+      <button type="button" class="pg-chip" data-preset="pytest --verbsoe">pytest --verbsoe</button>
+      <button type="button" class="pg-chip" data-preset="git comit -m &quot;fix&quot;">git comit -m "fix"</button>
+      <button type="button" class="pg-chip" data-preset="kubectl get pods --namespce prod">kubectl get pods --namespce prod</button>
+      <button type="button" class="pg-chip" data-preset="docker compose up --invalid-flag">docker compose up --invalid-flag</button>
+      <button type="button" class="pg-chip" data-preset="pytest --verbose">pytest --verbose</button>
+      <button type="button" class="pg-chip" data-preset="kubectl get pods --namespace prod">kubectl get pods --namespace prod</button>
+      <button type="button" class="pg-chip" data-preset="mytool --fast">mytool --fast</button>
+      <button type="button" class="pg-chip" data-preset="pytest --verbose &amp;&amp; echo done">pytest --verbose &amp;&amp; echo done</button>
+    </div>
+  </fieldset>
+
+  <div id="pg-result" class="pg-result" role="region" aria-label="Validation result" aria-live="polite" aria-atomic="true" aria-busy="false">
+    <p class="pg-placeholder">Choose a preset or type a command, then press <strong>Validate</strong>. Your command stays in this browser tab.</p>
+  </div>
+  <noscript><p class="pg-hint"><strong>JavaScript is required</strong> to run the CmdProof engine in your browser. You can still install CmdProof from the links below.</p></noscript>
+</section>
+
+<section id="install" aria-labelledby="pg-install-title">
+  <h2 id="pg-install-title">Take CmdProof with you</h2>
+  <p>One command typo is cheap to catch in a playground and expensive in production. Use the same validation locally, in pull requests and inside your AI coding agent.</p>
+
+  <div class="pg-actions-grid">
+    <article class="pg-action">
+      <h3>Install CmdProof</h3>
+      <p>Requires Python 3.11+. CmdProof is <strong>not yet on PyPI</strong> (release pending) — install from GitHub or a release artifact.</p>
+      <pre><code>uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdproof"</code></pre>
+      <p class="pg-links"><a href="https://github.com/MajidAsghariTabrizi/cmdproof">GitHub repository</a> <a href="https://github.com/MajidAsghariTabrizi/cmdproof/releases">Releases</a> <a href="{{ROOT}}/quickstart/">Quick start</a></p>
+    </article>
+
+    <article class="pg-action">
+      <h3>Add the GitHub Action</h3>
+      <p>Scan pull requests for invalid CLI commands and turn findings into inline annotations and a job summary.</p>
+      <pre><code>name: CmdProof
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MajidAsghariTabrizi/cmdproof@v0.2.0
+        with:
+          paths: .
+          policy: block-invalid
+          changed-only: true</code></pre>
+      <p class="pg-links"><a href="{{ROOT}}/github-actions/">GitHub Actions guide</a> <a href="https://github.com/marketplace/actions/cmdproof">Marketplace</a></p>
+    </article>
+
+    <article class="pg-action">
+      <h3>Configure MCP</h3>
+      <p>Give Claude Code, Cursor, Gemini CLI, Cline, OpenCode and other MCP hosts local <code>validate_command</code> tools. Install first, then add this to your MCP host configuration:</p>
+      <pre><code>{
+  "mcpServers": {
+    "cmdproof": {
+      "command": "cmdproof",
+      "args": ["mcp", "serve", "--transport", "stdio"]
+    }
+  }
+}</code></pre>
+      <p class="pg-links"><a href="{{ROOT}}/mcp/">MCP server docs</a> <a href="{{ROOT}}/integrations/">Agent integrations</a></p>
+    </article>
+
+    <article class="pg-action">
+      <h3>Keep reading</h3>
+      <p><a href="{{DOCKER_CASE_STUDY_URL}}">{{DOCKER_CASE_STUDY_LABEL}}</a></p>
+      <p>See how each status behaves on real inputs in the <a href="{{ROOT}}/examples/">examples</a>, or check what CmdProof deliberately does not do in <a href="{{ROOT}}/limitations/">limitations</a>.</p>
+      <p class="pg-links"><a href="https://github.com/MajidAsghariTabrizi/cmdproof">Star on GitHub</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="how-it-works" aria-labelledby="pg-how-title">
+  <h2 id="pg-how-title">How it works, privacy and limits</h2>
+  <ul>
+    <li><strong>Real engine, not a reimplementation.</strong> On first validation this page downloads the pinned Pyodide {{PYODIDE_VERSION}} runtime (CPython compiled to WebAssembly) from jsDelivr and the <code>pydantic</code> and <code>packaging</code> packages from Pyodide's package index, then installs the same <code>cmdproof-{{VERSION}}-py3-none-any.whl</code> published on GitHub Releases (served from this site) in a Web Worker and calls <code>cmdproof.validate_command()</code>. The JSON under “Raw result” is its <code>model_dump()</code> — nothing in the result card is hand-written.</li>
+    <li><strong>Lazy-loaded.</strong> Nothing is downloaded from the CDN until you press <strong>Validate</strong>. First load is about 10 MB (Pyodide runtime, Python packages and the wheel) and can take 20–60 seconds on a slow connection; afterwards validation is fast and the browser caches the runtime.</li>
+    <li><strong>Your command stays local.</strong> The command text is never placed in a URL, cookie, <code>localStorage</code>, <code>sessionStorage</code> or network request, and this page has no analytics. The only outbound requests are for the static Pyodide runtime and Python packages from jsDelivr (<code>cdn.jsdelivr.net</code>); the CmdProof wheel is loaded same-origin from this site. You can verify all of this in your browser's Network tab.</li>
+    <li><strong>It never executes what you type.</strong> The browser engine only calls the static validator; it never spawns a shell, runs a subprocess or contacts any CLI. <code>original_command_executed</code> is always <code>false</code>.</li>
+    <li><strong>Limitations.</strong> Simple POSIX commands only: pipelines, <code>&amp;&amp;</code>/<code>||</code> lists, redirections, substitutions and expansions return <code>UNSUPPORTED</code>. The built-in specs cover nine CLIs (<code>git</code>, <code>docker</code> + <code>compose</code>, <code>kubectl</code>, <code>gh</code>, <code>npm</code>, <code>pnpm</code>, <code>pytest</code>, <code>uv</code>, <code>python</code>) — anything else returns <code>UNVERIFIED</code>. <code>VALID</code> means the command matches the verified specification; it is <strong>not</strong> execution approval and CmdProof is not a sandbox. Target-version overrides are not exposed in this playground. See <a href="{{ROOT}}/supported-commands/">Supported commands</a> and <a href="{{ROOT}}/limitations/">Limitations</a>.</li>
+  </ul>
+</section>
