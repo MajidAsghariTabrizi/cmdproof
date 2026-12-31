@@ -36,6 +36,6 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" dist/* \
             --title "CmdProof ${GITHUB_REF_NAME}" \
-            --generate-notes \
+            --notes-file .github/RELEASE_NOTES_v0.1.0.md \
             --verify-tag
         # Package registry publication (PyPI/npm) is intentionally not automated.

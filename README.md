@@ -1,5 +1,9 @@
 # CmdProof
 
+[![CI](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml/badge.svg)](https://github.com/MajidAsghariTabrizi/cmdproof/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
 ### A type checker for terminal commands.
 
 Validate CLI commands before your agents execute them.
