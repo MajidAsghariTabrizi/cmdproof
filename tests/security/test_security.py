@@ -96,6 +96,29 @@ def test_shell_nesting_is_not_executed(store, tmp_path, monkeypatch) -> None:
     assert not sentinel.exists()
 
 
+def test_scan_markdown_keeps_untrusted_command_inside_a_fence(tmp_path, store, monkeypatch, capsys) -> None:
+    from cmdproof import cli
+
+    (tmp_path / "README.md").write_text("# Demo\n\n```bash\npytest --verbsoe\n```\n", encoding="utf-8")
+    scan = scan_paths([tmp_path], root=tmp_path, policy="warn", store=store)
+    occurrence = next(o for o in scan.occurrences if o.status == Status.INVALID)
+    hostile = "pytest --verbsoe\n```\n## Injected heading\n<em>untrusted text</em>\n````"
+    tampered = scan.model_copy(update={"occurrences": [occurrence.model_copy(update={"command": hostile})]})
+    monkeypatch.setattr(cli, "scan_paths", lambda *args, **kwargs: tampered)
+    assert cli.main(["scan", "--format", "markdown", "--policy", "warn", str(tmp_path)]) == 0
+    output = capsys.readouterr().out
+    # The enclosing fence must be longer than every backtick run in the command.
+    assert "`````bash\n" + hostile + "\n`````" in output
+    outside = output.split("`````bash\n", 1)[0] + output.rsplit("\n`````", 1)[1]
+    assert not any(line.startswith("## Injected heading") for line in outside.splitlines())
+    # The corrected command also contains the hostile text, but only as one inline code span.
+    correction = next(line for line in outside.splitlines() if "Suggested correction:" in line)
+    expected = " ".join(hostile.replace("--verbsoe", "--verbose").split())
+    assert correction == f"- **Suggested correction:** ````` {expected} `````"
+    assert sum("<em>untrusted text</em>" in line for line in outside.splitlines()) == 1
+    assert "never executed" in outside
+
+
 def test_no_shell_true_or_os_system_in_package_source() -> None:
     offenders = []
     for py in SRC.rglob("*.py"):

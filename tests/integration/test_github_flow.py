@@ -206,6 +206,71 @@ def test_cli_json_stdout_stays_valid_with_annotations(tmp_path: Path) -> None:
     assert "::error" not in p.stdout
 
 
+def test_cli_markdown_reports_invalid_findings_and_preserves_policy_exit(tmp_path: Path) -> None:
+    repo = _demo_repo(tmp_path)
+    summary = tmp_path / "summary.md"
+    env = {"CMDPROOF_CACHE_DIR": str(tmp_path / "cache"), "GITHUB_STEP_SUMMARY": str(summary)}
+    result = run_cli(
+        "scan", "--format", "markdown", "--policy", "warn", "--github-annotations",
+        "--github-summary", "README.md", cwd=repo, env_extra=env,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.startswith("## CmdProof scan summary\n")
+    assert "**Status:** `INVALID`" in result.stdout
+    assert "**Policy:** `warn` (report-only)" in result.stdout
+    assert "**Suggested correction:** `pytest --verbose`" in result.stdout
+    assert "Verified pytest 9.0.2 command specification" in result.stdout
+    assert "never executed" in result.stdout
+    assert "::error" not in result.stdout
+    assert "::error file=README.md,line=4," in result.stderr
+    assert "<!-- cmdproof:pr-summary -->" not in result.stdout
+    assert summary.read_text(encoding="utf-8") == result.stdout
+    blocked = run_cli("scan", "--format", "markdown", "--policy", "block-invalid", "README.md",
+                      cwd=repo, env_extra=env)
+    assert blocked.returncode == 1, blocked.stderr
+    assert "**Policy:** `block-invalid` (blocking)" in blocked.stdout
+
+
+def test_cli_markdown_clean_and_threshold_filtered(tmp_path: Path) -> None:
+    repo = _demo_repo(tmp_path)
+    env = {"CMDPROOF_CACHE_DIR": str(tmp_path / "cache")}
+    (repo / "README.md").write_text("# Demo\n\n```bash\npytest --verbose\n```\n", encoding="utf-8")
+    clean = run_cli("scan", "--format", "markdown", "README.md", cwd=repo, env_extra=env)
+    assert clean.returncode == 0, clean.stderr
+    assert "**Status:** `VALID`" in clean.stdout
+    assert "No invalid or unverified commands" in clean.stdout
+    assert "never executed" in clean.stdout
+    (repo / "README.md").write_text("# Demo\n\n```bash\nterraform plan\n```\n", encoding="utf-8")
+    filtered = run_cli(
+        "scan", "--format", "markdown", "--policy", "block-unverified", "--severity-threshold", "error",
+        "README.md", cwd=repo, env_extra=env,
+    )
+    assert filtered.returncode == 0, filtered.stderr
+    assert "**Threshold:** `error`" in filtered.stdout
+    assert "No invalid or unverified commands" in filtered.stdout
+    assert "### " not in filtered.stdout
+
+
+def test_cli_markdown_bounds_findings_without_losing_counts(tmp_path: Path) -> None:
+    repo = _demo_repo(tmp_path)
+    (repo / "README.md").write_text(
+        "# Demo\n\n```bash\n" + "pytest --verbsoe\n" * 55 + "```\n", encoding="utf-8"
+    )
+    result = run_cli("scan", "--format", "markdown", "--policy", "warn", "README.md",
+                     cwd=repo, env_extra={"CMDPROOF_CACHE_DIR": str(tmp_path / "cache")})
+    assert result.returncode == 0, result.stderr
+    assert "**55** finding(s) in **55** command(s)." in result.stdout
+    assert result.stdout.count("\n### ") == 50
+    assert "and 5 more finding(s)" in result.stdout
+    assert "never executed" in result.stdout
+
+
+def test_cli_markdown_is_scan_only(tmp_path: Path) -> None:
+    result = run_cli("check", "--format", "markdown", "pytest --verbose", cwd=tmp_path)
+    assert result.returncode == 3
+    assert "invalid choice" in result.stderr
+
+
 def test_cli_comment_permission_denied_keeps_scan_exit_code(tmp_path: Path) -> None:
     repo = _demo_repo(tmp_path)
     with MockGitHub() as gh:
