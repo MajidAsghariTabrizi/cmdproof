@@ -76,3 +76,8 @@ uv tool install "cmdproof[mcp] @ git+https://github.com/MajidAsghariTabrizi/cmdp
 - Option-less command groups no longer receive an implicit open option policy;
   `docker image --platform=...` is now `INVALID` (a real documentation defect
   in docker/cli).
+- Single-edit suggestions are only high-confidence above 80% string similarity:
+  low-similarity single-edit suggestions (e.g. `git clear`, `docker urn`,
+  `pnpm jest`) no longer escalate an open-policy unknown subcommand/option to
+  `INVALID`; they are reported `UNVERIFIED` with a medium-confidence
+  suggestion. Close typos (`instal`→`install`, `imerge`→`merge`) stay `INVALID`.

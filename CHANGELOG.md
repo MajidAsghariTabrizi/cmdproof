@@ -45,8 +45,12 @@ Reliability, adoption-safe defaults and distribution.
     open-policy short-option handling.
   - `external_subcommands` spec flag: unknown top-level `gh` subcommands are
     reported as UNVERIFIED (extensions) while nested groups stay strict.
-  - Unknown long/short options are never escalated by low-similarity
-    single-edit suggestions (e.g. `pnpm jest` vs `test`).
+  - Single-edit suggestions are only high-confidence above 80% string
+    similarity, so low-similarity suggestions (e.g. `pnpm jest`→`test`,
+    `git clear`→`clean`) no longer escalate an open-policy unknown
+    subcommand/option to blocking INVALID (reported UNVERIFIED with a
+    medium-confidence suggestion); close typos such as `instal`→`install` or
+    `imerge`→`merge` remain INVALID.
   - Option-less command groups no longer receive an implicit open option
     policy, so the documented `docker image --platform=... --force alpine`
     error in docker/cli docs is now detected as INVALID.
