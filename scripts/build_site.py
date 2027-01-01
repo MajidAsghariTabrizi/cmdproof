@@ -72,11 +72,14 @@ CHALLENGE_PAGES = {
 REPORT_CARD_SRC_DIR = ROOT / "scripts" / "report-card"
 AUTOPSY_SRC_DIR = ROOT / "scripts" / "autopsy"
 KNOWLEDGE_SRC_DIR = ROOT / "scripts" / "knowledge"
+AGENT_EXECUTION_SRC_DIR = ROOT / "scripts" / "agent-execution"
+AGENT_EXECUTION_SLUG = "agent-execution"
 APP_ASSET_DIRS = {
     "challenge": CHALLENGE_SRC_DIR,
     "report-card": REPORT_CARD_SRC_DIR,
     "autopsy": AUTOPSY_SRC_DIR,
     "knowledge": KNOWLEDGE_SRC_DIR,
+    "agent-execution": AGENT_EXECUTION_SRC_DIR,
 }
 APP_ASSET_SUFFIXES = {".css", ".js", ".json", ".svg", ".png", ".ico", ".txt", ".webmanifest"}
 
@@ -103,6 +106,7 @@ NAV: list[tuple[str, list[tuple[str, str, str]]]] = [
             ("github-actions", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in comments"),
             ("adoption", "Safe adoption", "Evaluate report-only first, then opt into blocking with an explicit policy"),
             ("mcp", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol"),
+            ("agent-execution", "Agent execution preflight", "Why valid commands still hang agents: static execution profiles for lifecycle, TTY, output and cleanup"),
             ("integrations", "AI agent integrations", "Integrations for Claude Code, Codex, OpenCode, Cline, OpenAI Agents SDK, LangChain, CrewAI, Google ADK and more"),
             ("integrations/claude-code", "Claude Code", "Claude Code native PreToolUse hook, MCP and skill"),
             ("integrations/codex", "OpenAI Codex", "OpenAI Codex hook, MCP and AGENTS.md instructions"),
@@ -186,6 +190,7 @@ PAGE_SOURCES: dict[str, tuple[str, str | None, str | None]] = {
     "github-actions": ("docs/GITHUB_ACTIONS.md", "GitHub Actions", "Validate CLI commands in pull requests with annotations, summaries and opt-in PR comments"),
     "adoption": ("docs/ADOPTION.md", "Safe adoption", "Evaluate report-only first, then opt into blocking with an explicit policy"),
     "mcp": ("docs/MCP.md", "MCP server", "Serve CmdProof validation tools over the Model Context Protocol (stdio)"),
+    "agent-execution": ("site-src/agent-execution.md", "Agent execution preflight", "Your command is valid. Your agent can still get stuck. Static execution profiles for AI coding harnesses"),
     "integrations": ("docs/integrations/README.md", "AI agent integrations", "Integrations for AI coding agents and frameworks, labelled by mechanism"),
     "integrations/claude-code": ("docs/integrations/claude-code.md", "Claude Code integration", "Claude Code native PreToolUse hook, MCP compatibility and reusable skill"),
     "integrations/codex": ("docs/integrations/codex.md", "OpenAI Codex integration", "OpenAI Codex hook, MCP and AGENTS.md instructions"),
@@ -757,6 +762,17 @@ private research workspace.</p>
     return body, toc
 
 
+def render_agent_execution_html(src_rel: str) -> tuple[str, str]:
+    """Render /agent-execution/ with build-time real engine output for the interactive demo."""
+    module = _load_module("cmdproof_site_agent_execution", AGENT_EXECUTION_SRC_DIR / "render.py")
+    body, toc = module.render_page((ROOT / src_rel).read_text(encoding="utf-8"))
+    body = rewrite_html_links(body, src_rel, AGENT_EXECUTION_SLUG)
+    toc = rewrite_html_links(toc, src_rel, AGENT_EXECUTION_SLUG)
+    if toc:
+        toc = '<details class="toc"><summary>On this page</summary>' + toc + "</details>"
+    return body, toc
+
+
 def render_app_html(template: str, slug: str, wheel_ok: bool) -> str:
     """Render an app-page HTML fragment with the standard placeholders."""
     root = asset_prefix(slug).rstrip("/") or "."
@@ -924,6 +940,8 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
         elif slug == "report-card":
             body = render_app_html(src.read_text(encoding="utf-8"), slug, wheel_ok=pg_wheel_ok)
             toc = ""
+        elif slug == AGENT_EXECUTION_SLUG:
+            body, toc = render_agent_execution_html(src_rel)
         elif slug == RELIABILITY_SLUG:
             body, toc = render_reliability_html()
         else:
@@ -959,6 +977,11 @@ def build(out_dir: Path, playground_wheel: Path | None = None, require_playgroun
             extra_head = (
                 f'<link rel="stylesheet" href="{root_prefix}/assets/report-card/report-card.css">\n'
                 f'<script defer src="{root_prefix}/assets/report-card/report-card.js"></script>'
+            )
+        elif slug == AGENT_EXECUTION_SLUG:
+            extra_head = (
+                f'<link rel="stylesheet" href="{root_prefix}/assets/agent-execution/agent-execution.css">\n'
+                f'<script defer src="{root_prefix}/assets/agent-execution/agent-execution.js"></script>'
             )
         elif slug == "autopsy" or slug.startswith("autopsy/"):
             if (AUTOPSY_SRC_DIR / "autopsy.css").is_file():

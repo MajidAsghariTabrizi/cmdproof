@@ -35,6 +35,8 @@ from cmdproof.output import (
     render_scan_text,
     render_text,
 )
+from cmdproof.preflight import HARNESS_IDS, plan_command
+from cmdproof.preflight.render import render_preflight_text
 from cmdproof.registry import cache_info, clear_cache, default_cache_dir, get_default_store
 
 EXIT_VALID = 0
@@ -105,6 +107,29 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("check-argv", help="Validate a structured argv vector (use -- before the command)")
     p.add_argument("argv", nargs=argparse.REMAINDER, help="argv tokens, e.g. -- pytest --verbose tests/")
     p.add_argument("--format", choices=["text", "json", "sarif"], default="text")
+    p.add_argument("--target-version", default=os.environ.get("CMDPROOF_TARGET_VERSION"))
+    p.add_argument("--no-color", action="store_true")
+
+    # preflight ---------------------------------------------------------------
+    p = sub.add_parser(
+        "preflight",
+        help="Static execution preflight profile for an AI coding harness (never executes or approves)",
+    )
+    p.add_argument("command", help="Command string to analyze (quote it)")
+    p.add_argument("--format", choices=["text", "json"], default="text")
+    p.add_argument("--shell", default="posix", choices=["posix"], help="Shell syntax family (posix only)")
+    p.add_argument(
+        "--harness",
+        choices=["generic", *HARNESS_IDS],
+        default=None,
+        help="Optional harness guidance profile (guidance only; never enforcement)",
+    )
+    p.add_argument(
+        "--context",
+        default=None,
+        metavar="DIR",
+        help="Optional directory with allowlisted read-only project context (package.json, pyproject.toml, compose files, Makefile)",
+    )
     p.add_argument("--target-version", default=os.environ.get("CMDPROOF_TARGET_VERSION"))
     p.add_argument("--no-color", action="store_true")
 
@@ -260,6 +285,26 @@ def _cmd_check_argv(args: argparse.Namespace) -> int:
     else:
         print(render_text(result, color=_color_enabled(args)))
     return _status_exit(result)
+
+
+def _cmd_preflight(args: argparse.Namespace) -> int:
+    try:
+        result = plan_command(
+            args.command,
+            shell=args.shell,
+            harness=None if args.harness in (None, "generic") else args.harness,
+            context=args.context,
+            target_version=args.target_version,
+        )
+    except ValueError as exc:
+        print(f"cmdproof preflight: {exc}", file=sys.stderr)
+        return EXIT_INTERNAL
+    if args.format == "json":
+        print(render_json(result))
+    else:
+        print(render_preflight_text(result))
+    # Exit code mirrors command validity only; execution risks never authorize or block execution.
+    return _status_exit(result.command_validity)
 
 
 def _cmd_scan(args: argparse.Namespace) -> int:
@@ -616,6 +661,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     handlers = {
         "check": _cmd_check,
         "check-argv": _cmd_check_argv,
+        "preflight": _cmd_preflight,
         "scan": _cmd_scan,
         "list": _cmd_list,
         "inspect": _cmd_inspect,

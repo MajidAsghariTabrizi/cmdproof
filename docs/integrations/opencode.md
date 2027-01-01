@@ -74,6 +74,20 @@ cmdproof check "pytest --verbose"   # exit 0, VALID
   configuration example, not a pre-execution hook. Validation depends on the
   agent calling the validated tools or following `AGENTS.md`.
 
+## Execution preflight (`plan_command`)
+
+Before starting a long-running command, call the read-only MCP tool
+`plan_command` (or run `cmdproof preflight "<command>" --harness opencode`).
+OpenCode's `shell` tool runs in the foreground by default with a two-minute
+timeout; `background: true` returns immediately, has no timeout unless one is
+supplied, and large output is shortened with the full output retained in a
+managed file. For a `PERSISTENT` profile, start with `background: true` instead
+of a foreground call; for `TTY_REQUIRED`/`INTERACTIVE`, ask the user to run it
+in a terminal. Guidance is advisory only — CmdProof cannot enforce background
+execution, cancellation or process-tree cleanup. See the
+[agent execution preflight page](https://majidasgharitabrizi.github.io/cmdproof/agent-execution/).
+Source: <https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/tools.mdx>.
+
 ## Uninstall
 
 Remove the `cmdproof` entry under `mcp.servers` in your OpenCode config (or

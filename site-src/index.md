@@ -88,7 +88,7 @@ for review instead of being applied automatically.
   [Command autopsy](autopsy/).
 - **Locally:** `cmdproof check "<command>"` for one command and
   `cmdproof scan <path>` for Markdown, shell scripts, CI files and Dockerfiles.
-- **Inside AI agents:** the [MCP server](mcp/) exposes five tools over local
+- **Inside AI agents:** the [MCP server](mcp/) exposes six tools over local
   stdio; native hooks exist for [Claude Code](integrations/claude-code/) and
   [Codex](integrations/codex/), plus wrappers for OpenAI Agents SDK,
   LangChain/LangGraph, CrewAI and Google ADK.

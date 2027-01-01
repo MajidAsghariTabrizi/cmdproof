@@ -56,6 +56,47 @@ cmdproof.validate_argv(
 Preferred when a caller already has structured arguments (no shell parsing
 ambiguity).
 
+## `plan_command`
+
+```python
+cmdproof.plan_command(
+    command: str,
+    *,
+    shell: str = "posix",
+    harness: str | None = None,
+    context: str | Path | None = None,
+    target_version: str | None = None,
+    extension_context: bool = False,
+    store: SpecStore | None = None,
+) -> PreflightResult
+```
+
+Static execution preflight for an AI coding harness. The unchanged validation
+result is embedded as `command_validity`; `execution_profile` independently
+reports `lifecycle`, `interaction`, `output`, `recommended_mode`,
+`completion_strategy`, `cleanup_requirement` and `confidence` with
+`risk_findings`, `evidence` and advisory `recommended_harness_behavior`
+(`enforcement: "guidance_only"`; harnesses: `opencode`, `claude-code`,
+`codex`, `cline`, `vscode-copilot`, or omitted for `generic`). The contract is
+`cmdproof-execution-preflight-v1` (`schema_version: "1.0"`, JSON Schema
+`schemas/execution-preflight.schema.json`); `execution_authorization` is always
+`"NOT_EVALUATED"` and `original_command_executed` is always `False`.
+
+`context` is an optional directory; only allowlisted files (`package.json`,
+`pyproject.toml`, compose files, `Makefile`) are read as data, nothing is
+imported or executed, and symlinked/oversized/malformed files are skipped with
+notes. Unresolvable scripts/targets and compound shell syntax abstain as
+`UNKNOWN`. A bad `context` path or unknown `harness` raises `ValueError`.
+
+```python
+plan = cmdproof.plan_command("docker compose up", harness="claude-code")
+plan.execution_profile.lifecycle       # Lifecycle.PERSISTENT
+plan.execution_profile.recommended_mode  # RecommendedMode.BACKGROUND
+[risk.code.value for risk in plan.risk_findings]
+# ['PERSISTENT_FOREGROUND', 'INHERITED_OUTPUT_HANDLE', 'PROCESS_TREE_CLEANUP', 'STREAMING_OUTPUT']
+plan.execution_authorization             # 'NOT_EVALUATED'
+```
+
 ## `build_correction` — Validate → Explain → Correct → Revalidate
 
 ```python
@@ -157,8 +198,12 @@ subcommands and provenance.
 ## Compatibility
 
 - `schema_version` remains `"1"`; `ValidationResult`, `ScanResult` and
-  `CommandSpec` schemas are unchanged by `build_correction` and `scan_text`.
+  `CommandSpec` schemas are unchanged by `build_correction`, `scan_text` and
+  `plan_command` (which embeds the unchanged `ValidationResult`).
 - The correction representation is additive and versioned separately as
   `correction_schema: "cmdproof-correction-v1"`.
+- Execution preflight is additive and versioned separately as
+  `contract: "cmdproof-execution-preflight-v1"` (`schema_version: "1.0"`,
+  `schemas/execution-preflight.schema.json`).
 - See [Limitations](https://majidasgharitabrizi.github.io/cmdproof/limitations/) — `VALID` is not execution approval, and
   CmdProof is not a sandbox.

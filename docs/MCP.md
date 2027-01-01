@@ -23,7 +23,7 @@ Environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `CMDPROOF_WORKSPACE_ROOT` | current directory | Root `scan_script` is allowed to read (`--workspace-root` overrides) |
+| `CMDPROOF_WORKSPACE_ROOT` | current directory | Root `scan_script` and `plan_command` context reads are confined to (`--workspace-root` overrides) |
 | `CMDPROOF_CACHE_DIR` | platform cache dir | Cache location for probe-generated specs |
 
 The server never executes the command it validates, never writes to stdout
@@ -122,6 +122,45 @@ Explain a finding code and the evidence behind it without executing anything.
   explanations plus related findings and the validation status.
 - `{"argv": ["pytest", "--verbsoe"]}` → same using argv.
 - `{"code": "UNKNOWN_OPTION", "command": "pytest --verbsoe"}` → filtered.
+
+### 6. `plan_command`
+
+Static execution preflight for a proposed command before a harness runs it.
+Read-only; it never executes the command or project scripts, never starts or
+kills processes and never approves execution. It reuses the existing validation
+engine (`command_validity` embeds the unchanged validation result) and does not
+duplicate `validate_command`.
+
+Input:
+
+```json
+{ "command": "docker compose up", "shell": "posix", "harness": "claude-code", "context": "." }
+```
+
+- `command` (required, string): a simple POSIX-style command line.
+- `shell` (optional, default `"posix"`).
+- `harness` (optional): `opencode`, `claude-code`, `codex`, `cline`,
+  `vscode-copilot` (aliases `claude`, `copilot`, `vscode` accepted). Omit for
+  the conservative `generic` profile. Guidance is advisory only
+  (`enforcement: "guidance_only"`) and never enforcement.
+- `context` (optional): directory **relative to the server's configured
+  workspace root** (absolute paths, traversal and symlink escapes are refused).
+  Only allowlisted files are read as data: `package.json`, `pyproject.toml`,
+  `docker-compose.yml`/`docker-compose.yaml`/`compose.yml`/`compose.yaml`,
+  `Makefile`/`makefile`/`GNUmakefile` (≤200 KB each). Nothing is imported or
+  executed.
+
+Output: the versioned execution-preflight contract
+(`contract: "cmdproof-execution-preflight-v1"`, `schema_version: "1.0"`) with
+`command_validity`, `execution_profile` (`lifecycle`, `interaction`, `output`,
+`recommended_mode`, `completion_strategy`, `cleanup_requirement`,
+`confidence`), `risk_findings`, `recommended_harness_behavior`, `evidence`,
+optional `context` summary, `execution_authorization: "NOT_EVALUATED"` and
+`original_command_executed: false`. Errors return
+`{ "error": "...", "status": "UNVERIFIED", "original_command_executed": false }`.
+JSON Schema: [`schemas/execution-preflight.schema.json`](../schemas/execution-preflight.schema.json).
+See the [agent execution preflight page](https://majidasgharitabrizi.github.io/cmdproof/agent-execution/)
+for the dimension semantics, limitations and measured corpus results.
 
 ## Determinism, limits and errors
 

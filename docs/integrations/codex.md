@@ -84,6 +84,20 @@ rewrites the command. Only `Bash` tool calls are validated.
   and trust behavior may change; re-verify after upgrades.
 - Reference: <https://developers.openai.com/codex/hooks>.
 
+## Execution preflight (`plan_command`)
+
+Use `plan_command` (or `cmdproof preflight "<command>" --harness codex`)
+before running commands that may keep running. Codex `exec_command` runs in a
+PTY and returns output or a `session_id`; continue with `write_stdin`. A
+returned `session_id` is not proof that cleanup will be complete: public issue
+reports describe Windows descendants surviving timeout/termination (#15868,
+#32742, #34264), so verify processes after stopping. For `PERSISTENT` or
+`TTY_REQUIRED` profiles avoid blocking foreground calls; guidance is advisory
+only. Sources:
+<https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/shell_spec.rs>
+and
+<https://github.com/openai/codex/blob/main/codex-rs/core/src/unified_exec/process_manager.rs>.
+
 ## Uninstall
 
 Restore the backup written by `cmdproof init`, or remove the `cmdproof` hook from

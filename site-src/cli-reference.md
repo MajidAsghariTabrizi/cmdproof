@@ -37,6 +37,32 @@ Pipelines, `&&`/`||`, redirections, substitutions and expansions return
 Validate a structured argv vector without any shell parsing. Supports
 `--format` and `--target-version`.
 
+## `cmdproof preflight "<command>"`
+
+Static execution preflight for an AI coding harness. Returns a versioned
+execution profile (`lifecycle`, `interaction`, `output`, `recommended_mode`,
+`completion_strategy`, `cleanup_requirement`, `confidence`), risk findings,
+evidence and advisory harness guidance (`enforcement: "guidance_only"`).
+Validity stays separate: the unchanged validation result is embedded as
+`command_validity`. Never executes the command or project scripts, never
+starts or kills processes and never approves execution.
+
+| Option | Description |
+|---|---|
+| `--format text\|json` | Output format (default `text`); JSON uses the `cmdproof-execution-preflight-v1` contract (`schema_version: "1.0"`) |
+| `--shell posix` | Shell syntax family (POSIX only); compound shell syntax returns `UNSUPPORTED` and the profile abstains as `UNKNOWN` |
+| `--harness generic\|opencode\|claude-code\|codex\|cline\|vscode-copilot` | Advisory harness guidance profile (never enforcement); omit for `generic` |
+| `--context DIR` | Read-only allowlisted project context (`package.json`, `pyproject.toml`, compose files, `Makefile`); files over 200 KB, symlinked files and malformed files are skipped with notes; nothing is executed or imported |
+| `--target-version VERSION` | Target CLI version passed to the embedded validator |
+| `--no-color` | Disable ANSI colors |
+
+Exit codes mirror command validity only (0 VALID, 1 INVALID, 2
+UNVERIFIED/UNSUPPORTED, 3 internal/usage including a missing/invalid context
+directory or unknown harness). Risk findings never change the exit code. JSON
+output is deterministic and contains no timestamps. See the
+[agent execution preflight page](agent-execution.md) for semantics, examples
+and limitations.
+
 ## `cmdproof scan [paths...]`
 
 Scan files/directories for CLI commands in Markdown code blocks, shell scripts,
@@ -94,8 +120,8 @@ confirmation. Options: `--harness`, `--scope project|user`, `--dry-run`,
 
 Serve CmdProof over the Model Context Protocol on local stdio. Requires the
 `[mcp]` extra (`mcp>=2.4,<3`). Tools: `validate_command`, `validate_argv`,
-`scan_script`, `list_supported_commands`, `get_validation_explanation`. Option:
-`--workspace-root DIR`.
+`plan_command`, `scan_script`, `list_supported_commands`,
+`get_validation_explanation`. Option: `--workspace-root DIR`.
 
 ## `cmdproof specs refresh <tool> --allow-help-probe`
 

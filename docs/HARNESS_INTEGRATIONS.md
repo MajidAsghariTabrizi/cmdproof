@@ -13,7 +13,7 @@ equivalent** — this page states exactly which is which.
 | OpenAI Agents SDK | Native Python `FunctionTool` wrapper | Agent-invoked tool | Wrapper executed with `openai-agents 0.30.0` (isolated venv) | `integrations/openai-agents/`, `src/cmdproof/integrations/openai_agents.py` |
 | LangChain | Native `StructuredTool` wrapper | Agent-invoked tool | Wrapper executed with `langchain-core 1.9.8` | `integrations/langchain/`, `src/cmdproof/integrations/langchain.py` |
 | CrewAI | Native `BaseTool` wrapper + MCP client config | Agent-invoked tool | `BaseTool.run` verified with `crewai 1.15.56`; `MCPClient(StdioTransport)` connected to `cmdproof mcp serve` and returned INVALID | `integrations/crewai/`, `src/cmdproof/integrations/crewai.py` |
-| Google ADK | Native `FunctionTool` wrapper + `McpToolset` | Agent-invoked tool | `FunctionTool` registered on `Agent` with `google-adk 2.17.1`; `McpToolset.get_tools()` listed all 5 CmdProof tools | `integrations/google-adk/`, `src/cmdproof/integrations/google_adk.py` |
+| Google ADK | Native `FunctionTool` wrapper + `McpToolset` | Agent-invoked tool | `FunctionTool` registered on `Agent` with `google-adk 2.17.1`; `McpToolset.get_tools()` listed all 5 CmdProof tools available at that time (`plan_command` was added later; the server now exposes 6) | `integrations/google-adk/`, `src/cmdproof/integrations/google_adk.py` |
 | GitHub Action | CI step (composite action) | Non-zero exit fails the job | Action logic exercised via CLI/scan tests; workflow syntax checked in repo CI | `action.yml`, `integrations/github-action/` |
 | pre-commit | Local commit hook | Non-zero exit blocks commit | `.pre-commit-hooks.yaml` contract; CLI exit codes tested | `.pre-commit-hooks.yaml`, `integrations/pre-commit/` |
 | Portable skill | Instruction-only | None | — | `skills/cmdproof/SKILL.md` |
@@ -230,7 +230,8 @@ agent = Agent(
 
 Verified with `crewai 1.15.56`: `BaseTool.run()` returns the JSON result, and
 `crewai.mcp.client.MCPClient(StdioTransport(...))` connects to
-`cmdproof mcp serve`, lists the five tools and returns INVALID for
+`cmdproof mcp serve`, lists the tools (five at the time of that verification;
+the server now exposes six, adding `plan_command`) and returns INVALID for
 `pytest --verbsoe`. Older CrewAI docs showing `"url": "http://localhost:8000/mcp"`
 for MCP refer to remote HTTP servers; CmdProof v0.1 is stdio only, so the
 `MCPServerStdio` command form is the supported one.
@@ -267,7 +268,35 @@ toolset = McpToolset(
 ```
 
 Verified with `google-adk 2.17.1`: `FunctionTool` is accepted by `Agent.tools`
-and `McpToolset.get_tools()` returned all five CmdProof tools.
+and `McpToolset.get_tools()` returned all five CmdProof tools available at verification time (the server now exposes six, including `plan_command`).
+
+## Execution preflight across agent harnesses
+
+CmdProof's read-only MCP tool `plan_command` (or `cmdproof preflight "<command>"
+--harness <id>`) returns a static execution profile (`lifecycle`, `interaction`,
+`output`, `recommended_mode`, `completion_strategy`, `cleanup_requirement`),
+risk findings, evidence and *advisory* harness guidance. It never executes the
+command, never starts or kills processes, never approves execution and never
+enforces anything in the host (`enforcement: "guidance_only"`). Validity stays
+separate: `command_validity` embeds the unchanged validation result.
+
+The guidance tables were checked against public documentation and source on
+2027-01-01; interfaces change, so re-verify after upgrading a harness. Issues
+linked below are public reports used as motivating examples — they were not
+independently reproduced for this documentation.
+
+| Harness (`--harness`) | Process controls verified from public docs/source | What the guidance recommends |
+| --- | --- | --- |
+| `opencode` | `shell` tool: `background: true` returns immediately with no timeout unless supplied; foreground timeout defaults to 2 minutes; large output is shortened and retained in a managed file ([tools.mdx](https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/tools.mdx)); public reports [#37007](https://github.com/anomalyco/opencode/issues/37007), [#49169](https://github.com/anomalyco/opencode/issues/49169) | Persistent commands → start with `background: true`; do not rely on a foreground call for servers; handle interactive commands outside the agent shell |
+| `claude-code` | Bash `run_in_background: true`; foreground default 2 min / 10 min ceiling (`BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_TIMEOUT_MS`); background task limit 30 min default / 2 h cap; `TaskStop`; `bashOutputMaxChars` 4,000–128,000 ([tools reference](https://code.claude.com/docs/en/tools-reference)); public reports [#85200](https://github.com/anthropics/claude-code/issues/85200), [#90672](https://github.com/anthropics/claude-code/issues/90672), [#101012](https://github.com/anthropics/claude-code/issues/101012) | Background task + keep the task id; verify process-tree cleanup after `TaskStop`; expect orphan reports on some platforms |
+| `codex` | `exec_command` runs in a PTY and returns output or a `session_id`; continue with `write_stdin` ([shell_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/shell_spec.rs), [process_manager.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/unified_exec/process_manager.rs)); public reports [#15868](https://github.com/openai/codex/issues/15868), [#32742](https://github.com/openai/codex/issues/32742), [#34264](https://github.com/openai/codex/issues/34264) | Avoid blocking foreground calls for persistent work; a `session_id` is not proof of cleanup; verify descendants, especially on Windows |
+| `cline` | CLI `--timeout` aborts a run and in-flight `run_commands` kill the process tree ([run-agent.ts](https://github.com/cline/cline/blob/main/apps/cli/src/runtime/run-agent.ts), [CLI overview](https://github.com/cline/cline/blob/main/docs/usage/cli-overview.mdx)); public report [#13246](https://github.com/cline/cline/issues/13246) describes a hard-coded 30-second Background Console timeout | Prefer the foreground terminal for long bounded work; verify background behavior in the installed version |
+| `vscode-copilot` | Agent terminal tool requires a `timeout` value (0 means none); `awaitTerminal` waits for completion; "Continue in Background"; `killTerminal` stops background terminals; background terminals are cleaned up when the command finishes ([VS Code agent tools](https://github.com/microsoft/vscode-docs/blob/main/docs/agents/run/tools.md), [v1.109 release notes](https://github.com/microsoft/vscode-docs/blob/main/release-notes/v1_109.md)) | Start long-running work in the background, wait with `awaitTerminal`, kill with `killTerminal`, still verify descendant cleanup |
+
+The full execution-profile contract, limitations and measured corpus results
+are documented on the [agent execution preflight page](https://majidasgharitabrizi.github.io/cmdproof/agent-execution/).
+The static catalog, demo fixtures, sources and measured cross-platform
+consistency are in `research/execution/`.
 
 ## GitHub Action
 

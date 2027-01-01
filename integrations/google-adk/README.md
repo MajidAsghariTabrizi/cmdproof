@@ -11,7 +11,7 @@ Two supported paths:
 Verified with **google-adk 2.17.1**:
 - `FunctionTool` was accepted by `Agent(name=..., model="gemini-2.5-flash", tools=[...])`
   and registered as `cmdproof_validate_command`.
-- `McpToolset(...).get_tools()` returned all five CmdProof tools
+- `McpToolset(...).get_tools()` returned all five CmdProof tools available at verification time (the server now exposes six, including `plan_command`)
   (`validate_command`, `validate_argv`, `scan_script`,
   `list_supported_commands`, `get_validation_explanation`).
 

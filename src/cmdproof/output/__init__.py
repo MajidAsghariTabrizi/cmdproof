@@ -132,7 +132,7 @@ def render_text(result: ValidationResult, *, color: bool = False) -> str:
     return "\n".join(lines)
 
 
-def render_json(result: ValidationResult | ScanResult) -> str:
+def render_json(result: Any) -> str:
     return json.dumps(result.model_dump(mode="json"), indent=2, ensure_ascii=False)
 
 

@@ -1,0 +1,7 @@
+{
+  "name": "agent-execution-demo-app",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host"
+  }
+}

@@ -37,10 +37,11 @@ Cline's normal approval flow.
 
 ## Verify
 
-After saving the config the `cmdproof` server should show five tools:
-`validate_command`, `validate_argv`, `scan_script`, `list_supported_commands`,
-`get_validation_explanation`. Ask Cline: "Validate `pytest --verbsoe` with
-cmdproof" — expected `INVALID` with suggestion `--verbose`.
+After saving the config the `cmdproof` server should show six tools:
+`validate_command`, `validate_argv`, `plan_command`, `scan_script`,
+`list_supported_commands`, `get_validation_explanation`. Ask Cline: "Validate
+`pytest --verbsoe` with cmdproof" — expected `INVALID` with suggestion
+`--verbose`.
 
 ## Error behavior
 

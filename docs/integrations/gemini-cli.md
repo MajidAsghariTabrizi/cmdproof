@@ -41,7 +41,7 @@ your context file:
 
 ## Verify
 
-Run `/mcp` inside Gemini CLI; `cmdproof` should be listed with the five tools.
+Run `/mcp` inside Gemini CLI; `cmdproof` should be listed with the six tools.
 Ask: "Validate `pytest --verbsoe` with CmdProof and fix it." Expected:
 `INVALID`, suggestion `--verbose`.
 

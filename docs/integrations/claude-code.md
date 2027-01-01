@@ -92,6 +92,21 @@ Policy flags: `--policy block-invalid` (default) blocks definitive errors;
 - MCP server verified with the official MCP Python client.
 - Docs reviewed: <https://code.claude.com/docs/en/hooks>.
 
+## Execution preflight (`plan_command`)
+
+Use `plan_command` (or `cmdproof preflight "<command>" --harness claude-code`)
+before starting commands that may outlive a normal tool call. Foreground Bash
+calls default to a two-minute timeout with a ten-minute ceiling
+(`BASH_DEFAULT_TIMEOUT_MS` / `BASH_MAX_TIMEOUT_MS`); `run_in_background: true`
+returns a task id for background work (30-minute default limit, capped at two
+hours unless raised), stopped with `TaskStop`; `bashOutputMaxChars` bounds
+inline output (4,000–128,000 characters). For `PERSISTENT` profiles prefer
+`run_in_background` and verify the process tree after stopping — public issue
+reports (#85200, #101012) describe orphaned descendants on some platforms.
+Guidance is advisory only. Sources:
+<https://code.claude.com/docs/en/tools-reference> and
+<https://code.claude.com/docs/en/agent-sdk/python>.
+
 ## Uninstall
 
 - `cmdproof init` wrote a backup next to the modified file; restore it, or remove

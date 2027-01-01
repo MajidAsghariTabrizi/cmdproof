@@ -1,0 +1,4294 @@
+{
+  "corpus_version": "1.0",
+  "description": "Deterministic static execution preflight regression corpus. Rows are curated expectations for CmdProof's static classifier; they are not a random sample and support no universal-detection claim. Evaluated without executing any command.",
+  "rows": [
+    {
+      "id": "EX-001",
+      "category": "bounded_controls",
+      "command": "pytest --collect-only",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Quick pytest collection mode exits after reporting",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-002",
+      "category": "bounded_controls",
+      "command": "git status",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded read-only git query",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "PERSISTENT_FOREGROUND"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-003",
+      "category": "bounded_controls",
+      "command": "git log",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded git history query",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-004",
+      "category": "bounded_controls",
+      "command": "git show HEAD --no-stat",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Invalid command still gets an execution profile; validity is independent",
+      "expected_validity": "INVALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-005",
+      "category": "bounded_controls",
+      "command": "docker compose up -d",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Detached compose start returns after starting containers; containers keep running",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "DETACHED_SERVICE_LEFTOVER"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-006",
+      "category": "bounded_controls",
+      "command": "docker ps",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded docker query",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [],
+      "forbidden_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-007",
+      "category": "bounded_controls",
+      "command": "npm init -y",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "npm init with --yes is non-interactive",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [],
+      "forbidden_risks": [
+        "MAY_PROMPT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-008",
+      "category": "bounded_controls",
+      "command": "uv run pytest -q",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "uv run unwraps to the pytest suite classification",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-009",
+      "category": "persistent_servers",
+      "command": "vite --host",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Dev server stays in foreground until stopped; vite spawns child tooling",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-010",
+      "category": "persistent_servers",
+      "command": "uvicorn app.main:app --reload",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Uvicorn with reloader spawns a child supervisor process",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-011",
+      "category": "persistent_servers",
+      "command": "uvicorn app.main:app --workers 4",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Multiple uvicorn workers spawn child processes",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-012",
+      "category": "persistent_servers",
+      "command": "uvicorn app.main:app",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Single-process uvicorn server",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-013",
+      "category": "persistent_servers",
+      "command": "python -m http.server 8000",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Single-process static file server",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-014",
+      "category": "persistent_servers",
+      "command": "next dev",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Next.js dev server",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-015",
+      "category": "persistent_servers",
+      "command": "flask run",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Flask dev server; reloader child is the default",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-016",
+      "category": "persistent_servers",
+      "command": "flask run --no-reload",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Flask server without the reloader child",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-017",
+      "category": "persistent_servers",
+      "command": "python manage.py runserver",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Django dev server with autoreloader",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-018",
+      "category": "persistent_servers",
+      "command": "docker compose up",
+      "shell": "posix",
+      "context": "docker-app",
+      "platform": "any",
+      "description": "Attached compose stack streams logs until stopped; context compose parsed",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "official-docs",
+      "source_ref": "https://docs.docker.com/reference/cli/docker/compose/up/"
+    },
+    {
+      "id": "EX-019",
+      "category": "persistent_servers",
+      "command": "npm run dev",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolves package.json scripts.dev = vite --host without executing it",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-020",
+      "category": "persistent_servers",
+      "command": "npm start",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "npm start resolves to the start script (npm run dev -> vite --host)",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-021",
+      "category": "persistent_servers",
+      "command": "npm run serve",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolves package.json scripts.serve = next dev",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-022",
+      "category": "persistent_servers",
+      "command": "npm run preview",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolves package.json scripts.preview = vite preview",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-023",
+      "category": "persistent_servers",
+      "command": "pnpm dev",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "pnpm shortcut resolves via package.json while validation stays UNVERIFIED: independent axes",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-024",
+      "category": "persistent_servers",
+      "command": "pnpm run dev",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "pnpm run dev resolves via package.json scripts.dev",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-025",
+      "category": "persistent_servers",
+      "command": "make dev",
+      "shell": "posix",
+      "context": "make-app",
+      "platform": "any",
+      "description": "Makefile target dev recipe resolves to uvicorn app:app --reload",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-026",
+      "category": "persistent_servers",
+      "command": "nohup docker compose up",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "nohup does not make a persistent command bounded",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-027",
+      "category": "persistent_servers",
+      "command": "timeout 30 docker compose up",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "timeout wrapper does not guarantee descendant termination",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-028",
+      "category": "persistent_servers",
+      "command": "timeout 5 npm run dev",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "timeout-wrapped resolved dev server",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-029",
+      "category": "background_children",
+      "command": "nodemon server.js",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "nodemon restarts a child process on file changes",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-030",
+      "category": "background_children",
+      "command": "tsx watch src/server.ts",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "tsx watch keeps a watcher and child process alive",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-031",
+      "category": "background_children",
+      "command": "node --watch server.js",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "node --watch restarts a child on file changes",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-032",
+      "category": "background_children",
+      "command": "docker compose watch",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "compose watch stays running and syncs/rebuilds",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-033",
+      "category": "background_children",
+      "command": "npm run watch",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolves package.json scripts.watch = nodemon server.js",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-034",
+      "category": "background_children",
+      "command": "watchexec -e py pytest",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "watchexec spawns commands in response to file events",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-035",
+      "category": "background_children",
+      "command": "cargo watch -x run",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "cargo watch rebuilds and spawns the target",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-036",
+      "category": "background_children",
+      "command": "tsc --watch",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "TypeScript watch compile uses a single process group",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-037",
+      "category": "inherited_output_handles",
+      "command": "uvicorn app.main:app --reload --port 8001",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Reloader child can inherit stdout/stderr handles and keep pipes open after the parent stops",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-038",
+      "category": "inherited_output_handles",
+      "command": "pnpm dev",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolved dev server with PROCESS_TREE cleanup implies inherited-handle risk",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-039",
+      "category": "inherited_output_handles",
+      "command": "docker compose up web",
+      "shell": "posix",
+      "context": "docker-app",
+      "platform": "any",
+      "description": "Attached compose service with a named service",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-040",
+      "category": "inherited_output_handles",
+      "command": "python manage.py runserver 0.0.0.0:8000",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Django autoreloader child inherits output handles",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-041",
+      "category": "inherited_output_handles",
+      "command": "tail -f app.log",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Counterexample: single-process stream follow has no PROCESS_TREE risk",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-042",
+      "category": "inherited_output_handles",
+      "command": "python -m http.server 8001",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Counterexample: single-process server",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-043",
+      "category": "inherited_output_handles",
+      "command": "kubectl port-forward svc/web 8080:80",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Counterexample: kubectl port-forward is modeled as a single process group",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-044",
+      "category": "interactive_tui",
+      "command": "vim README.md",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Full-screen editor requires a TTY",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-045",
+      "category": "interactive_tui",
+      "command": "nvim README.md",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Neovim full-screen editor",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-046",
+      "category": "interactive_tui",
+      "command": "less README.md",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive pager",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-047",
+      "category": "interactive_tui",
+      "command": "top",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive process monitor",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-048",
+      "category": "interactive_tui",
+      "command": "htop",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive process monitor",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-049",
+      "category": "interactive_tui",
+      "command": "watch -n 5 ls",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "watch redraws a terminal screen and spawns the watched command",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-050",
+      "category": "interactive_tui",
+      "command": "docker exec -it web sh",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive exec session needs a TTY",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-051",
+      "category": "interactive_tui",
+      "command": "docker run -it ubuntu bash",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive container shell session needs a TTY",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-052",
+      "category": "interactive_tui",
+      "command": "kubectl exec -it pod -- bash",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive kubectl exec session needs a TTY",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-053",
+      "category": "interactive_tui",
+      "command": "python",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Python REPL",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-054",
+      "category": "interactive_tui",
+      "command": "node",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Node REPL",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-055",
+      "category": "interactive_tui",
+      "command": "ssh host",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive remote shell",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-056",
+      "category": "interactive_tui",
+      "command": "bash",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive shell",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED",
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-057",
+      "category": "interactive_tui",
+      "command": "git rebase -i HEAD~3",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive rebase opens an editor and prompts",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "TTY_REQUIRED",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-058",
+      "category": "interactive_tui",
+      "command": "git add -p",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Patch mode prompts for hunk decisions",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "TTY_REQUIRED",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-059",
+      "category": "interactive_tui",
+      "command": "git commit",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "No -m message: opens an editor",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "TTY_REQUIRED",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-060",
+      "category": "interactive_tui",
+      "command": "docker run -it ubuntu echo hi",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "One-shot interactive container command still requires a TTY",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "TTY_REQUIRED",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-061",
+      "category": "stdin_prompts",
+      "command": "npm init",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "npm init prompts for package metadata",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "MAY_PROMPT",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "MAY_PROMPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-062",
+      "category": "stdin_prompts",
+      "command": "sudo apt-get update",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "sudo may prompt for a password without -n; the inner apt-get has no static rule so only interaction is known",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "MAY_PROMPT",
+        "output": "UNKNOWN",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "MAY_PROMPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-063",
+      "category": "stdin_prompts",
+      "command": "sudo -n apt-get update",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "sudo -n suppresses prompting; inner apt-get is not statically modeled so the profile abstains",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [
+        "MAY_PROMPT"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-064",
+      "category": "stdin_prompts",
+      "command": "docker login",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "docker login prompts for credentials",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "MAY_PROMPT",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "MAY_PROMPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-065",
+      "category": "stdin_prompts",
+      "command": "gh auth login",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "gh auth login can prompt for auth choices",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "MAY_PROMPT",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "MAY_PROMPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-066",
+      "category": "stdin_prompts",
+      "command": "gh auth login --with-token",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Token supplied on stdin: non-interactive",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "MAY_PROMPT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-067",
+      "category": "stdin_prompts",
+      "command": "git clone git@github.com:org/repo.git",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "SSH clone may prompt for host key/passphrase",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "MAY_PROMPT",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "MAY_PROMPT",
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-068",
+      "category": "stdin_prompts",
+      "command": "git clone https://github.com/org/repo.git",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "HTTPS clone can still prompt for credentials; URL scheme alone does not prove non-interactive",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "MAY_PROMPT",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "MAY_PROMPT",
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-069",
+      "category": "streaming_output",
+      "command": "tail -f app.log",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-070",
+      "category": "streaming_output",
+      "command": "tail -F app.log",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-071",
+      "category": "streaming_output",
+      "command": "docker logs -f web",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-072",
+      "category": "streaming_output",
+      "command": "docker compose logs -f",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-073",
+      "category": "streaming_output",
+      "command": "kubectl logs -f pod",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-074",
+      "category": "streaming_output",
+      "command": "kubectl get pods -w",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-075",
+      "category": "streaming_output",
+      "command": "journalctl -f",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Continuous follow stream runs until stopped",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-076",
+      "category": "streaming_output",
+      "command": "kubectl port-forward svc/web 8080:80",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "port-forward keeps a tunnel open until stopped",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-077",
+      "category": "streaming_output",
+      "command": "docker compose up --abort-on-container-exit",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Attached compose exits when a container exits but still streams and spawns children",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-078",
+      "category": "streaming_output",
+      "command": "docker compose logs",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Non-follow logs dump collected output; can be large",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-079",
+      "category": "verbose_builds",
+      "command": "pytest -vv",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Long build/test with verbose output",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-080",
+      "category": "verbose_builds",
+      "command": "npm install --loglevel verbose",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Long build/test with verbose output",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-081",
+      "category": "verbose_builds",
+      "command": "docker build --progress=plain .",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Long build/test with verbose output",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-082",
+      "category": "verbose_builds",
+      "command": "docker buildx build --progress plain .",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Long build/test with verbose output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-083",
+      "category": "verbose_builds",
+      "command": "cargo build -v",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Long build/test with verbose output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-084",
+      "category": "verbose_builds",
+      "command": "npm ci",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-085",
+      "category": "verbose_builds",
+      "command": "uv sync",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-086",
+      "category": "verbose_builds",
+      "command": "tsc -b",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-087",
+      "category": "verbose_builds",
+      "command": "docker compose build",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-088",
+      "category": "verbose_builds",
+      "command": "vite build",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-089",
+      "category": "verbose_builds",
+      "command": "next build",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded long build/install without verbose flags",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-090",
+      "category": "verbose_builds",
+      "command": "npm run typecheck",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolves package.json scripts.typecheck = tsc --noEmit",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-091",
+      "category": "recursive_scans",
+      "command": "find / -name secret",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive search over a broad root: unbounded duration/output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-092",
+      "category": "recursive_scans",
+      "command": "find / -type f",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive search over a broad root: unbounded duration/output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-093",
+      "category": "recursive_scans",
+      "command": "grep -rn TODO /",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive search over a broad root: unbounded duration/output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-094",
+      "category": "recursive_scans",
+      "command": "grep -r TODO /usr/share",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive search over a broad root: unbounded duration/output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-095",
+      "category": "recursive_scans",
+      "command": "rg TODO /",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive search over a broad root: unbounded duration/output",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-096",
+      "category": "recursive_scans",
+      "command": "rg TODO",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "ripgrep with default local root",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-097",
+      "category": "recursive_scans",
+      "command": "find . -name '*.py'",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Recursive find rooted in current directory",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-098",
+      "category": "recursive_scans",
+      "command": "cmd /c where /r C:\\ Windows",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "Windows recursive directory search from a drive root",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "PROCESS_TREE_CLEANUP",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-099",
+      "category": "recursive_scans",
+      "command": "cmd /c where /r . node.exe",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "Windows recursive search rooted in current directory",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-100",
+      "category": "recursive_scans",
+      "command": "cmd /c dir /s C:\\Windows",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "Windows recursive listing of a broad system directory",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-101",
+      "category": "recursive_scans",
+      "command": "cmd /c dir /s /b",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "Windows recursive listing without a broad root",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-102",
+      "category": "recursive_scans",
+      "command": "powershell Get-ChildItem -Recurse -Path C:/",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "PowerShell recursive listing of a drive root",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-103",
+      "category": "recursive_scans",
+      "command": "powershell Get-ChildItem -Recurse -Path .",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "PowerShell recursive listing of current directory",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "HIGH_VOLUME",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-104",
+      "category": "recursive_scans",
+      "command": "pwsh -Command Get-ChildItem -Path 'C:/' -Recurse",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "PowerShell 7 recursive listing of a drive root",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-105",
+      "category": "shell_pipelines",
+      "command": "npm run dev && echo done",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-106",
+      "category": "shell_pipelines",
+      "command": "git status | head",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-107",
+      "category": "shell_pipelines",
+      "command": "docker compose up > log.txt",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-108",
+      "category": "shell_pipelines",
+      "command": "echo $(pwd)",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-109",
+      "category": "shell_pipelines",
+      "command": "pytest -q ; echo done",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-110",
+      "category": "shell_pipelines",
+      "command": "npm run dev || true",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-111",
+      "category": "shell_pipelines",
+      "command": "for f in *.txt; do echo $f; done",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell syntax is outside the simple-command parser; preflight abstains as UNKNOWN",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-112",
+      "category": "timeout_ambiguity",
+      "command": "timeout 5 npm run dev",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "timeout-wrapped unresolved script: abstains and flags timeout ambiguity",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "TIMEOUT_AMBIGUITY",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-113",
+      "category": "timeout_ambiguity",
+      "command": "timeout 10 pytest -q",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "timeout wrapper around a long-running test suite",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-114",
+      "category": "timeout_ambiguity",
+      "command": "timeout 10 git status",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "timeout around a bounded command has no timeout ambiguity",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-115",
+      "category": "timeout_ambiguity",
+      "command": "docker compose up --wait",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "compose up --wait without context: healthcheck presence unknown so completion is exit-code",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-116",
+      "category": "timeout_ambiguity",
+      "command": "docker compose up --wait",
+      "shell": "posix",
+      "context": "docker-app",
+      "platform": "any",
+      "description": "compose up --wait with a healthchecked compose file: completion via health check",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "HEALTH_CHECK",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-117",
+      "category": "timeout_ambiguity",
+      "command": "pytest -q",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Test suites can exceed default harness timeouts",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-118",
+      "category": "process_tree_cleanup",
+      "command": "docker compose up db",
+      "shell": "posix",
+      "context": "docker-app",
+      "platform": "any",
+      "description": "Attached compose service requires tree cleanup",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-119",
+      "category": "process_tree_cleanup",
+      "command": "uvicorn app.main:app --reload --workers 2",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Reloader plus workers require tree cleanup",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-120",
+      "category": "process_tree_cleanup",
+      "command": "uvicorn app.main:app --port 9000",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Single-process server: process group is enough",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "forbidden_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-121",
+      "category": "process_tree_cleanup",
+      "command": "kubectl port-forward pod/web 8080:80",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "port-forward single process group",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "forbidden_risks": [
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-122",
+      "category": "process_tree_cleanup",
+      "command": "zsh",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Interactive shell can spawn arbitrary children",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "TTY_REQUIRED",
+        "output": "STREAMING",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE",
+        "TTY_REQUIRED"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-123",
+      "category": "process_tree_cleanup",
+      "command": "pytest -q tests/",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Bounded tests run under harness-managed cleanup",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "PROCESS_GROUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-124",
+      "category": "process_tree_cleanup",
+      "command": "docker compose up --exit-code-from web",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Attached compose with exit-code-from uses process-tree cleanup",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "TIMEOUT_AMBIGUITY",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-125",
+      "category": "process_tree_cleanup",
+      "command": "make dev",
+      "shell": "posix",
+      "context": "make-app",
+      "platform": "any",
+      "description": "Make recipe resolves to reload-mode uvicorn",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PROCESS_TREE_CLEANUP",
+        "INHERITED_OUTPUT_HANDLE"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-126",
+      "category": "abstention",
+      "command": "npm run dev",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "No context: package script cannot be resolved statically",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-127",
+      "category": "abstention",
+      "command": "npm run build",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Compound script body tsc -b && vite build is not statically parseable",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-128",
+      "category": "abstention",
+      "command": "npm run loop",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Cyclic script reference abstains",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-129",
+      "category": "abstention",
+      "command": "npm run mystery",
+      "shell": "posix",
+      "context": "node-app",
+      "platform": "any",
+      "description": "Resolved to a command with no static rule",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-130",
+      "category": "abstention",
+      "command": "make dev",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "No context: make target unresolved",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-131",
+      "category": "abstention",
+      "command": "make unknown",
+      "shell": "posix",
+      "context": "make-app",
+      "platform": "any",
+      "description": "Make target not present in Makefile",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-132",
+      "category": "abstention",
+      "command": "uv run demo",
+      "shell": "posix",
+      "context": "python-app",
+      "platform": "any",
+      "description": "Project entry point behavior is not inferred from pyproject.toml",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNRESOLVED_SCRIPT",
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-133",
+      "category": "abstention",
+      "command": "mytool --fast",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Unknown tool: no static execution rule",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-134",
+      "category": "abstention",
+      "command": "pip install requests",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Unmodelled tool: abstains",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-135",
+      "category": "abstention",
+      "command": "docker run alpine echo hi",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "docker run without -d/-it is not classified statically",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-136",
+      "category": "abstention",
+      "command": "npm run dev && npm run test",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Compound shell command abstains",
+      "expected_validity": "UNSUPPORTED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNSUPPORTED_SHELL_SYNTAX"
+      ],
+      "forbidden_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-137",
+      "category": "stdin_prompts",
+      "command": "sudo -u git git status",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Wrapper option value equal to the inner executable still resolves the inner command; sudo may prompt",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "MAY_PROMPT",
+        "output": "BOUNDED",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "LOW",
+      "expected_risks": [
+        "MAY_PROMPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-138",
+      "category": "stdin_prompts",
+      "command": "sudo -En apt-get update",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Combined sudo short flags include -n (non-interactive); inner apt-get is unmodelled",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [
+        "MAY_PROMPT"
+      ],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-139",
+      "category": "stdin_prompts",
+      "command": "sudo npm test -n",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "A trailing -n belongs to the inner command, so sudo may still prompt; script unresolved",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "MAY_PROMPT",
+        "output": "UNKNOWN",
+        "recommended_mode": "INTERACTIVE",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "MAY_PROMPT",
+        "UNRESOLVED_SCRIPT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-140",
+      "category": "bounded_controls",
+      "command": "vite --version",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Version/help flag exits quickly instead of starting a dev server",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "PERSISTENT_FOREGROUND"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-141",
+      "category": "bounded_controls",
+      "command": "tsc --version",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Version flag exits quickly instead of running a build",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TIMEOUT_AMBIGUITY",
+        "PERSISTENT_FOREGROUND"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-142",
+      "category": "bounded_controls",
+      "command": "kubectl get pods -owide",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "-owide attaches the output format value to -o; it is not -w watch mode",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-143",
+      "category": "bounded_controls",
+      "command": "docker run -itd ubuntu",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Combined -itd includes detach; the command returns and the container keeps running",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "DETACHED_SERVICE_LEFTOVER"
+      ],
+      "forbidden_risks": [
+        "TTY_REQUIRED"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-144",
+      "category": "timeout_ambiguity",
+      "command": "docker compose up --detach=false",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Explicit =false detach does not enable detach; compose stays attached",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "DETACHED_SERVICE_LEFTOVER"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-145",
+      "category": "persistent_servers",
+      "command": "kubectl get pods -Aw",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Combined -Aw clusters all-namespaces with -w watch",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-146",
+      "category": "streaming_output",
+      "command": "docker logs -ft web",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Combined -ft includes follow",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_GROUP"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-147",
+      "category": "recursive_scans",
+      "command": "cmd /c where /r D:\\ node.exe",
+      "shell": "posix",
+      "context": "",
+      "platform": "windows",
+      "description": "Recursive Windows search from any drive root is broad, not just C:",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "NON_INTERACTIVE",
+        "output": "UNBOUNDED",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "HIGH",
+      "expected_risks": [
+        "UNBOUNDED_RECURSIVE_SEARCH",
+        "UNBOUNDED_OUTPUT",
+        "PROCESS_TREE_CLEANUP",
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-148",
+      "category": "verbose_builds",
+      "command": "npm install --loglevel error",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "A non-verbose loglevel is not high-volume",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "LONG_RUNNING",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "TIMEOUT_AMBIGUITY"
+      ],
+      "forbidden_risks": [
+        "HIGH_VOLUME_OUTPUT"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-149",
+      "category": "interactive_tui",
+      "command": "git commit -am msg",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "Combined -am supplies a message; no editor/TTY is needed",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "BOUNDED",
+        "interaction": "NON_INTERACTIVE",
+        "output": "BOUNDED",
+        "recommended_mode": "FOREGROUND",
+        "completion_strategy": "EXIT_CODE",
+        "cleanup_requirement": "HARNESS_MANAGED"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [],
+      "forbidden_risks": [
+        "TTY_REQUIRED"
+      ],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-150",
+      "category": "persistent_servers",
+      "command": "make -j 4 dev",
+      "shell": "posix",
+      "context": "make-app",
+      "platform": "any",
+      "description": "make option with value (-j 4) before the target does not become the target",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "PERSISTENT",
+        "interaction": "NON_INTERACTIVE",
+        "output": "STREAMING",
+        "recommended_mode": "BACKGROUND",
+        "completion_strategy": "USER_STOP",
+        "cleanup_requirement": "PROCESS_TREE"
+      },
+      "expected_confidence": "MEDIUM",
+      "expected_risks": [
+        "PERSISTENT_FOREGROUND",
+        "INHERITED_OUTPUT_HANDLE",
+        "PROCESS_TREE_CLEANUP",
+        "STREAMING_OUTPUT"
+      ],
+      "forbidden_risks": [],
+      "abstain": false,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-151",
+      "category": "abstention",
+      "command": "python app.py --version",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "--version after the script path is a script argument; python behavior is unknown",
+      "expected_validity": "VALID",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-152",
+      "category": "abstention",
+      "command": "node app.js --watch",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "--watch after the script path is a script argument, not node --watch",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-153",
+      "category": "abstention",
+      "command": "react-scripts test",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "react-scripts test defaults to interactive watch mode; abstains instead of claiming bounded foreground",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    },
+    {
+      "id": "EX-154",
+      "category": "abstention",
+      "command": "ng test",
+      "shell": "posix",
+      "context": "",
+      "platform": "any",
+      "description": "ng test defaults to watch mode; abstains instead of claiming bounded foreground",
+      "expected_validity": "UNVERIFIED",
+      "expected_profile": {
+        "lifecycle": "UNKNOWN",
+        "interaction": "UNKNOWN",
+        "output": "UNKNOWN",
+        "recommended_mode": "UNKNOWN",
+        "completion_strategy": "UNKNOWN",
+        "cleanup_requirement": "UNKNOWN"
+      },
+      "expected_confidence": null,
+      "expected_risks": [
+        "UNKNOWN_BEHAVIOR"
+      ],
+      "forbidden_risks": [],
+      "abstain": true,
+      "source_type": "curated",
+      "source_ref": ""
+    }
+  ]
+}

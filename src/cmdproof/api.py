@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Sequence
+from typing import TYPE_CHECKING, Any, Sequence
 
 from cmdproof.corrections import CorrectionPlan, build_correction
 from cmdproof.evidence import explain_finding_code
@@ -13,6 +13,9 @@ from cmdproof.scanner import scan_paths as _scan_paths
 from cmdproof.scanner import scan_script_file
 from cmdproof.scanner import scan_text as _scan_text
 from cmdproof.validator import validate_argv_vector, validate_command_text
+
+if TYPE_CHECKING:
+    from cmdproof.preflight.models import PreflightResult
 
 
 def validate_command(
@@ -137,6 +140,35 @@ def scan_text(
         store=store,
         extension_context=extension_context,
     )
+
+def plan_command(
+    command: str,
+    *,
+    shell: str = "posix",
+    harness: str | None = None,
+    context: str | Path | None = None,
+    target_version: str | None = None,
+    extension_context: bool = False,
+    store: SpecStore | None = None,
+) -> PreflightResult:
+    """Static execution preflight profile for an AI coding harness.
+
+    Separates command validity from execution compatibility (lifecycle,
+    interaction, output, recommended mode, completion strategy and cleanup).
+    Never executes the command or project scripts. See :mod:`cmdproof.preflight`.
+    """
+    from cmdproof.preflight import plan_command as _plan_command
+
+    return _plan_command(
+        command,
+        shell=shell,
+        harness=harness,
+        context=context,
+        target_version=target_version,
+        extension_context=extension_context,
+        store=store,
+    )
+
 
 def list_supported_commands(store: SpecStore | None = None) -> list[SupportedCommand]:
     """List executables covered by a verified specification."""

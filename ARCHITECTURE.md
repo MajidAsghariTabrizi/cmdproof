@@ -54,10 +54,11 @@ returns the same versioned result schema.
 | `output/` | Human text renderer, JSON renderer, SARIF 2.1.0 renderers. |
 | `hooks/` | Claude Code / OpenAI Codex `PreToolUse` handlers. |
 | `initcfg.py` | Guided `init`: detect harnesses, plan merges, unified diffs, backups, confirmation. |
-| `mcp/server.py` | Official MCP Python SDK (`MCPServer`) server exposing five tools over stdio. |
+| `preflight/` | Static execution preflight: `PreflightResult` contract, deterministic rule catalog, allowlisted read-only context readers, risk derivation and advisory harness guidance. Never executes commands or scripts. |
+| `mcp/server.py` | Official MCP Python SDK (`MCPServer`) server exposing six tools over stdio, including read-only `plan_command`. |
 | `integrations/` | Optional framework wrappers (OpenAI Agents SDK, LangChain, CrewAI, Google ADK) with lazy third-party imports. |
-| `cli.py` | Argparse CLI, stable exit codes, all subcommands. |
-| `api.py` | Public Python API: `validate_command`, `validate_argv`, `scan_script`, `scan_paths`, `list_supported_commands`, `explain_finding`. |
+| `cli.py` | Argparse CLI, stable exit codes, all subcommands (including `preflight`). |
+| `api.py` | Public Python API: `validate_command`, `validate_argv`, `plan_command`, `scan_script`, `scan_paths`, `scan_text`, `build_correction`, `list_supported_commands`, `explain_finding`. |
 
 ## Validation pipeline
 

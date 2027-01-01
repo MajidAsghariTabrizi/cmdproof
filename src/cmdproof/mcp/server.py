@@ -16,6 +16,7 @@ from typing import Any
 from cmdproof._version import __version__
 from cmdproof.evidence import CATALOG
 from cmdproof.models import SCHEMA_VERSION, FindingCode
+from cmdproof.preflight import plan_command as preflight_plan_command
 from cmdproof.registry import get_default_store
 from cmdproof.scanner import scan_script_file
 from cmdproof.validator import validate_argv_vector, validate_command_text
@@ -38,6 +39,8 @@ INSTRUCTIONS = (
     "INVALID findings include evidence and usually a suggested correction. "
     "UNVERIFIED means CmdProof has no verified evidence and does not claim the command is valid. "
     "UNSUPPORTED means the input uses shell syntax outside the simple-command subset. "
+    "Before starting a long-running, streaming or interactive command in an agent shell, call plan_command "
+    "for a static execution preflight profile; guidance is advisory only and never authorizes or guarantees cleanup. "
     "No tool ever executes the validated command."
 )
 
@@ -53,7 +56,7 @@ def _error(message: str) -> dict[str, Any]:
 
 
 def create_server(workspace_root: str | Path | None = None) -> MCPServer:
-    """Create the CmdProof MCP server with the five v0.1 tools."""
+    """Create the CmdProof MCP server with the six v0.1 tools."""
     root_env = workspace_root or os.environ.get("CMDPROOF_WORKSPACE_ROOT") or os.getcwd()
     configured_root = Path(root_env).resolve()
     server = MCPServer(
@@ -221,6 +224,59 @@ def create_server(workspace_root: str | Path | None = None) -> MCPServer:
         }
         return out
 
+    @server.tool(
+        name="plan_command",
+        description=(
+            "Static execution preflight for a proposed shell command before an agent harness runs it. "
+            "Separates command validity (reusing validate_command) from execution compatibility: lifecycle, "
+            "interaction, output, recommended mode, completion strategy and cleanup requirement, with risk "
+            "findings, evidence and advisory harness guidance. Never executes commands or project scripts, "
+            "never starts/kills processes, never approves execution; guidance is not enforcement. Optional "
+            "context is a directory relative to the server's configured workspace root and only allowlisted "
+            "files (package.json, pyproject.toml, compose files, Makefile) are read as data."
+        ),
+        structured_output=True,
+    )
+    def plan_command_tool(
+        command: str,
+        shell: str = "posix",
+        harness: str | None = None,
+        context: str | None = None,
+    ) -> dict[str, Any]:
+        """Return a deterministic static execution profile without executing anything."""
+        if not isinstance(command, str):
+            return _error("command must be a string")
+        if harness is not None and not isinstance(harness, str):
+            return _error("harness must be a string or omitted")
+        context_root: Path | None = None
+        if context is not None:
+            if not isinstance(context, str) or not context.strip():
+                return _error("context must be a non-empty path string relative to the workspace root")
+            if len(context) > 4096:
+                return _error("context path is too long")
+            candidate = Path(context)
+            if candidate.is_absolute():
+                return _error("context must be relative to the server's configured workspace root")
+            try:
+                resolved = (configured_root / candidate).resolve()
+                resolved.relative_to(configured_root)
+            except Exception:
+                return _error("context must resolve inside the server's configured workspace root")
+            if not resolved.exists() or not resolved.is_dir():
+                return _error("context directory was not found inside the workspace root")
+            context_root = resolved
+        try:
+            result = preflight_plan_command(
+                command,
+                shell=shell,
+                harness=harness,
+                context=context_root,
+                store=get_default_store(),
+            )
+        except ValueError as exc:
+            return _error(str(exc))
+        return result.model_dump(mode="json")
+
     return server
 
 
@@ -230,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--workspace-root",
         default=os.environ.get("CMDPROOF_WORKSPACE_ROOT") or os.getcwd(),
-        help="Root directory scan_script is allowed to read (default: CMDPROOF_WORKSPACE_ROOT or cwd)",
+        help="Root directory scan_script and plan_command context are confined to (default: CMDPROOF_WORKSPACE_ROOT or cwd)",
     )
     ns = parser.parse_args(argv)
     server = create_server(workspace_root=ns.workspace_root)

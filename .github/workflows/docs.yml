@@ -20,6 +20,7 @@ on:
       - "research/reliability/**"
       - "research/intelligence/**"
       - "research/contracts/**"
+      - "research/execution/results.json"
       - "knowledge/**"
       - "scripts/build_site.py"
       - "scripts/playground/**"
@@ -27,7 +28,9 @@ on:
       - "scripts/report-card/**"
       - "scripts/autopsy/**"
       - "scripts/knowledge/**"
+      - "scripts/agent-execution/**"
       - "src/cmdproof/_version.py"
+      - "src/cmdproof/preflight/**"
       - "pyproject.toml"
       - "scripts/render_docs_assets.py"
       - "assets/**"
@@ -53,8 +56,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install site builder dependency
-        run: python -m pip install --quiet "markdown>=3.6,<4"
+      - name: Install site builder dependencies
+        run: python -m pip install --quiet "markdown>=3.6,<4" "pydantic>=2.7,<3" "packaging>=23"
 
       - name: Fetch CmdProof wheel for the browser playground
         run: |

@@ -64,6 +64,7 @@ def test_mcp_tool_discovery(workspace, tmp_path) -> None:
         "scan_script",
         "list_supported_commands",
         "get_validation_explanation",
+        "plan_command",
     ]
     by_name = {t.name: t for t in tools}
     for t in tools:
@@ -83,6 +84,9 @@ def test_mcp_tool_discovery(workspace, tmp_path) -> None:
     assert "path" in ss["properties"]
     exp = schema(by_name["get_validation_explanation"])
     assert {"code", "command", "argv"} <= set(exp["properties"])
+    pc = schema(by_name["plan_command"])
+    assert {"command", "shell", "harness", "context"} <= set(pc["properties"])
+    assert pc["required"] == ["command"]
 
 
 @pytest.mark.mcp
@@ -226,3 +230,81 @@ def test_mcp_size_limits_and_error_recovery(workspace, tmp_path) -> None:
     assert out["many_argv"].structured_content["status"] == "UNSUPPORTED"
     assert out["bad_schema"] is not None
     assert out["after"].structured_content["status"] == "VALID"
+
+
+@pytest.mark.mcp
+def test_mcp_plan_command_profile_and_confinement(workspace, tmp_path) -> None:
+    app = workspace / "app"
+    app.mkdir()
+    (app / "package.json").write_text(
+        json.dumps({"scripts": {"dev": "vite --host", "build": "tsc -b"}}), encoding="utf-8"
+    )
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "package.json").write_text(
+        json.dumps({"scripts": {"dev": "vite --host"}}), encoding="utf-8"
+    )
+
+    async def go():
+        async with _session(workspace, tmp_path / "cache") as session:
+            out = {}
+            out["persistent"] = await session.call_tool(
+                "plan_command", {"command": "docker compose up", "harness": "claude-code"}
+            )
+            out["resolved"] = await session.call_tool(
+                "plan_command", {"command": "npm run dev", "context": "app"}
+            )
+            out["unresolved"] = await session.call_tool("plan_command", {"command": "npm run dev"})
+            out["traversal"] = await session.call_tool(
+                "plan_command", {"command": "npm run dev", "context": "../outside"}
+            )
+            out["absolute"] = await session.call_tool(
+                "plan_command", {"command": "npm run dev", "context": str(outside)}
+            )
+            out["bad_harness"] = await session.call_tool(
+                "plan_command", {"command": "pytest -q", "harness": "not-a-harness"}
+            )
+            out["missing"] = await session.call_tool(
+                "plan_command", {"command": "npm run dev", "context": "nope"}
+            )
+            out["again"] = await session.call_tool(
+                "plan_command", {"command": "docker compose up", "harness": "claude-code"}
+            )
+            return out
+
+    out = _run(go())
+    persistent = out["persistent"].structured_content
+    assert persistent["schema_version"] == "1.0"
+    assert persistent["contract"] == "cmdproof-execution-preflight-v1"
+    assert persistent["command_validity"]["status"] == "VALID"
+    profile = persistent["execution_profile"]
+    assert profile["lifecycle"] == "PERSISTENT"
+    assert profile["recommended_mode"] == "BACKGROUND"
+    assert profile["completion_strategy"] == "USER_STOP"
+    assert profile["cleanup_requirement"] == "PROCESS_TREE"
+    assert persistent["execution_authorization"] == "NOT_EVALUATED"
+    assert persistent["original_command_executed"] is False
+    assert persistent["recommended_harness_behavior"]["harness"] == "claude-code"
+    assert persistent["recommended_harness_behavior"]["enforcement"] == "guidance_only"
+    assert persistent["recommended_harness_behavior"]["background_required"] is True
+    assert out["again"].structured_content == persistent
+
+    resolved = out["resolved"].structured_content
+    assert resolved["command_validity"]["status"] == "VALID"
+    assert resolved["execution_profile"]["lifecycle"] == "PERSISTENT"
+    assert resolved["context"]["resolved_command"] == "vite --host"
+    assert "package.json" in resolved["context"]["inspected_files"]
+
+    unresolved = out["unresolved"].structured_content
+    assert unresolved["execution_profile"]["lifecycle"] == "UNKNOWN"
+    assert unresolved["execution_profile"]["recommended_mode"] == "UNKNOWN"
+    assert any(r["code"] == "UNRESOLVED_SCRIPT" for r in unresolved["risk_findings"])
+    assert unresolved["context"] is None
+
+    for key in ("traversal", "absolute", "missing", "bad_harness"):
+        sc = out[key].structured_content
+        assert "error" in sc, key
+        assert sc["original_command_executed"] is False
+        # Error payloads are not preflight results: they carry no profile and no authorization claim.
+        assert "execution_authorization" not in sc
+        assert "execution_profile" not in sc

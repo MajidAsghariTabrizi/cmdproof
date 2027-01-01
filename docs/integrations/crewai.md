@@ -39,9 +39,9 @@ entry. Keep `cmdproof` installed with the `[mcp]` extra on `PATH`.
 ## Expected output
 
 Calling the tool with `pytest --verbsoe` returns JSON with `"status": "INVALID"`,
-`UNKNOWN_OPTION` and suggestion `--verbose`. The MCP client lists five tools:
-`validate_command`, `validate_argv`, `scan_script`, `list_supported_commands`,
-`get_validation_explanation`.
+`UNKNOWN_OPTION` and suggestion `--verbose`. The MCP client lists six tools:
+`validate_command`, `validate_argv`, `plan_command`, `scan_script`,
+`list_supported_commands`, `get_validation_explanation`.
 
 ## Error behavior
 

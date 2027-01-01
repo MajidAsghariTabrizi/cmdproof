@@ -12,7 +12,7 @@ Verified with **crewai 1.15.56**:
 - `tool.run(command="kubectl get pods --namespce prod")` returned INVALID with
   suggestion `--namespace`; a valid command returned VALID.
 - `MCPClient(StdioTransport(command=..., args=["-m","cmdproof.mcp.server",...]))`
-  listed all five CmdProof tools and `call_tool("validate_command", ...)`
+  listed all five CmdProof tools available at verification time (the server now exposes six, including `plan_command`) and `call_tool("validate_command", ...)`
   returned the structured INVALID result.
 
 > Older CrewAI docs show an HTTP MCP example (`"url": "http://localhost:8000/mcp"`).

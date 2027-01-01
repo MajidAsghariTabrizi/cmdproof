@@ -213,12 +213,14 @@ cmdproof mcp serve --transport stdio
 ```
 
 Built on the official MCP Python SDK (`mcp>=2.4,<3`, local stdio transport).
-Five tools let any MCP host validate commands *before* calling a shell:
+Six tools let any MCP host validate commands and preflight their execution
+compatibility *before* calling a shell:
 
 | Tool | Purpose |
 |---|---|
 | `validate_command` | Validate a command string (`{"command": "...", "shell": "posix"}`) |
 | `validate_argv` | Validate a structured argv vector |
+| `plan_command` | Static execution preflight: lifecycle, interaction, output, recommended mode, completion, cleanup, risks and advisory harness guidance (never executes or approves) |
 | `scan_script` | Statically scan one file inside the configured workspace root |
 | `list_supported_commands` | Supported tools, versions and provenance |
 | `get_validation_explanation` | Explain finding codes and evidence |
@@ -240,6 +242,28 @@ Roo Code, OpenCode, …):
 VS Code uses `"servers"` with `"type": "stdio"`: see
 [`integrations/vscode/mcp.json`](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/integrations/vscode/mcp.json). Full details:
 [docs/MCP.md](https://github.com/MajidAsghariTabrizi/cmdproof/blob/main/docs/MCP.md), configs in [`integrations/mcp/`](https://github.com/MajidAsghariTabrizi/cmdproof/tree/main/integrations/mcp/).
+
+## Agent execution preflight
+
+A valid command can still get an agent stuck: `docker compose up`, `npm run dev`
+or `vim README.md` may block a foreground tool call, wait for a TTY, stream
+unbounded output or leave descendants behind after a timeout. `cmdproof preflight`
+adds a static, versioned execution profile (`lifecycle`, `interaction`, `output`,
+`recommended_mode`, `completion_strategy`, `cleanup_requirement`, plus risk
+findings, evidence and advisory harness guidance) while keeping command validity
+separate and unchanged. With `--context DIR` it reads allowlisted project files
+(`package.json`, `pyproject.toml`, compose files, `Makefile`) as data only and
+abstains as `UNKNOWN` when a script cannot be resolved. It never executes the
+command, never starts or kills processes and never approves execution.
+
+```bash
+cmdproof preflight "docker compose up" --harness claude-code --context .
+```
+
+Preflight is implemented on `main` and is not part of the published 0.3.1
+package yet; the live documentation page deploys independently:
+[Agent execution preflight](https://majidasgharitabrizi.github.io/cmdproof/agent-execution/)
+(headline: *"Your command is valid. Your agent can still get stuck."*).
 
 ## AI coding agent integration
 
@@ -330,8 +354,12 @@ cmdproof check "pytest --verbsoe"
 cmdproof check --format json "docker compose up --invalid-flag"
 cmdproof check --format sarif "pytest --verbsoe" > cmdproof.sarif
 
-# Structured argv (no shell parsing at all)
+# Static argv validation (no shell parsing at all)
 cmdproof check-argv -- pytest --verbose tests/
+
+# Static execution preflight for AI agent harnesses (never executes or approves)
+cmdproof preflight "docker compose up" --harness claude-code --context .
+cmdproof preflight "npm run dev" --format json --context .
 
 # Target a specific CLI version
 cmdproof check --target-version 10.0.0 "pytest --verbose"

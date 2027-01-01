@@ -52,8 +52,8 @@ paths can change between versions.
 
 `cmdproof_function_tool()` exposes a function that returns JSON from the
 CmdProof engine. For `pytest --verbsoe`: `"status": "INVALID"`,
-`UNKNOWN_OPTION`, suggestion `--verbose`. `McpToolset` lists all five CmdProof
-MCP tools.
+`UNKNOWN_OPTION`, suggestion `--verbose`. `McpToolset` lists all six CmdProof
+MCP tools (five at the time of the original verification, plus `plan_command`).
 
 ## Error behavior
 

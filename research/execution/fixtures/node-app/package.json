@@ -1,0 +1,16 @@
+{
+  "name": "fixture-node-app",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite --host",
+    "start": "npm run dev",
+    "serve": "next dev",
+    "watch": "nodemon server.js",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -b && vite build",
+    "loop": "npm run loop",
+    "mystery": "my-custom-runner --go"
+  }
+}

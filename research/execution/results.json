@@ -1,0 +1,226 @@
+{
+  "corpus_version": "1.0",
+  "corpus_file": "research/execution/corpus.json",
+  "evaluator": "research/execution/evaluate.py",
+  "execution": "static only; no corpus command was executed; plan_command never spawns processes",
+  "corpus_type": "curated deterministic regression corpus (not a random sample; no universal-detection claim)",
+  "summary": {
+    "total_rows": 154,
+    "profile_exact_matches": 154,
+    "profile_accuracy": 1.0,
+    "validity_checked": 154,
+    "validity_matches": 154,
+    "validity_accuracy": 1.0,
+    "confidence_checked": 44,
+    "confidence_matches": 44,
+    "risk_rows_clean": 154,
+    "risk_required_codes_missing": 0,
+    "risk_forbidden_codes_present": 0,
+    "expected_positive_rows": 129,
+    "expected_abstain_rows": 25,
+    "predicted_positive_rows": 129,
+    "predicted_abstain_rows": 25,
+    "detection_tp": 129,
+    "detection_fp": 0,
+    "detection_fn": 0,
+    "detection_tn": 25,
+    "precision": 1.0,
+    "recall_non_abstain": 1.0,
+    "false_positive_rate_on_abstention_rows": 0.0,
+    "false_negative_rate_on_classified_rows": 0.0,
+    "unknown_rate_observed": 0.1623,
+    "unknown_rate_expected": 0.1623,
+    "unknown_dimension_cell_rate": 0.2035,
+    "rows_with_any_risk": 142
+  },
+  "per_category": {
+    "bounded_controls": {
+      "rows": 12,
+      "profile_matches": 12,
+      "risk_rows_clean": 12,
+      "validity_matches": 12,
+      "validity_checked": 12,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "persistent_servers": {
+      "rows": 22,
+      "profile_matches": 22,
+      "risk_rows_clean": 22,
+      "validity_matches": 22,
+      "validity_checked": 22,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "background_children": {
+      "rows": 8,
+      "profile_matches": 8,
+      "risk_rows_clean": 8,
+      "validity_matches": 8,
+      "validity_checked": 8,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "inherited_output_handles": {
+      "rows": 7,
+      "profile_matches": 7,
+      "risk_rows_clean": 7,
+      "validity_matches": 7,
+      "validity_checked": 7,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "interactive_tui": {
+      "rows": 18,
+      "profile_matches": 18,
+      "risk_rows_clean": 18,
+      "validity_matches": 18,
+      "validity_checked": 18,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "stdin_prompts": {
+      "rows": 11,
+      "profile_matches": 11,
+      "risk_rows_clean": 11,
+      "validity_matches": 11,
+      "validity_checked": 11,
+      "abstain_rows": 2,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "streaming_output": {
+      "rows": 11,
+      "profile_matches": 11,
+      "risk_rows_clean": 11,
+      "validity_matches": 11,
+      "validity_checked": 11,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "verbose_builds": {
+      "rows": 13,
+      "profile_matches": 13,
+      "risk_rows_clean": 13,
+      "validity_matches": 13,
+      "validity_checked": 13,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "recursive_scans": {
+      "rows": 15,
+      "profile_matches": 15,
+      "risk_rows_clean": 15,
+      "validity_matches": 15,
+      "validity_checked": 15,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "shell_pipelines": {
+      "rows": 7,
+      "profile_matches": 7,
+      "risk_rows_clean": 7,
+      "validity_matches": 7,
+      "validity_checked": 7,
+      "abstain_rows": 7,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "timeout_ambiguity": {
+      "rows": 7,
+      "profile_matches": 7,
+      "risk_rows_clean": 7,
+      "validity_matches": 7,
+      "validity_checked": 7,
+      "abstain_rows": 1,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "process_tree_cleanup": {
+      "rows": 8,
+      "profile_matches": 8,
+      "risk_rows_clean": 8,
+      "validity_matches": 8,
+      "validity_checked": 8,
+      "abstain_rows": 0,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    },
+    "abstention": {
+      "rows": 15,
+      "profile_matches": 15,
+      "risk_rows_clean": 15,
+      "validity_matches": 15,
+      "validity_checked": 15,
+      "abstain_rows": 15,
+      "profile_accuracy": 1.0,
+      "risk_clean_rate": 1.0,
+      "validity_accuracy": 1.0
+    }
+  },
+  "cross_platform_consistency": {
+    "decision_dims": [
+      "lifecycle",
+      "output",
+      "recommended_mode",
+      "completion_strategy"
+    ],
+    "broad_scan_rows": 10,
+    "broad_scan_rows_matching_decision": 10,
+    "broad_scan_distinct_decision_shapes": 1,
+    "broad_scan_consistent_across_platforms": true,
+    "broad_scan_platforms": [
+      "any",
+      "windows"
+    ],
+    "local_scan_rows": 5,
+    "local_scan_rows_matching_decision": 5,
+    "local_scan_distinct_decision_shapes": 1,
+    "local_scan_consistent_across_platforms": true,
+    "note": "cleanup_requirement intentionally differs by platform (PROCESS_TREE for Windows shell descendants, PROCESS_GROUP for POSIX find/grep/rg) and is excluded from the cross-platform decision comparison; it is asserted per row separately."
+  },
+  "context_line_ending_consistency": {
+    "commands_checked": 4,
+    "matches": 4,
+    "consistent": true,
+    "details": [
+      {
+        "command": "npm run dev",
+        "lf_equals_crlf": true
+      },
+      {
+        "command": "npm start",
+        "lf_equals_crlf": true
+      },
+      {
+        "command": "npm run watch",
+        "lf_equals_crlf": true
+      },
+      {
+        "command": "npm run typecheck",
+        "lf_equals_crlf": true
+      }
+    ]
+  },
+  "failures": []
+}

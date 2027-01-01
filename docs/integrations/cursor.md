@@ -31,7 +31,7 @@ to `.cursor/rules/cmdproof.mdc`:
 ## Verify
 
 Open Cursor → Settings → MCP and confirm the `cmdproof` server is connected with
-five tools. Ask the agent: "Validate `kubectl get pods --namespce prod` with
+six tools. Ask the agent: "Validate `kubectl get pods --namespce prod` with
 cmdproof." Expected: `INVALID`, `UNKNOWN_OPTION`, suggestion `--namespace`.
 
 ## Error behavior

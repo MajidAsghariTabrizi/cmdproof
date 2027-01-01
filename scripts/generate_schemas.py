@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from cmdproof.corrections import CorrectionPlan  # noqa: E402
 from cmdproof.models import CommandSpec, ScanResult, ValidationResult  # noqa: E402
+from cmdproof.preflight.models import PreflightResult  # noqa: E402
 
 SCHEMAS = ROOT / "schemas"
 
@@ -33,3 +34,4 @@ if __name__ == "__main__":
     dump(CommandSpec, "command-spec.schema.json")
     dump(ScanResult, "scan-result.schema.json")
     dump(CorrectionPlan, "correction-plan.schema.json")
+    dump(PreflightResult, "execution-preflight.schema.json")

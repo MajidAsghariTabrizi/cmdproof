@@ -33,7 +33,7 @@ to `.github/copilot-instructions.md`.
 
 ## Verify
 
-Open the MCP view in VS Code and confirm the `cmdproof` server lists five tools.
+Open the MCP view in VS Code and confirm the `cmdproof` server lists six tools.
 Ask Copilot Agent: "Validate `docker compose up --invalid-flag` with cmdproof."
 Expected: `INVALID`, `UNKNOWN_OPTION`.
 
@@ -47,6 +47,19 @@ MCP failures never approve execution.
 - MCP server verified with the official MCP Python client.
 - **Not live-tested inside VS Code in this environment**; MCP support in VS
   Code/Copilot evolves and may require enabling agent mode / MCP settings.
+
+## Execution preflight (`plan_command`)
+
+Use `plan_command` (or `cmdproof preflight "<command>" --harness vscode-copilot`)
+before starting commands that may outlive a terminal call. The VS Code agent
+terminal tool requires a `timeout` property, supports `awaitTerminal` to wait
+for completion, "Continue in Background" for background work and
+`killTerminal` to stop background terminals; background terminals are cleaned
+up when their command finishes. Verify descendant cleanup where shells spawn
+children. Guidance is advisory only. Sources:
+<https://github.com/microsoft/vscode-docs/blob/main/docs/agents/run/tools.md>
+and
+<https://github.com/microsoft/vscode-docs/blob/main/release-notes/v1_109.md>.
 
 ## Uninstall
 
