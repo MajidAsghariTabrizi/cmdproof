@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cmdproof-hello-cli-example"
+version = "0.1.0"
+description = "Runnable example of a third-party CmdProof adapter"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["cmdproof>=0.3,<0.4"]
+
+[project.scripts]
+hello-cli = "hello_cli.cli:main"
+
+[project.entry-points."cmdproof.adapters"]
+hello-cli = "hello_cli.adapters"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hello_cli"]
