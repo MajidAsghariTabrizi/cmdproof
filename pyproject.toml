@@ -57,8 +57,9 @@ Documentation = "https://majidasgharitabrizi.github.io/cmdproof/"
 cmdproof = "cmdproof.cli:main"
 
 [project.entry-points."cmdproof.adapters"]
-# External command-spec adapters register here: name = "module:object"
-# The object must expose load_specs() -> list[dict] (CommandSpec-shaped dicts).
+# External command-spec adapters register here: name = "module" or "module:object".
+# The loaded target must expose load_specs() -> list[dict | CommandSpec].
+# See examples/adapters/hello-cli for a runnable third-party package.
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cmdproof"]

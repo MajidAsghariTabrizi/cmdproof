@@ -5,6 +5,13 @@ All notable changes to CmdProof are documented in this file. The format follows
 [Semantic Versioning](https://semver.org/) with 0.x releases treating the public
 output schema as versioned separately (`schema_version: "1"`).
 
+## [Unreleased]
+
+### Added
+
+- Runnable third-party adapter example with an installable Hello CLI package,
+  verified command specification and offline walkthrough.
+
 ## [0.3.1] - 2027-01-01
 
 Correction API, in-memory scanning, and a refreshed presentation.

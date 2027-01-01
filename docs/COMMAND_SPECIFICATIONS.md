@@ -121,7 +121,9 @@ list, cite the official documentation URL in the spec's `source.references` or
 
 ## Plugin adapters
 
-Third-party packages register specs via the `cmdproof.adapters` entry point:
+Third-party packages register specs via the `cmdproof.adapters` entry point.
+Try the [installable Hello CLI example](../examples/adapters/hello-cli/README.md)
+for a complete package, real parser, provenance and offline validation commands.
 
 ```toml
 [project.entry-points."cmdproof.adapters"]
@@ -133,6 +135,14 @@ mycli = "my_pkg.adapters"
 def load_specs() -> list[dict]:
     return [{...}]  # validated with CommandSpec.model_validate
 ```
+
+The entry point can name a module (`my_pkg.adapters`) or an object within a
+module (`my_pkg.adapters:adapter`), as long as the loaded target exposes a
+callable, no-argument `load_specs()`. It can return `CommandSpec` instances or
+dictionaries accepted by `CommandSpec.model_validate`. Do not point the entry
+point at the loader function itself: CmdProof looks for its `load_specs`
+attribute. Installing any third-party adapter imports its Python code; only
+install adapters you trust.
 
 Resolution priority: built-in spec → plugin adapter → cached local spec (from
 an explicit help probe) → `None` (`UNVERIFIED`). A broken plugin is ignored and

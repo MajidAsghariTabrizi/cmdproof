@@ -77,7 +77,8 @@ official documentation. Never add a flag because it "should" exist.
 ## Adding an adapter
 
 External packages can contribute specs through the `cmdproof.adapters` entry
-point group:
+point group. The [Hello CLI example](examples/adapters/hello-cli/README.md) is a
+complete, runnable third-party package with offline installation instructions:
 
 ```python
 # my_pkg/adapters.py
@@ -91,6 +92,9 @@ def load_specs() -> list[dict]:
 [project.entry-points."cmdproof.adapters"]
 mycli = "my_pkg.adapters"
 ```
+
+The entry point can name a module or `module:object` target exposing a callable
+`load_specs()` (not the loader function itself).
 
 Specs with `source.type: "verified-adapter"` should include references and a
 verified version. Broken plugins are ignored by the registry.
